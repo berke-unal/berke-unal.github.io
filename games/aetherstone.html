@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b26"><title>Aetherstone • Tower Defense v0.40</title><style>
+:root{color-scheme:dark;--bg:#101b26;--panel:#172838;--line:#30475a;--text:#f4f8fb;--muted:#9ab0bf;--gold:#ffd479;--green:#77e2b1;--blue:#82d6f9;--red:#ff9a9a;--violet:#b5a2ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(ellipse at 50% 0,#24394a,#101b26 65%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100dvh}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:12px;min-height:42px;font-weight:750}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.42;cursor:default}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.shell{width:min(100%,460px);margin:auto;padding:10px 12px max(12px,env(safe-area-inset-bottom));}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--green)}h1{margin:1px 0 0;font-size:24px;letter-spacing:-1px;line-height:1}.small{font-size:11px;color:var(--muted)}.top button{min-height:36px;padding:0 12px;font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0}.stat{padding:6px 10px;border:1px solid var(--line);border-radius:11px;background:#152533}.stat span{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:750;color:var(--muted)}.stat b{font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}.stat:first-child b{color:var(--gold)}.stat #income{display:block;font-size:10px;line-height:1.1;color:#e0c67f;white-space:nowrap}.stat:nth-child(2) b{color:var(--red)}.wavebar{height:3px;border-radius:2px;background:#2e4557;overflow:hidden;margin:2px 2px 8px}.wavebar i{display:block;height:100%;width:0;background:var(--green);transition:width .15s}.board{position:relative;border:1px solid #456375;border-radius:13px;overflow:hidden;box-shadow:0 8px 26px #050d15a0;background:#25413e}canvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none}.badge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:850;letter-spacing:.6px;background:#0e2025d9;border:1px solid #678778;color:#d7efe0;padding:4px 7px;border-radius:7px;pointer-events:none}.notice{min-height:35px;display:flex;align-items:center;justify-content:center;text-align:center;color:#c4d9e6;font-size:12px;padding:5px 2px;line-height:1.25}.notice.warn{color:var(--gold)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.card{padding:6px 5px;min-height:64px;text-align:left;position:relative;line-height:1.1;background:#1a2b39;display:flex;flex-direction:column;gap:3px}.card.active{border:2px solid var(--c);padding:5px 4px;background:#253e4b}.card.poor{opacity:.55}.card strong{font-size:12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:nowrap}.card .price{font-size:11px;color:var(--gold)}.card small{font-size:9px;color:var(--muted);white-space:nowrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:4px}.actions{display:grid;grid-template-columns:1fr 58px 58px;gap:7px;margin-top:8px}.actions button{min-height:46px}.primary{background:var(--green);border-color:var(--green);color:#10291f;font-size:15px;font-weight:900}.secondary{font-size:13px}.selection{display:none;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;min-height:62px;padding:5px 7px;background:#1a2b39;border:1px solid var(--line);border-radius:12px}.selection strong{display:block;font-size:13px}.selection small{font-size:10px;color:var(--muted)}.selection button{font-size:11px;padding:4px 8px;min-height:42px}.selection .up{color:var(--green)}.selection .sell{color:var(--gold)}.selection .close{padding:0 8px;min-width:32px;color:var(--muted)}.footer{margin:8px 0 0;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}.footer button{min-height:30px;font-size:10px;padding:0 8px;background:transparent}.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b1723df;padding:14px;text-align:center;backdrop-filter:blur(4px)}.overlay.show{display:flex}.modal{width:100%;max-width:300px;padding:18px 12px;border:1px solid #456375;background:#182d3d;border-radius:16px;box-shadow:0 12px 40px #081219}.modal h2{margin:0 0 8px;font-size:23px}.modal p{color:#c0d1de;font-size:13px;margin:8px 0;line-height:1.4}.modal button{width:100%;margin-top:8px}.modal .report{font-size:12px;color:var(--gold)}.modal .summary{display:flex;justify-content:center;gap:14px;margin:12px 0;font-size:12px}.modal .summary b{display:block;font-size:22px;color:var(--green)}.modal{max-height:100%;overflow:auto}
+
+.shell{width:min(100%,460px);padding:8px 10px max(8px,env(safe-area-inset-bottom))}
+.stats{grid-template-columns:1fr 1fr .78fr .9fr;gap:5px;margin:6px 0}.stat{min-width:0;padding:5px 6px}.stat span{font-size:9px;letter-spacing:.5px}.stat b{font-size:20px}.stat:nth-child(2) b{color:var(--violet)}.stat:nth-child(3) b{color:var(--red)}.stat #manaIncome{display:block;font-size:10px;line-height:1.1;color:var(--violet);white-space:nowrap}.stat #income{font-size:10px}.stat:last-child b{font-size:18px}.top{margin-bottom:4px}.wavebar{margin-bottom:5px}.notice{min-height:32px;font-size:11px}.card strong{gap:2px}.card{min-height:52px;padding:5px 5px;gap:2px}.card.active{padding:4px 4px}.card small{font-size:9px}.spells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}.spell{position:relative;overflow:hidden;min-height:51px;text-align:left;padding:5px 7px;background:#222a42;border-color:#4f4b72;line-height:1.15}.spell strong,.spell small{display:block;position:relative;z-index:1}.spell strong{font-size:12px;color:var(--c)}.spell small{margin-top:3px;color:#c5bedf;font-size:10px;font-variant-numeric:tabular-nums}.spell.active{outline:2px solid var(--c);outline-offset:-2px;background:#37314e}.spell.poor{opacity:.65}.spell .coolfill{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--c);pointer-events:none}.spell:disabled{opacity:.55}.actions{margin-top:5px}.actions button{min-height:42px}.footer{margin-top:4px}.selection{min-height:52px}.selection small{line-height:1.2;display:block}.sectionlabel{font-size:9px;letter-spacing:1px;color:var(--muted);font-weight:800;margin:5px 0 3px;display:flex;justify-content:space-between}.sectionlabel .hint{letter-spacing:0;font-weight:600}.footer button{min-height:27px}.modal{padding:12px;max-height:100%}.modal h2{font-size:20px}.modal p{font-size:12px;margin:6px 0}.modal button{min-height:36px;margin-top:5px}.badge{font-size:9px;top:5px;right:5px}
+@media (max-height:740px) and (max-width:600px){.shell{width:min(100%,460px);padding:5px 8px max(6px,env(safe-area-inset-bottom))}.board{width:min(100%,max(218px,calc(100dvh - 325px)));margin-inline:auto}.card strong{font-size:11px}.card small{font-size:9px}.stat{padding:4px 6px}.sectionlabel{font-size:9px}h1{font-size:20px}.top button{min-height:30px}.notice{min-height:29px}.stat b{font-size:18px}.stat:last-child b{font-size:16px}.card{min-height:47px}.spell{min-height:47px}.sectionlabel{margin-top:3px}.actions{grid-template-columns:1fr 46px 46px}.actions .primary{font-size:13px}.footer{font-size:9px}}
+@media (orientation:landscape) and (max-height:500px){.shell{width:100%;max-width:760px;display:grid;grid-template-columns:minmax(200px,1fr) minmax(280px,1fr);gap:4px 10px;align-items:start}.top,.stats,.wavebar,.notice,.sectionlabel,.cards,.selection,.spells,.actions,.footer{grid-column:2}.board{grid-column:1;grid-row:1/12;width:min(100%,calc(100dvh - 14px));justify-self:end;margin-inline:0}.top,.stats,.wavebar,.actions,.footer,.spells{margin:0}.notice{min-height:24px}.stat b{font-size:18px}.sectionlabel{margin:0}}
+.almanac-overlay{position:fixed;z-index:20;padding:10px;backdrop-filter:none;background:#0b1723ef}.almanac-modal{max-width:440px;width:100%;max-height:min(90dvh,760px);display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:13px}.almanac-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.almanac-head h2{margin:0}.almanac-head button{width:auto;margin:0;padding:0 10px;min-height:40px}.almanac-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}.almanac-tabs button{margin:0;min-height:40px;font-size:12px}.almanac-tabs button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#203e38}.almanac-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:3px}.almanac-entry{border:1px solid var(--line);border-radius:10px;padding:9px;margin:0 0 6px;background:#152533}.almanac-entry h3{font-size:14px;margin:0 0 4px}.almanac-entry p{margin:3px 0;line-height:1.35}.almanac-entry .numbers{font-size:11px;color:#d6e6f1;font-weight:700}.almanac-entry .levels{font-size:11px;line-height:1.65;color:#d6e6f1}.almanac-entry .dot{width:10px;height:10px}.footer{gap:4px}.footer button{white-space:nowrap;padding:0 5px}.footer #slots{white-space:nowrap}
+
+[hidden]{display:none!important}.top-controls{display:flex;gap:5px}.top-controls button{padding:0 8px}.campaign{width:min(100%,480px);padding:20px 14px max(20px,env(safe-area-inset-bottom));margin:auto}.campaign h1{font-size:38px;margin:5px 0 8px}.campaign-intro{color:var(--muted);font-size:13px;line-height:1.5}.campaign-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.star-total{border:1px solid #856b42;background:#2d2b28;padding:8px 12px;border-radius:12px;color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap}.stage-list{display:grid;gap:9px;margin:18px 0}.stage-card{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;text-align:left;padding:10px;width:100%;min-height:104px;background:#1a2d39}.stage-card:disabled{opacity:.63}.stage-card svg{width:80px;height:80px;border-radius:8px;background:#2c5048;border:1px solid #4c7364}.stage-card strong{font-size:16px;display:block;margin:2px 0}.stage-card small{display:block;color:#b9cbd7;font-size:11px;line-height:1.35;font-weight:600}.stage-tag{font-size:10px;color:var(--green);letter-spacing:1px}.stars{letter-spacing:2px;color:var(--gold);font-size:18px;line-height:1.2}.stars .empty{color:#72818b}.campaign-footer{font-size:11px;color:var(--muted);line-height:1.5}.stage-sub{color:var(--muted);font-size:10px;margin-top:3px;white-space:nowrap}.modal .big-stars{font-size:30px;margin:8px 0}.almanac-entry .locked-info{color:#aab0c4;font-size:11px}.almanac-entry .locked-row{color:#8c9aa5}.card small,.spell small{white-space:normal}.selection button:disabled{opacity:.65}.stage-card:focus-visible{outline:2px solid var(--green)}
+.tutorial-settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.tutorial-settings button{font-size:12px;padding:6px}.tutorial-settings button[aria-pressed=true]{color:var(--green);border-color:#598e79}.almanac-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.almanac-tabs button{font-size:11px}.tutorial-overlay{position:fixed;z-index:40;background:#091621e8;padding:14px;backdrop-filter:blur(3px)}.tutorial-modal{max-width:340px;text-align:center;padding:18px 16px;max-height:calc(100dvh - 28px);overflow:auto}.tutorial-modal h2{font-size:24px;margin:5px 0 10px}.tutorial-modal p{font-size:13px;line-height:1.5;margin:8px 0}.tutorial-modal .eyebrow{font-size:10px;color:var(--gold)}.tutorial-icon{display:grid;place-items:center;width:80px;height:80px;margin:10px auto;border:1px solid #4b6678;background:#122431;border-radius:17px}.tutorial-icon svg{width:64px;height:64px;display:block}.tutorial-numbers{font-weight:750;color:#d5e6f2!important;font-size:12px!important}.tutorial-modal button{min-height:46px;margin-top:12px}.tutorial-modal .tip{color:var(--green);font-size:12px}
+
+/* v0.29: permanent wave scout, compact action deck and mobile viewport fit. */
+.top{margin-bottom:6px}.top-controls{gap:5px}.top-controls button{min-height:36px;padding:0 12px}.stats{margin:5px 0 7px}
+.next-wave{background:#172838;border:1px solid #40596a;border-radius:12px;padding:7px 8px 8px;margin:0 0 7px;position:relative;overflow:hidden}
+.next-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;min-height:15px}
+.next-title{font-size:10px;color:#a9bfce;font-weight:850;letter-spacing:1px}.next-title b{font-size:12px;color:#f4f8fb;margin-left:5px;letter-spacing:0}
+.next-time{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:850;white-space:nowrap}
+.next-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.next-unit{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;padding:2px 3px;min-height:40px;border-radius:8px;background:#10202d;border-color:#30475a}
+.icon-wrap{width:33px;height:34px;position:relative;display:flex;align-items:flex-end;justify-content:center;flex-shrink:0}.icon-wrap svg{width:30px;height:30px;display:block}.icon-wrap .rank{position:absolute;top:-2px;left:0;right:0;text-align:center;font-size:13px;line-height:12px;font-weight:950;letter-spacing:-1px;text-shadow:0 1px 2px #101b26,0 -1px 2px #101b26}
+.next-unit b{font-size:14px;color:#eaf2f8;font-variant-numeric:tabular-nums;white-space:nowrap}.next-unit b small{font-size:11px;color:#b5c8d4;margin-right:1px}
+.next-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#263d4e;overflow:hidden}.next-progress i{display:block;height:100%;width:0;background:var(--green);opacity:.8;transition:width .15s linear}
+.next-empty{min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:11px}
+.badge{top:6px;right:6px}.notice{min-height:30px}.footer{margin-top:6px;justify-content:center}.footer #slots{font-size:11px}.top-controls #almanac{padding:0 10px}
+.enemy-detail-overlay{position:fixed;z-index:25;padding:12px}.enemy-detail-overlay .modal{max-width:300px;max-height:calc(100dvh - 24px);padding:14px}.detail-icon{display:grid;place-items:center;margin:6px auto;width:74px;height:74px;background:#122431;border:1px solid #40596a;border-radius:13px}.detail-icon .icon-wrap{width:64px;height:64px}.detail-icon svg{width:58px;height:58px}.detail-icon .rank{font-size:19px;line-height:17px}.detail-rank{font-weight:800}
+@media (max-height:740px) and (max-width:600px) and (orientation:portrait){
+ .shell{padding:5px 8px max(5px,env(safe-area-inset-bottom))}.top{margin-bottom:3px}.top-controls button{min-height:32px;padding:0 8px}.stats{margin:4px 0 5px}.next-wave{padding:5px 6px 6px;margin-bottom:5px}.next-head{margin-bottom:3px}.next-unit{min-height:34px;gap:2px;padding:1px 2px}.next-unit .icon-wrap{height:29px;width:28px}.next-unit svg{width:25px;height:25px}.next-unit b{font-size:12px}.next-unit b small{font-size:10px}.next-empty{min-height:34px}.board{width:min(100%,max(200px,calc(100dvh - 345px)))}.notice{min-height:27px;padding:3px 1px}.card{min-height:45px}.spell{min-height:44px}.actions button{min-height:40px}.footer{margin-top:4px}.footer #slots{font-size:10px}
+}
+@media (orientation:landscape) and (max-height:500px){.next-wave{grid-column:2;margin:0;padding:5px 6px 6px}.next-unit{min-height:34px}.next-unit .icon-wrap{height:29px;width:28px}.next-unit svg{width:25px;height:25px}.next-empty{min-height:34px}.board{grid-row:1/12}.top-controls button{min-height:30px}.notice{min-height:23px}.footer{margin:0}}
+@media (max-width:350px){.top-controls{gap:4px}.top-controls #almanac{padding:0 7px}.next-list{gap:4px}.next-unit{border-radius:7px}.next-title{font-size:9px}.next-time{font-size:11px}}
+
+/* Keep both the preview and action buttons visible on shorter phones. */
+@media (max-height:740px) and (max-width:600px) and (orientation:portrait){
+ .stat b{display:block}.stat{padding:3px 6px}.next-wave{padding-top:4px;padding-bottom:4px}.next-head{margin-bottom:2px}.card strong{flex-direction:row;align-items:center;justify-content:space-between;gap:2px}.card strong .price{font-size:10px}.card{min-height:42px;justify-content:center}.card small{font-size:9px}.board{width:min(100%,max(196px,calc(100dvh - 368px)))}.notice{min-height:24px}.sectionlabel{margin-top:3px;margin-bottom:2px}.spells{margin-top:3px}.footer{margin-top:3px}
+}
+@media (orientation:landscape) and (max-height:500px){.shell{row-gap:2px}.stat b{display:block}.stat{padding:3px 6px}.card strong{flex-direction:row;align-items:center;justify-content:space-between;gap:3px}.card{min-height:40px;justify-content:center}.spell{min-height:40px}.actions button{min-height:38px}.notice{min-height:24px}.next-wave{padding:4px 6px}.next-head{margin-bottom:3px}}
+
+/* Compact next-wave strip. Leave the board and action deck dimensions unchanged. */
+.next-wave{display:flex;align-items:center;gap:4px;height:38px;padding:2px 5px 4px;margin-bottom:5px;min-width:0}
+.next-head{display:contents}.next-title{order:0;font-size:9px;letter-spacing:.2px;white-space:nowrap;flex:none}.next-title b{font-size:11px;margin-left:1px}.next-list{order:1;display:flex;flex:1;min-width:0;justify-content:center;gap:2px}.next-time{order:3;flex:none;font-size:10px;min-width:27px;text-align:right;white-space:nowrap}.next-unit{min-height:29px;height:29px;min-width:0;flex:0 1 58px;padding:0 2px;gap:1px;border-radius:6px}.next-unit .icon-wrap{width:23px;height:26px}.next-unit .icon-wrap svg{width:22px;height:22px}.next-unit .rank{font-size:11px;line-height:10px;top:-1px}.next-unit b{font-size:12px}.next-unit b small{font-size:9px;margin:0}.next-empty{order:1;flex:1;min-width:0;min-height:0;font-size:10px;line-height:1.1}
+@media(max-width:350px){.next-wave{gap:3px;padding-inline:4px}.next-title{font-size:8px}.next-title b{font-size:10px}.next-unit{padding:0 1px}.next-unit .icon-wrap{width:19px;height:25px}.next-unit .icon-wrap svg{width:19px;height:19px}.next-unit b{font-size:11px}.next-unit b small{font-size:8px}.next-time{font-size:9px}}
+@media(orientation:landscape) and (max-height:500px){.next-wave{margin:0;height:35px}}
+.stage-card{min-height:106px;cursor:default;border:1px solid var(--line);border-radius:12px}.stage-card.locked{background:#14222e}.stage-card.locked>svg{opacity:.55}.stage-card .stage-info{min-width:0}.stage-card .stage-name{margin:2px 0}.stage-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}.stage-actions button{min-height:34px;font-size:11px;padding:4px;white-space:nowrap}.stage-actions .rush-btn{color:var(--gold);border-color:#81673a;background:#342e27}.stage-actions .rush-btn:disabled{border-color:var(--line);color:var(--muted);background:#172838}.stage-result{display:flex;align-items:center;gap:6px;margin-top:2px}.rush-medal{font-size:12px;color:var(--gold);font-weight:900;white-space:nowrap}.rush-medal.unearned{color:#788d9a}.star-total{font-size:12px;text-align:right;line-height:1.6}.dev-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;background:#172838;border:1px solid var(--line);padding:10px;border-radius:12px}.dev-setting strong{display:block;font-size:13px}.dev-setting small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.switch{flex:none;width:50px;min-height:28px;height:28px;border-radius:30px;padding:3px;background:#344858}.switch span{display:block;width:20px;height:20px;background:#a7bac6;border-radius:50%;transition:transform .15s}.switch[aria-checked=true]{background:#2e8062;border-color:#77e2b1}.switch[aria-checked=true] span{transform:translateX(20px);background:#e3fff3}.rush-award{margin:10px 0;color:var(--gold);font-size:23px;font-weight:900}.dev-run-note{color:var(--gold)!important}
+
+/* v0.29: stable action slots, with neutral placeholders for unrevealed abilities. */
+.card.locked-slot,.spell.locked-slot{position:relative;background:#202a33;border:1px solid #35434e;opacity:1;cursor:default;outline:none;padding:5px;}
+.card.locked-slot>* ,.spell.locked-slot>*{visibility:hidden;}
+.card.locked-slot::after,.spell.locked-slot::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238695a1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3M12 14v3'/%3E%3C/svg%3E");pointer-events:none;}
+/* Three challenge buttons, and monochrome achievement icons that work on mobile. */
+.stage-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.stage-actions button{padding:4px 2px;font-size:11px;min-width:0}.stage-actions .siege-btn{color:var(--gold);border-color:#81673a;background:#342e27}.stage-actions .siege-btn:disabled{border-color:var(--line);color:var(--muted);background:#172838}.challenge-mark{display:inline-flex;align-items:center;justify-content:center;color:var(--gold);line-height:1}.challenge-mark.unearned{color:#788d9a}.stage-card .challenge-mark svg,.challenge-mark svg{width:15px;height:17px;display:block;background:none;border:0;border-radius:0;fill:currentColor}.rush-award .challenge-mark svg{width:32px;height:36px}.rush-award .challenge-mark{vertical-align:middle}.stage-result{gap:5px}.stage-result .stars{letter-spacing:1.4px}.stage-actions button:disabled{opacity:.55}.selection .sell:disabled{white-space:nowrap}
+@media(max-width:350px){.stage-card{grid-template-columns:61px minmax(0,1fr);gap:8px;padding:8px}.stage-card>svg{width:61px;height:61px}.stage-actions button{font-size:10px}}
+
+.almanac-entry.illustrated{display:grid;grid-template-columns:46px minmax(0,1fr);gap:9px;align-items:start}
+.almanac-art{display:grid;place-items:center;width:46px;height:46px;box-sizing:border-box;border:1px solid #3c5666;border-radius:9px;background:#10212c;color:var(--art);margin-top:1px;overflow:hidden}
+.almanac-art svg{display:block;width:40px;height:40px}.almanac-art .art-glyph{font-size:23px;font-weight:800;letter-spacing:-2px;line-height:1}.almanac-art .art-glyph.pair{font-size:17px;letter-spacing:0}.almanac-entry-body{min-width:0}.almanac-entry-body h3{margin-top:1px}
+@media(max-width:350px){.almanac-entry.illustrated{grid-template-columns:40px minmax(0,1fr);gap:7px}.almanac-art{width:40px;height:40px}.almanac-art svg{width:35px;height:35px}}
+
+:root{--bg:#131c26;--panel:#202b36;--line:#44505b;--gold:#eac27b;--green:#88dfb6;--violet:#c6a7ff;--muted:#a7b2bd}
+body{background:radial-gradient(ellipse at 50% 0,#2b3c45,#131c26 72%)}.board{border-color:#73716e}.eyebrow{color:#a5cbbf}
+.card strong>span:first-child{display:flex;align-items:center;gap:3px}.card strong .dot{display:none}.card-art{width:19px;height:19px;display:inline-block;flex-shrink:0;vertical-align:middle}.card-art svg{display:block;width:100%;height:100%}.spell strong{display:flex;align-items:center;gap:3px}.spell .card-art{width:17px;height:17px}.locked-slot .card-art{display:none!important}.card .price{line-height:1}.card strong{gap:1px}.campaign h1{font-size:clamp(27px,7.9vw,38px)}@media(max-width:350px){.card-art{width:15px;height:15px}.spell .card-art{width:14px;height:14px}.spell small{font-size:9px}.stat span{letter-spacing:0}.top h1{font-size:19px}}
+
+.resource-icon{display:inline-flex!important;width:1.14em;height:1.14em;vertical-align:-.19em;flex-shrink:0;line-height:1;align-items:center;justify-content:center;letter-spacing:0!important}.resource-icon svg{display:block;width:100%;height:100%}.stat>span{display:flex;align-items:center;gap:3px}.stat>span .resource-icon{width:13px;height:13px}.tower-level-row{display:flex;align-items:center;gap:4px;min-height:33px;line-height:1.25}.tower-level-art{width:30px;height:30px;flex:none;display:inline-block}.tower-level-art svg{width:100%;height:100%;display:block}.tower-level-row.locked-row{min-height:24px}.selection .resource-icon{display:inline-flex!important}
+.enemy-group-divider{border:0;border-top:2px solid var(--line);margin:12px 4px;opacity:.75}
+
+.wave-scout{display:flex;flex-direction:column;align-items:stretch;gap:0;height:38px;padding:2px 4px 4px;min-width:0}
+.scout-row{display:flex;align-items:center;gap:3px;min-height:29px;flex:1;min-width:0}
+.scout-row .next-title{width:58px;flex:none;font-size:8px;letter-spacing:0}.scout-row .next-title b{font-size:10px}
+.scout-row .next-time{width:43px;flex:none;font-size:9px;text-align:right}.scout-row .next-empty{order:1;flex:1;min-height:0;font-size:10px}.scout-row .next-list{justify-content:flex-start}.scout-row .next-unit{height:27px;min-height:27px;flex:0 1 59px;padding:0 1px}.scout-row .next-unit b{font-size:11px}.scout-row .next-unit b small{font-size:8px}.scout-row .next-unit .icon-wrap{width:21px;height:24px;flex-shrink:0}.scout-row .next-unit svg{width:20px;height:20px}
+@media(max-width:350px){.scout-row .next-title{width:49px}.scout-row .next-time{width:34px}.scout-row .next-unit .icon-wrap{width:17px}.scout-row .next-unit svg{width:17px;height:17px}.scout-row .next-unit b{font-size:10px}}
+@media(max-height:740px) and (max-width:600px) and (orientation:portrait){.board{width:min(100%,max(165px,calc(100dvh - 374px)))}}
+@media(orientation:landscape) and (max-height:500px){.wave-scout{height:35px}.board{grid-row:1/12}}
+.almanac-art .art-glyph.pair{font-size:14px;letter-spacing:-1px}
+.tutorial-icon.upgrade-preview{width:100%;max-width:240px;height:80px;display:flex;justify-content:center;gap:6px}.tutorial-icon.upgrade-preview svg{width:30%;max-width:64px;height:auto;flex-shrink:0}
+.campaign-almanac{width:100%;margin:0 0 12px;min-height:38px;font-size:13px;font-weight:650;color:var(--text);border-color:#40596a}
+
+/* Almanac: stage-specific wave roster, shared enemy art and rank marks. */
+.almanac-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.almanac-tabs button{min-width:0;padding:2px;font-size:11px}
+.wave-book-head{position:sticky;top:0;z-index:2;background:#172838;padding:1px 0 8px}
+.wave-book-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.wave-book-levels button{margin:0;padding:2px 4px;min-height:35px;font-size:12px}
+.wave-book-levels button[aria-pressed=true]{color:var(--green);background:#203e38;border-color:var(--green)}
+.wave-book-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 1px 0;color:var(--muted);font-size:12px}
+.wave-book-caption strong{color:var(--text);font-size:13px}
+.wave-book-entry{background:#152533;border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 6px}
+.wave-book-entry h3{font-size:12px;margin:0 0 7px;display:flex;gap:7px;align-items:baseline;font-weight:700}
+.wave-book-index{color:var(--green);font-size:12px;white-space:nowrap;letter-spacing:.4px}
+.wave-book-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.wave-book-unit{min-width:0;display:flex;flex-direction:column;align-items:center;padding:3px 1px 4px;border:1px solid #30475a;border-radius:7px;background:#10202d;text-align:center}
+.wave-book-unit .icon-wrap{width:36px;height:37px}
+.wave-book-unit .icon-wrap svg{width:33px;height:33px}
+.wave-book-unit .rank{font-size:12px;top:0;line-height:10px}
+.wave-book-count{font-size:13px;font-weight:800;line-height:1.1;color:#eaf2f8;font-variant-numeric:tabular-nums}
+.wave-book-name{font-size:9px;line-height:1.2;color:var(--muted);max-width:100%;overflow-wrap:anywhere;margin-top:3px}
+@media(max-width:350px){.almanac-tabs{gap:3px}.almanac-tabs button{font-size:10px;padding:1px}.wave-book-entry{padding:6px}.wave-book-units{gap:3px}.wave-book-name{font-size:8px}}
+
+
+.settings-overlay{position:fixed;z-index:19;padding:14px;background:#0b1723ed}
+.settings-modal{max-width:360px;text-align:left;padding:16px;max-height:calc(100dvh - 28px);overflow:auto}
+.settings-modal .almanac-head{margin-bottom:12px}.settings-modal .almanac-head h2{font-size:22px}
+.settings-modal .almanac-head button{min-height:40px}.settings-modal #campaignAlmanac{margin:0 0 10px;min-height:44px}
+.settings-modal .tutorial-settings{margin:0;gap:8px}.settings-modal .tutorial-settings button{min-height:44px;margin:0}
+.settings-modal .dev-setting{margin:10px 0 0}.settings-modal .switch{width:50px;min-height:28px;height:28px;margin:0;flex:none}
+
+/* Compact campaign toolbar: stars and settings share the top-right corner. */
+.campaign-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center}
+.campaign-top h1{grid-column:1/-1;font-size:clamp(28px,9.2vw,38px);margin:0 0 5px}
+.campaign-top .eyebrow{letter-spacing:1.5px;white-space:nowrap}
+.campaign-tools{display:flex;align-items:center;gap:7px}
+.campaign-tools .star-total{font-size:13px;padding:7px 10px;border-radius:10px}
+.settings-icon{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;margin:0;border-radius:11px;color:var(--muted);background:#172838}
+.settings-icon svg{width:21px;height:21px;display:block;pointer-events:none}
+.campaign-intro{margin-top:8px}
+
+/* Larger scout artwork, without increasing the height of the wave strip. */
+.wave-scout{overflow:visible}
+.scout-row .next-unit{overflow:visible}
+.scout-row .next-unit .icon-wrap{width:30px;height:24px;position:relative;overflow:visible}
+.scout-row .next-unit .icon-wrap svg{position:absolute;left:50%;top:50%;width:38px;height:38px;max-width:none;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.scout-row .next-unit .rank{z-index:2;top:-5px;pointer-events:none;text-shadow:0 1px 2px #101b26,0 -1px 2px #101b26,1px 0 2px #101b26,-1px 0 2px #101b26}
+.scout-row .next-unit b{position:relative;z-index:1;text-shadow:0 1px 2px #10202d,0 -1px 2px #10202d,1px 0 2px #10202d,-1px 0 2px #10202d}
+@media(max-width:350px){.scout-row .next-unit .icon-wrap{width:25px}.scout-row .next-unit .icon-wrap svg{width:32.3px;height:32.3px}}
+/* The star counter stays unchanged; the settings button matches its height. */
+.campaign-tools .settings-icon{font-size:13px;line-height:1.6;width:36.8px;height:36.8px;min-height:0;border-radius:10px}
+.campaign-tools .settings-icon svg{width:18px;height:18px}
+
+.language-setting{border:1px solid var(--line);border-radius:11px;padding:10px;margin:0 0 10px;background:#152533;font-size:12px;font-weight:750;color:var(--muted)}
+.language-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}.language-options button{margin:0;min-height:40px;font-size:13px}.language-options button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#203e38}
+html[lang=tr] .almanac-tabs button{font-size:10px;overflow-wrap:anywhere}html[lang=tr] .spell strong{font-size:11px;white-space:normal;line-height:1.12}html[lang=tr] .card strong>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere}html[lang=tr] .card strong{font-size:11px}html[lang=tr] .card small{white-space:normal}html[lang=tr] .stage-actions button{font-size:11px;padding-inline:2px}html[lang=tr] .scout-row .next-title{font-size:7.5px}html[lang=tr] .scout-row .next-time{font-size:8px}html[lang=tr] .notice{font-size:10.5px}html[lang=tr] .selection button{padding-inline:5px;font-size:10px}html[lang=tr] .top-controls #almanac{padding:0 6px}
+@media(max-width:350px){html[lang=tr] .card strong{font-size:10px}html[lang=tr] .spell strong{font-size:10px}html[lang=tr] .spell .card-art{width:13px;height:13px}html[lang=tr] .top-controls button{font-size:10px}html[lang=tr] .card-art{width:13px;height:13px}html[lang=tr] .stage-actions button{font-size:10px}}
+
+html[lang=tr] .card strong{gap:3px}html[lang=tr] .card strong>span:first-child{gap:2px}html[lang=tr] .card .price{flex-shrink:0;white-space:nowrap}html[lang=tr] .card strong>span:first-child .card-art{flex-shrink:0}
+@media(max-width:350px){html[lang=tr] .card strong{font-size:9.5px;gap:2px}html[lang=tr] .card .price{font-size:9px}html[lang=tr] .card strong>span:first-child .card-art{width:12px;height:12px}}
+</style></head>
+<body><section class="campaign" id="campaign"><div class="campaign-top"><div class="eyebrow">CAMPAIGN / V0.40</div><div class="campaign-tools"><div class="star-total" id="starTotal">★ 0 / 20</div><button class="settings-icon" id="openSettings" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.11 9.05 L19.50 10.27 L21.85 10.26 L21.85 13.74 L19.50 13.73 L19.11 14.95 L19.11 14.95 L18.53 16.08 L20.19 17.74 L17.74 20.19 L16.08 18.53 L14.95 19.11 L14.95 19.11 L13.73 19.50 L13.74 21.85 L10.26 21.85 L10.27 19.50 L9.05 19.11 L9.05 19.11 L7.92 18.53 L6.26 20.19 L3.81 17.74 L5.47 16.08 L4.89 14.95 L4.89 14.95 L4.50 13.73 L2.15 13.74 L2.15 10.26 L4.50 10.27 L4.89 9.05 L4.89 9.05 L5.47 7.92 L3.81 6.26 L6.26 3.81 L7.92 5.47 L9.05 4.89 L9.05 4.89 L10.27 4.50 L10.26 2.15 L13.74 2.15 L13.73 4.50 L14.95 4.89 L14.95 4.89 L16.08 5.47 L17.74 3.81 L20.19 6.26 L18.53 7.92 L19.11 9.05 Z"/><circle cx="12" cy="12" r="3.3"/></svg></button></div><h1>AETHERSTONE<span style="color:var(--green)">.</span></h1></div><p class="campaign-intro">Aetherstone yields solid Ore and volatile Aether. Defend the reserves from the Hollow Legion, an army of armor, spirits and constructs animated by stolen Aether. Win to advance; three stars unlock Rush and Siege, each worth one additional star.</p><div class="stage-list" id="stageList"></div><div class="campaign-footer" id="saveNote">Progress is saved on this device when browser storage is available. 18–20 lives: ★★★ · 12–17: ★★ · 1–11: ★</div></section><main class="shell" id="gameShell" hidden>
+<header class="top"><div><div class="eyebrow"><span id="stageLabel">TOWER DEFENSE / V0.40</span></div><h1>AETHERSTONE<span style="color:var(--green)">.</span></h1></div><div class="top-controls"><button id="almanac">Almanac</button><button id="campaignBtn">Menu</button></div></header>
+<section class="stats" aria-label="Game status"><div class="stat"><span>Ore</span><b id="gold">120</b><small id="income">+0.00/s</small></div><div class="stat"><span>Aether</span><b id="mana">0</b><small id="manaIncome">+0.00/s</small></div><div class="stat"><span>Lives</span><b id="life">20</b></div><div class="stat"><span>Wave</span><b id="wave">0 / 6</b></div></section>
+<section class="next-wave wave-scout" aria-label="Upcoming enemy spawns"><div class="scout-row"><span class="next-title" id="nextTitle">NEXT <b>01</b></span><div class="next-list" id="nextList"></div><div class="next-empty" id="nextEmpty" hidden>All enemies spawned</div><span class="next-time" id="nextTime">Ready</span></div><div class="next-progress" aria-hidden="true"><i id="progress"></i></div></section>
+<div class="board"><canvas id="game" width="360" height="360" aria-label="Game map. Tap a build site or target a spell."></canvas><span class="badge" id="badge">PREPARE</span><div class="overlay" id="overlay"><div class="modal" id="modal"></div></div></div>
+<div class="notice" id="notice" aria-live="polite">Build extractors for ore and aether. Use open + sites.</div>
+<div class="cards" id="cards">
+<button class="card" style="--c:#77e2b1" data-type="arrow" aria-pressed="false"><strong><span><i class="dot"></i>Piercer</span><span class="price">60 O</span></strong><small>Single hit</small></button>
+<button class="card" style="--c:#ff8b68" data-type="cannon" aria-pressed="false"><strong><span><i class="dot"></i>Blaster</span><span class="price">60 O</span></strong><small>Splash</small></button>
+<button class="card" style="--c:#efc568" data-type="mine" aria-pressed="false"><strong><span><i class="dot"></i>Extractor</span><span class="price">60 O</span></strong><small>+12 O / +4 A</small></button>
+</div>
+<div class="selection" id="selection"><div><strong id="towerName"></strong><small id="towerInfo"></small></div><button class="up" id="upgrade"></button><button class="sell" id="sell"></button></div>
+<div class="sectionlabel"><span>SPELLS</span><span class="hint">Select, then tap map</span></div>
+<div class="spells" id="spells">
+<button class="spell" style="--c:#c6abff" data-spell="frighten" aria-pressed="false"><strong>Dread</strong><small id="frightenStatus">40 aether · 12s</small><i class="coolfill"></i></button>
+<button class="spell" style="--c:#ffad80" data-spell="meteor" aria-pressed="false"><strong>Starfall</strong><small id="meteorStatus">30 · 15s</small><i class="coolfill"></i></button>
+<button class="spell" style="--c:#8fe6cf" data-spell="unlock" aria-pressed="false"><strong>Dispel</strong><small id="unlockStatus">20 aether · 8s</small><i class="coolfill"></i></button>
+</div>
+<div class="actions"><button class="primary" id="start">Start wave 1 ▶</button><button class="secondary" id="speed" aria-label="Game speed">1×</button><button class="secondary" id="pause" aria-label="Pause">Ⅱ</button></div>
+</main>
+<div class="overlay settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal settings-modal"><div class="almanac-head"><h2 id="settingsTitle">Settings</h2><button id="closeSettings" aria-label="Close settings">Back ✕</button></div><div class="language-setting"><div id="languageLabel">Language / Dil</div><div class="language-options" role="group" aria-labelledby="languageLabel"><button type="button" data-language="en" aria-pressed="true">English</button><button type="button" data-language="tr" aria-pressed="false">Türkçe</button></div></div><button class="campaign-almanac" id="campaignAlmanac">Almanac</button><div class="tutorial-settings"><button id="tutorialToggle" aria-pressed="true">Show Tutorials: ON</button><button id="tutorialReset">Reset Tutorials</button></div><div class="dev-setting"><div><strong>Developer Mode</strong><small id="devNote">Unlock all levels and challenges for testing.</small></div><button id="devToggle" class="switch" role="switch" aria-checked="false" aria-label="Developer Mode"><span></span></button></div></div></div>
+<div class="overlay almanac-overlay" id="almanacOverlay" role="dialog" aria-modal="true" aria-labelledby="almanacTitle"><div class="modal almanac-modal"><div class="almanac-head"><h2 id="almanacTitle">Almanac</h2><button id="closeAlmanac" aria-label="Close almanac">Back ✕</button></div><div class="almanac-tabs" aria-label="Almanac categories"><button data-almanac="enemies" aria-pressed="true">Enemies</button><button data-almanac="towers" aria-pressed="false">Towers</button><button data-almanac="spells" aria-pressed="false">Spells</button><button data-almanac="mechanics" aria-pressed="false">Mechanics</button><button data-almanac="waves" aria-pressed="false">Waves</button></div><div class="almanac-content" id="almanacContent"></div></div></div>
+<div class="overlay tutorial-overlay" id="tutorialOverlay" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle"><div class="modal tutorial-modal" id="tutorialModal"></div></div>
+<script>
+ 'use strict';
+
+// Localization is presentation-only. Stable IDs, saves, stats and wave data stay unchanged.
+const LANGUAGE_KEY='aetherstone-language';
+let language='en';
+try{if(localStorage.getItem(LANGUAGE_KEY)==='tr')language='tr';}catch{}
+const TR={"Ore": "Cevher", "Aether": "Eter", "Piercer": "Delici", "Blaster": "Patlatıcı", "Extractor": "Çıkarıcı", "Dread": "Dehşet", "Starfall": "Yıldız Düşüşü", "Dispel": "Büyü Bozma", "Hollow Legion": "Boşluk Lejyonu", "Grunt": "Piyade", "Runner": "Koşucu", "Swarm": "Sürü", "Splitter": "Bölünen", "Spawnling": "Yavru", "Brute": "Azman", "Shieldbearer": "Kalkanlı", "Shaman": "Şaman", "Quad": "Dörtlü", "Warlord": "Savaş Lordu", "Regular": "Sıradan", "Veteran": "Kıdemli", "Elite": "Elit", "Champion": "Şampiyon", "Normal": "Normal", "Rush": "Akın", "Siege": "Kuşatma", "The Outpost": "Karakol", "Iron Valley": "Demir Vadisi", "Cursed Lands": "Lanetli Topraklar", "Aetherheart": "Eter Kalbi", "Defend the first Aetherstone outpost": "İlk Aetherstone karakolunu savun", "Secure the ore-rich valley": "Cevher zengini vadiyi koru", "Break the ancient seals": "Kadim mühürleri kır", "Defend the heart of the reserve": "Rezervin kalbini savun", "Aetherstone yields solid Ore and volatile Aether. Defend the reserves from the Hollow Legion, an army of armor, spirits and constructs animated by stolen Aether. Win to advance; three stars unlock Rush and Siege, each worth one additional star.": "Aetherstone, katı Cevher ve uçucu Eter sağlar. Rezervleri, çalınmış Eterle canlanan zırhlar, ruhlar ve yapılardan oluşan Boşluk Lejyonu'na karşı savun. İlerlemek için kazan; üç yıldız, her biri ek bir yıldız kazandıran Akın ve Kuşatma modlarını açar.", "Settings": "Ayarlar", "Close settings": "Ayarları kapat", "Close almanac": "Ansiklopediyi kapat", "Back ✕": "Geri ✕", "Almanac": "Ansiklopedi", "Almanac categories": "Ansiklopedi kategorileri", "Menu": "Menü", "Enemies": "Düşmanlar", "Towers": "Kuleler", "Spells": "Büyüler", "Mechanics": "Mekanikler", "Waves": "Dalgalar", "Lives": "Can", "Wave": "Dalga", "Game status": "Oyun durumu", "Upcoming enemy spawns": "Gelecek düşmanlar", "Game map. Tap a build site or target a spell.": "Oyun haritası. Bir inşa alanına veya büyü hedefine dokun.", "Single hit": "Tekli hasar", "Splash": "Alan hasarı", "SPELLS": "BÜYÜLER", "Select, then tap map": "Seç, haritaya dokun", "Game speed": "Oyun hızı", "Pause": "Duraklat", "Pause / resume": "Duraklat / devam et", "Show Tutorials: ON": "Öğreticiler: AÇIK", "Show Tutorials: OFF": "Öğreticiler: KAPALI", "Reset Tutorials": "Öğreticileri sıfırla", "Tutorials reset ✓": "Öğreticiler sıfırlandı ✓", "Developer Mode": "Geliştirici modu", "Unlock all levels and challenges for testing.": "Test için tüm bölümleri ve mücadeleleri aç.", "ON · All challenges open. Test results are not saved.": "AÇIK · Tüm mücadeleler açık. Test sonuçları kaydedilmez.", "OFF · Unlock all levels and challenges for testing.": "KAPALI · Test için tüm bölümleri ve mücadeleleri aç.", "Progress is saved on this device when browser storage is available.": "Tarayıcı depolaması kullanılabiliyorsa ilerleme bu cihazda kaydedilir.", "Browser storage unavailable: progress lasts only in this open page.": "Tarayıcı depolaması kullanılamıyor: ilerleme yalnızca bu açık sayfada korunur.", "Each challenge victory adds one star.": "Her mücadele zaferi bir yıldız kazandırır.", "3 lives · halved intermissions · forced 2× · no pause": "3 can · yarı bekleme süresi · zorunlu 2× hız · duraklatma yok", "3 lives · both directions · no selling": "3 can · çift yönlü saldırı · satış yok", "Earn 3 stars in Normal to unlock": "Açmak için Normal modda 3 yıldız kazan", "3 lives · halved intermissions · 2× speed · no pause.": "3 can · yarı bekleme süresi · 2× hız · duraklatma yok.", "3 lives · two simultaneous entry gates · no tower sales.": "3 can · eş zamanlı iki giriş · kule satışı yok.", "Tower Placement": "Kule Yerleştirme", "Tower Upgrades": "Kule Yükseltme", "Level II Towers": "Seviye II Kuleler", "Level III Towers": "Seviye III Kuleler", "Level IV Towers": "Seviye IV Kuleler", "Selling Towers": "Kule Satışı", "Sealed Sites": "Mühürlü Alanlar", "Double-Sealed Sites": "Çift Mühürlü Alanlar", "Select a tower card, then tap a free + site on the map. Towers can only be built on marked sites.": "Bir kule kartı seç, ardından haritadaki boş + alana dokun. Kuleler yalnızca işaretli alanlara inşa edilebilir.", "Tap the selected card again to cancel.": "İptal etmek için seçili karta tekrar dokun.", "Fires focused crystal bolts at one enemy at a time.": "Her atışta tek bir düşmana yoğunlaştırılmış kristal mermi fırlatır.", "60 ore · 32 damage every 1.2s.": "60 cevher · 1,2 sn'de bir 32 hasar.", "Launches explosive crystal rounds that damage nearby enemies.": "Hedefin yakınındaki düşmanlara da hasar veren patlayıcı kristal mermiler atar.", "60 ore · 16 damage every 1.8s · splash radius 43.659.": "60 cevher · 1,8 sn'de bir 16 hasar · etki yarıçapı 43,659.", "Breaks one magical seal on a build site. Each successful cast increases the aether cost by 5.": "İnşa alanındaki bir büyü mührünü kırar. Her başarılı kullanım Eter maliyetini 5 artırır.", "Forces enemies in the target area to walk backwards for 4 seconds.": "Hedef alandaki düşmanları 4 saniye boyunca geri yürütür.", "Deals 2.5× its cost on impact, doubled at the center. Burning ground deals the normal impact damage again over 5s. Radius grows with cost.": "Düşüşte maliyetinin 2,5 katı hasar verir; merkezde hasar ikiye katlanır. Yanan zemin 5 saniyede normal düşüş hasarı kadar daha hasar verir. Yarıçap maliyetle büyür.", "40 aether · 12s cooldown. Select the spell, then tap the map.": "40 eter · 12 sn bekleme. Büyüyü seç, ardından haritaya dokun.", "Refines Aetherstone into Ore and Aether every 12s.": "Aetherstone'u işleyerek 12 saniyede bir Cevher ve Eter üretir.", "60 ore · Lv. I: 12 ore + 4 aether per production.": "60 cevher · Sv. I: Üretim başına 12 cevher + 4 eter.", "Select a tower and tap Upgrade to increase its power.": "Bir kule seç ve gücünü artırmak için Yükselt'e dokun.", "Lv. II costs 100 ore.": "Sv. II maliyeti 100 cevher.", "Piercer, Blaster and Extractor can now be upgraded to Level III.": "Delici, Patlatıcı ve Çıkarıcı artık III. seviyeye yükseltilebilir.", "Piercer, Blaster and Extractor can now be upgraded to Level IV.": "Delici, Patlatıcı ve Çıkarıcı artık IV. seviyeye yükseltilebilir.", "Upgrade cost: 180 ore.": "Yükseltme maliyeti: 180 cevher.", "Upgrade cost: 300 ore.": "Yükseltme maliyeti: 300 cevher.", "Select a tower and tap Sell to recover 65% of its total Ore cost.": "Bir kule seç ve toplam Cevher maliyetinin %65'ini geri almak için Sat'a dokun.", "Use Dispel on a sealed site to make it buildable.": "Mühürlü bir alanı inşa edilebilir hâle getirmek için Büyü Bozma'yı kullan.", "20 aether initially · 8s cooldown.": "Başlangıçta 20 eter · 8 sn bekleme.", "Use Dispel twice to make a double-sealed site buildable.": "Çift mühürlü bir alanı açmak için Büyü Bozma'yı iki kez kullan.", "A standard Hollow Legion soldier.": "Boşluk Lejyonu'nun sıradan bir askeri.", "A swift spectral scout.": "Hızlı bir hayalet keşif eri.", "A heavily armored stone construct.": "Ağır zırhlı bir taş yapı.", "Animated masks that arrive in tight packs.": "Sıkışık gruplar hâlinde gelen canlanmış maskeler.", "Takes 60% less damage from Piercers.": "Delicilerden %60 daha az hasar alır.", "Heals nearby non-Shaman allies every 2s: 12 / 24 / 48 HP by rank.": "Yakınındaki diğer Şamanlar dışındaki müttefikleri 2 saniyede bir iyileştirir: rütbeye göre 12 / 24 / 48 can.", "Splits into two Spawnlings of the same rank on death.": "Öldüğünde aynı rütbede iki Yavruya bölünür.", "A fast shard released by a Splitter.": "Bölünen'den çıkan hızlı bir ruh parçası.", "Splits into two Splitters of the same rank on death.": "Öldüğünde aynı rütbede iki Bölünen çıkarır.", "Fear Resistance: reduces Dread duration by 50%.": "Korku Direnci: Dehşet'in süresini %50 azaltır.", "NEW ENEMY DISCOVERED": "YENİ DÜŞMAN", "NEW ENEMY RANK": "YENİ DÜŞMAN RÜTBESİ", "NEW BUILDING": "YENİ YAPI", "NEW SPELL": "YENİ BÜYÜ", "NEW TOWER LEVEL": "YENİ KULE SEVİYESİ", "NEW SITE TYPE": "YENİ ALAN TÜRÜ", "NEW TOWER ACTION": "YENİ KULE İŞLEMİ", "BUILDING BASICS": "İNŞA TEMELLERİ", "Continue": "Devam et", "Rank health: I ×1 · II ×3 · III ×9.": "Rütbeye göre can: I ×1 · II ×3 · III ×9.", "Focused crystal bolts.": "Yoğunlaştırılmış kristal mermiler.", "Aether is volatile energy refined from Aetherstone. During play, 1% of your current Aether dissipates per second. There is no storage limit.": "Eter, Aetherstone'dan elde edilen uçucu enerjidir. Oyun sırasında mevcut Eterin her saniye %1'i dağılır. Depolama sınırı yoktur.", "Campaign levels": "Harekât bölümleri", "Locked": "Kilitli", "Locked.": "Kilitli.", "Locked tower slot": "Kilitli kule yuvası", "Locked spell slot": "Kilitli büyü yuvası", "Upgrade 🔒": "Yükselt 🔒", "Sell 🔒": "Sat 🔒", "Upgrade": "Yükselt", "Sell": "Sat", "Max level": "En yüksek seviye", "No sale": "Satış yok", "Towers cannot be sold in Siege": "Kuşatma'da kule satılamaz", "ENEMY DETAILS": "DÜŞMAN BİLGİSİ", "Health": "Can", "Speed": "Hız", "Back to game": "Oyuna dön", "Restart level": "Bölümü yeniden başlat", "Campaign map": "Harekât haritası", "Restarting or leaving ends the current battle.": "Yeniden başlatmak veya çıkmak mevcut savaşı sona erdirir.", "Victory!": "Zafer!", "Defeat!": "Yenilgi!", "Victory": "Zafer", "Defeat": "Yenilgi", "Your base fell. Try a new strategy.": "Üssün düştü. Yeni bir strateji dene.", "Campaign complete!": "Harekât tamamlandı!", "Developer test · stars and challenge awards not saved.": "Geliştirici testi · yıldızlar ve mücadele ödülleri kaydedilmedi.", "Next level ▶": "Sonraki bölüm ▶", "Kills": "Öldürülen", "Play again": "Tekrar oyna", "Copy playtest report": "Test raporunu kopyala", "Report (select and copy):": "Rapor (seç ve kopyala):", "Report copied!": "Rapor kopyalandı!", "Siege: defend both gates. Towers cannot be sold.": "Kuşatma: İki girişi de savun. Kuleler satılamaz.", "Rush: 2× speed, no pause. Prepare your defenses.": "Akın: 2× hız, duraklatma yok. Savunmanı hazırla.", "Your two extractors supply ore and aether. Build your defenses.": "İki Çıkarıcın cevher ve eter üretir. Savunmanı kur.", "Build extractors for ore and aether. Scout the next wave above.": "Cevher ve eter için Çıkarıcı kur. Sıradaki dalgayı yukarıdan incele.", "Build extractors for ore and aether. Use open + sites.": "Cevher ve eter için Çıkarıcı kur. Açık + alanları kullan.", "Average aether production minus 1% decay per game second": "Saniye başına ortalama eter üretimi eksi %1 buharlaşma", "FINISHED": "BİTTİ", "PAUSED": "DURAKLATILDI", "PREPARE": "HAZIRLIK", "Game over": "Oyun bitti", "Clear remaining enemies": "Kalan düşmanları yok et", "Rush cannot be paused": "Akın duraklatılamaz", "Rush is locked at 2×": "Akın 2× hızda sabit", "Change speed": "Hızı değiştir", "All sites open": "Tüm alanlar açık", "All sites are unlocked.": "Tüm alanlar açıldı.", "All seals broken!": "Tüm mühürler kırıldı!", "Build selection cancelled.": "İnşa seçimi iptal edildi.", "Spell cancelled.": "Büyü iptal edildi.", "Tap the map to cast Starfall.": "Yıldız Düşüşü için haritaya dokun.", "Tap spell again to cancel.": "İptal etmek için büyüye tekrar dokun.", "Choose a sealed site (rune circle).": "Mühürlü bir alan seç (rün halkası).", "Tower selected.": "Kule seçildi.", "Tower selected · Upgrade or sell.": "Kule seçildi · Yükselt veya sat.", "Select a tower type to build.": "İnşa etmek için kule türü seç.", "Sealed site. Use the Dispel spell.": "Mühürlü alan. Büyü Bozma'yı kullan.", "You can only build on open + sites.": "Yalnızca açık + alanlara inşa edebilirsin.", "Select a tower type below, then tap a free + site.": "Aşağıdan bir kule türü seç ve boş + alana dokun.", "Extractor built! Generates ore and aether every 12s after wave 1 starts.": "Çıkarıcı inşa edildi! İlk dalgadan itibaren 12 saniyede bir cevher ve eter üretir.", "Tap tower to upgrade.": "Yükseltmek için kuleye dokun.", "Tower sold.": "Kule satıldı.", "CURRENT": "MEVCUT", "NEXT": "SONRAKİ", "WAVE": "DALGA", "All enemies spawned": "Tüm düşmanlar çıktı", "Spawn": "Çıkıyor", "Ready": "Hazır", "Clear": "Kalanlar", "Paused. Tap ▶ to resume.": "Duraklatıldı. Devam etmek için ▶ simgesine dokun.", "Prepare your defenses.": "Savunmanı hazırla.", "Final wave spawned. Defeat the remaining enemies!": "Son dalga çıktı. Kalan düşmanları yok et!", "Victory! All waves completed.": "Zafer! Tüm dalgalar tamamlandı.", "Base lost. Try again!": "Üs kaybedildi. Tekrar dene!", "PORTAL": "GEÇİT", "PORTAL A": "GEÇİT A", "PORTAL B": "GEÇİT B", "OUTPOST": "KARAKOL", "TEST": "TEST", "DEV": "GEL.", "CRIT": "KRİT", "Start wave 1 ▶": "1. dalgayı başlat ▶", "Requires 30 Aether": "30 Eter gerekir", "Impact": "Düşüş", "Crit": "Kritik", "Burn": "Yanma", "Radius": "Yarıçap", "DMG": "Hasar", "HP": "Can", "Lv.": "Sv.", "Rank": "Rütbe", "Min": "En az", "not yet spawned": "henüz çıkmadı", "incoming": "gelecek", "View details.": "Ayrıntıları gör.", "No extractors!": "Çıkarıcı yok!"};
+const TR_RULES=[["^CAMPAIGN / (V[\\d.]+)$", "HAREKÂT / $1"], ["^TOWER DEFENSE / (V[\\d.]+)$", "KULE SAVUNMASI / $1"], ["^LEVEL (\\d+)( · LOCKED)?$", "BÖLÜM $1$2"], ["^([\\d]+) waves · (.+)$", "$1 dalga · $2"], ["^([\\d]+) waves$", "$1 dalga"], ["^([\\d]+) of 3 stars$", "3 yıldızdan $1"], ["^(Rush|Siege) earned$", "$1 kazanıldı"], ["^(Rush|Siege) not earned$", "$1 kazanılmadı"], ["^(Veteran|Elite) enemies have (\\d+)× the health of regular enemies\\. Movement speed is unchanged\\.$", "$1 düşmanların canı sıradan düşmanların $2 katıdır. Hareket hızı değişmez."], ["^Rank (.+) · Look for the chevrons above the health bar\\.$", "Rütbe $1 · Can çubuğunun üzerindeki işaretlere bak."], ["^Call wave (\\d+) ▶$", "$1. dalgayı çağır ▶"], ["^Wave (\\d+) spawning…$", "$1. dalga çıkıyor…"], ["^Wave (\\d+) resumed\\.$", "$1. dalga devam ediyor."], ["^Next wave in (\\d+)s\\. Call early to advance timers\\.$", "Sonraki dalgaya $1 sn. Sayaçları ilerletmek için erken çağır."], ["^Next: Wave (\\d+) · Call early to advance resource & spell timers\\.$", "Sıradaki: $1. dalga · Üretim ve büyü sayaçları için erken çağır."], ["^([\\w ]+) selected · Tap a free \\+ site\\. Tap again to cancel\\.$", "$1 seçildi · Boş + alana dokun. İptal için tekrar dokun."], ["^(.+) is on cooldown \\((\\d+)s\\)\\.$", "$1 bekleme süresinde ($2 sn)."], ["^Need at least (\\d+) Aether for Starfall\\.$", "Yıldız Düşüşü için en az $1 Eter gerekir."], ["^Need (\\d+(?:\\.\\d+)?) aether for (.+)\\.$", "$2 için $1 eter gerekir."], ["^Start a wave to use (.+)\\.$", "$1 kullanmak için dalgayı başlat."], ["^One seal broken\\. One left\\. Next Dispel: (\\d+) aether\\.$", "Bir mühür kırıldı, bir mühür kaldı. Sonraki Büyü Bozma: $1 eter."], ["^Site unsealed! Next Dispel: (\\d+) aether\\.$", "Alan açıldı! Sonraki Büyü Bozma: $1 eter."], ["^Dread: (\\d+) enemies turned back\\.$", "Dehşet: $1 düşman geri döndü."], ["^Starfall: (\\d+) hits · (\\d+) critical\\. Ground burns for 5s\\.$", "Yıldız Düşüşü: $1 isabet · $2 kritik. Zemin 5 sn yanar."], ["^Not enough ore: need (\\d+)\\.$", "Cevher yetersiz: $1 gerekli."], ["^(.+) built!\\s*(Tap tower to upgrade\\.)?$", "$1 inşa edildi! $2"], ["^(.+) upgraded to level (\\d+)!$", "$1 $2. seviyeye yükseltildi!"], ["^Heals nearby non-Shaman allies for (\\d+) HP every 2s\\.$", "Yakınındaki diğer Şamanlar dışındaki müttefikleri 2 sn’de bir $1 CP iyileştirir."], ["^You survived all (\\d+) waves\\.(.*)$", "$1 dalganın tamamını atlattın.$2"], ["^([\\w]+) challenge failed\\.$", "$1 mücadelesi başarısız."], ["^([\\w]+) challenge complete!$", "$1 mücadelesi tamamlandı!"], ["^Try Level (\\d+) next!$", "Şimdi $1. bölümü dene!"], ["^Explosive crystal rounds\\. Splash radius: ([\\d.]+)\\.$", "Patlayıcı kristal mermiler. Etki yarıçapı: $1."], ["^Health (\\d+) · Speed (\\d+)$", "Can $1 · Hız $2"], ["^Speed (\\d+)$", "Hız $1"], ["^([\\d.]+)% of current$", "Mevcut eterin %$1’i"], ["^([\\d.]+)s cooldown$", "$1 sn bekleme"], ["^([\\d.]+)s CD$", "$1 sn bekleme"], ["^([\\d.]+) radius$", "Yarıçap $1"], ["^([\\d.]+) range$", "Menzil $1"], ["^per 12s$", "/ 12 sn"]].map(([p,r])=>[new RegExp(p),r]);
+const TR_WORDS={"The Outpost": "Karakol", "Iron Valley": "Demir Vadisi", "Cursed Lands": "Lanetli Topraklar", "Aetherheart": "Eter Kalbi", "Piercer": "Delici", "Blaster": "Patlatıcı", "Extractor": "Çıkarıcı", "Dread": "Dehşet", "Starfall": "Yıldız Düşüşü", "Dispel": "Büyü Bozma", "Grunt": "Piyade", "Runner": "Koşucu", "Swarm": "Sürü", "Splitter": "Bölünen", "Spawnling": "Yavru", "Brute": "Azman", "Shieldbearer": "Kalkanlı", "Shaman": "Şaman", "Quad": "Dörtlü", "Warlord": "Savaş Lordu", "Regular": "Sıradan", "Veteran": "Kıdemli", "Elite": "Elit", "Champion": "Şampiyon", "Rush": "Akın", "Siege": "Kuşatma", "Ore": "Cevher", "Aether": "Eter", "Rank": "Rütbe", "DMG": "hasar", "HP": "can", "Lv.": "Sv.", "Min": "En az", "Impact": "Düşüş", "Crit": "Kritik", "Burn": "Yanma", "Radius": "Yarıçap", "not yet spawned": "henüz çıkmadı", "incoming": "gelecek", "View details.": "Ayrıntıları gör.", "No extractors!": "Çıkarıcı yok!", "THE OUTPOST": "KARAKOL", "IRON VALLEY": "DEMİR VADİSİ", "CURSED LANDS": "LANETLİ TOPRAKLAR", "AETHERHEART": "ETER KALBİ", "RUSH": "AKIN", "SIEGE": "KUŞATMA", "LEVEL": "BÖLÜM", "LOCKED": "KİLİTLİ", "Locked": "Kilitli", "WAVE": "DALGA", "Wave": "Dalga", "waves": "dalga", "lives": "can", "earned": "kazanıldı", "not earned": "kazanılmadı", "Cooldown": "Bekleme", "cooldown": "bekleme", " CD": " bekleme", "range": "menzil", "radius": "yarıçap", "Upgrade": "Yükselt", "Sell": "Sat", "ore": "cevher", "aether": "eter", "per 12s": "/ 12 sn", " next": " sonraki", "Requires 30 Aether": "30 Eter gerekir", "Timers": "Sayaçlar", "started": "başladı", "Tap tower to upgrade.": "Yükseltmek için kuleye dokun.", "Campaign complete!": "Harekât tamamlandı!", "Try Level": "Şimdi bölüm", "challenge complete!": "mücadelesi tamamlandı!", "Try a new strategy.": "Yeni bir strateji dene.", "Each challenge victory adds one star.": "Her mücadele zaferi bir yıldız kazandırır.", "Progress is saved on this device when browser storage is available.": "Tarayıcı depolaması kullanılabiliyorsa ilerleme bu cihazda kaydedilir.", "Browser storage unavailable: progress lasts only in this open page.": "Tarayıcı depolaması kullanılamıyor: ilerleme yalnızca bu açık sayfada korunur.", "DEV": "GEL.", "Kills": "Öldürülen", "Stars": "Yıldız", "Lives": "Can", "Mode": "Mod", "Level": "Bölüm", "Victory": "Zafer", "Defeat": "Yenilgi", "Splits": "Bölünmeler", "Leaks": "Geçenler", "Ore produced": "Üretilen Cevher", "Aether produced": "Üretilen Eter", "Aether spent": "Harcanan Eter", "Aether decayed": "Dağılan Eter", "Sites open": "Açık alanlar", "Extractors built": "Kurulan Çıkarıcı", "Towers built": "Kurulan kuleler", "Upgrades": "Yükseltmeler", "Early calls": "Erken çağrılar", "Time skipped": "Atlanan süre", "Time": "Süre", "Wave clear lives/ore/aether": "Dalga sonu can/cevher/eter", "Challenge star": "Mücadele yıldızı", "won": "kazanıldı", "no": "hayır", "Spells": "Büyüler", "Health": "Can", "Speed": "Hız", "CRIT": "KRİT", "R": "Menzil"};
+const TR_WORD_RE=new RegExp('(?<![A-Za-zÇĞİÖŞÜçğıöşü])(?:'+Object.keys(TR_WORDS).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-zÇĞİÖŞÜçğıöşü])','g');
+function L(value){
+ const original=String(value);if(language!=='tr')return original;
+ const core=original.trim();if(!core)return original;
+ if(core.endsWith(' Tap spell again to cancel.'))return L(core.slice(0,-' Tap spell again to cancel.'.length))+' '+L('Tap spell again to cancel.');
+ let m;
+ if(m=core.match(/^(\d+) waves · (.+)$/))return m[1]+' dalga · '+L(m[2]);
+ if(m=core.match(/^(.+) · Rank (.+) · ×(\d+) HP$/))return L(m[1])+' · Rütbe '+m[2]+' · ×'+m[3]+' can';
+ if(m=core.match(/^([\d.]+)% of current$/))return 'Mevcut eterin %'+m[1]+"'ı";
+ if(m=core.match(/^([\d.]+) radius$/))return 'Yarıçap '+m[1].replace('.',',');
+ if(m=core.match(/^DMG (\d+) · ([\d.]+)s · R (\d+)$/))return 'Hasar '+m[1]+' · '+m[2].replace('.',',')+' sn · Menzil '+m[3];
+ if(m=core.match(/^You survived all (\d+) waves\. Try Level (\d+) next!$/))return m[1]+' dalganın tamamını atlattın. Şimdi '+m[2]+'. bölümü dene!';
+ if(m=core.match(/^You survived all (\d+) waves\. (Rush|Siege) challenge complete!$/))return m[1]+' dalganın tamamını atlattın. '+L(m[2])+' mücadelesi tamamlandı!';
+ if(m=core.match(/^You survived all (\d+) waves\. Campaign complete!$/))return m[1]+' dalganın tamamını atlattın. Harekât tamamlandı!';
+ if(m=core.match(/^CRIT (.+)$/))return 'KRİT '+m[1];
+ if(m=core.match(/^Wave (\d+) started(.*)$/))return m[1]+'. dalga başladı'+L(m[2]);
+ let out=Object.hasOwn(TR,core)?TR[core]:core;
+ if(out===core){
+  for(const [re,to] of TR_RULES)if(re.test(out)){out=out.replace(re,to);break;}
+  // A sentence may have a translated name or a short English suffix left after substitution.
+  out=out.replace(TR_WORD_RE,m=>TR_WORDS[m]);
+  out=out.replace(/(\d(?:[.,]\d+)?)s\b/g,'$1 sn').replace(/\/s\b/g,'/sn');
+  if(!/V0\.40|v0\.40/.test(out))out=out.replace(/(\d)\.(\d+)/g,'$1,$2');
+  out=out.replace(/ · LOCKED/g,' · KİLİTLİ');
+ }
+ return original.replace(core,()=>out);
+}
+function LH(html){
+ if(language!=='tr')return html;
+ // Only translate displayed text and accessibility text, never markup, identifiers or vector paths.
+ return html.replace(/<[^>]*>|[^<]+/g,part=>part[0]==='<'?part.replace(/\b(title|aria-label)="([^"]*)"/g,(_,k,v)=>k+'="'+L(v).replace(/"/g,'&quot;')+'"'):L(part));
+}
+let staticText=[],staticAttrs=[];
+function captureLanguageLabels(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=walker.nextNode())if(n.nodeValue.trim()&&!n.parentElement.closest('script,style,svg,[data-language]'))staticText.push([n,n.nodeValue]);
+ for(const el of document.body.querySelectorAll('[title],[aria-label]'))if(!el.closest('svg,[data-language]'))for(const attr of ['title','aria-label'])if(el.hasAttribute(attr))staticAttrs.push([el,attr,el.getAttribute(attr)]);
+}
+function applyStaticLanguage(){
+ document.documentElement.lang=language;
+ document.title=language==='tr'?'Aetherstone • Kule Savunması v0.40':'Aetherstone • Tower Defense v0.40';
+ for(const [n,source] of staticText)if(n.isConnected)n.nodeValue=L(source);
+ for(const [el,attr,source] of staticAttrs)if(el.isConnected)el.setAttribute(attr,L(source));
+ for(const b of document.querySelectorAll('[data-language]'))b.setAttribute('aria-pressed',String(b.dataset.language===language));
+}
+function setLanguage(next){
+ if(!['en','tr'].includes(next)||next===language)return;
+ language=next;try{localStorage.setItem(LANGUAGE_KEY,language);}catch{}
+ applyStaticLanguage();previewKey='';showCampaign();openSettings();
+ document.querySelector('[data-language="'+language+'"]').focus({preventScroll:true});
+}
+
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+const SIZE=360,CELL=40,GRID=9,MINE_PERIOD=12,INTERMISSION=15,SIEGE_SPAWN_INTERVAL_SCALE=4/3,MANA_RETENTION_PER_SECOND=.99;
+let START_GOLD=120,START_MANA=20,TOTAL_WAVES=6,MAX_TOWER_LEVEL=1;
+const types={arrow:{name:'Piercer',cost:60,color:'#77e2b1',range:93,damage:32,rate:1.2},cannon:{name:'Blaster',cost:60,color:'#ff8b68',range:86,damage:16,rate:1.8,splash:43.659},mine:{name:'Extractor',cost:60,color:'#efc568',range:0,damage:0,rate:MINE_PERIOD}};
+const attackDamage=[0,16,36,68,111],arrowDamage=attackDamage.map(n=>n*2),towerDamage=(type,level)=>(type==='arrow'?arrowDamage:attackDamage)[level],mineMana=[0,4,9,17,28],mineIncome=mineMana.map(n=>n*3),levelPrices=[0,60,100,180,300];
+const tierColors=['','','#dc9d6c','#e4ecff','#ffda76'],tierNames=['','Regular','Veteran','Elite','Champion'];
+// A tier belongs to the individual enemy, not to the wave. HP is tripled per rank; Shaman healing doubles per rank.
+const tierHP=(type,tier=1)=>enemyTypes[type].hp*3**(tier-1);
+const rankText=tier=>'ⅠⅡⅢⅣ'[tier-1];
+const spellDefs={unlock:{name:'Dispel',cost:20,costStep:5,cd:8,color:'#8fe6cf',hint:'Breaks one magical seal on a build site. Each successful cast increases the aether cost by 5.'},frighten:{name:'Dread',cost:40,cd:12,radius:65,duration:4,color:'#c6abff',hint:'Forces enemies in the target area to walk backwards for 4 seconds.'},meteor:{name:'Starfall',costFraction:.4,minCost:30,cd:15,radius:50,critRadius:50*20/58,radiusExponent:.15,critMultiplier:2,duration:5,color:'#ffad80',hint:'Deals 2.5× its cost on impact, doubled at the center. Burning ground deals the normal impact damage again over 5s. Radius grows with cost.'}};
+// Enemy stats are fixed for every wave. Speed is in logical map units per second.
+const enemyTypes={
+ normal:{name:'Grunt',hp:60,speed:43,color:'#b0c3d3',r:8,trait:'A standard Hollow Legion soldier.'},
+ fast:{name:'Runner',hp:40,speed:70,color:'#91d9e9',r:6.5,trait:'A swift spectral scout.'},
+ tank:{name:'Brute',hp:450,speed:29,color:'#c8b48e',r:11,trait:'A heavily armored stone construct.'},
+ swarm:{name:'Swarm',hp:20,speed:52,color:'#d4e6f2',r:5.5,trait:'Animated masks that arrive in tight packs.'},
+ shield:{name:'Shieldbearer',hp:220,speed:34,color:'#e4c080',r:9,arrowResist:.60,trait:'Takes 60% less damage from Piercers.'},
+ shaman:{name:'Shaman',hp:160,speed:39,color:'#a7df79',r:9,heal:12,healPeriod:2,healRange:55,trait:'Heals nearby non-Shaman allies every 2s: 12 / 24 / 48 HP by rank.'},
+ splitter:{name:'Splitter',hp:180,speed:35,color:'#b7a9e8',r:10,split:'spawnling',splitCount:2,trait:'Splits into two Spawnlings of the same rank on death.'},
+ spawnling:{name:'Spawnling',hp:40,speed:50,color:'#d0c2ff',r:5.5,trait:'A fast shard released by a Splitter.'},
+ quad:{name:'Quad',hp:400,speed:28,color:'#a6b6e0',r:13,split:'splitter',splitCount:2,trait:'Splits into two Splitters of the same rank on death.'},
+ boss:{name:'Warlord',hp:1500,speed:24,color:'#e8bc78',r:15,trait:'Fear Resistance: reduces Dread duration by 50%.'}
+};
+// Effective HP is used only for design accounting and the spawn progress display.
+// A direct spawn includes its entire split family; offspring never advance this bar separately.
+const ehpWeights={swarm:.9,fast:1.2,spawnling:1.1,shield:1.75,shaman:1.5};
+function effectiveHP(type,tier=1){const p=enemyTypes[type];return tierHP(type,tier)*(ehpWeights[type]??1)+(p.split?(p.splitCount||0)*effectiveHP(p.split,tier):0);}
+function queueEHP(entries){return entries.reduce((sum,e)=>sum+effectiveHP(e.type,e.tier),0);}
+// Authored formations: same type/rank packs are ordered smallest to largest; Swarms spawn in tight 0.30s packs. Offline quadratic targets for EHP (±15%) and EHP per spawn second (±20%); minimum 15% EHP per direct type/rank. Swarm balance weight 0.9; no runtime stat scaling.
+const firstWaves=[null,
+ {"name":"First Contact","groups":[["normal",9,1.176,0,1]]},
+ {"name":"Quick Feet","groups":[["normal",5,0.95351,0,1],["fast",7,0.81049,1.62097,1]]},
+ {"name":"The Swarm","groups":[["swarm",7,0.3,0,1],["swarm",7,0.3,0.35167,1],["swarm",8,0.3,0.35167,1],["normal",8,0.46477,0.79011,1]]},
+ {"name":"Veterans","groups":[["normal",4,0.7259125,0.0,1],["normal",5,0.7259125,1.2340581,2],["swarm",6,0.3,1.2340581,1],["swarm",6,0.3,0.6187579,1],["swarm",8,0.3,0.6187579,1]]},
+ {"name":"Double Raid","groups":[["fast",4,0.6484908,0.0,1],["normal",3,0.8282611,0.9506179,2],["fast",5,0.6117838,1.129447,1],["normal",7,1.0729747,1.3082761,2]]},
+ {"name":"Hold the Outpost","groups":[["swarm",5,0.3,0,2],["swarm",5,0.3,1.0208576,2],["swarm",8,0.3,1.0208576,2],["swarm",8,0.3,1.0208576,2],["normal",6,0.965074,1.6406276,2],["fast",5,0.820318,1.6406276,2]]}
+];
+const secondWaves=[null,
+ {"name":"Swarming Start","groups":[["swarm",5,0.3,0,1],["swarm",6,0.3,3.69525,1],["swarm",6,0.3,3.69525,1],["normal",4,2.05861,3.49964,1]]},
+ {"name":"Quick Raid","groups":[["normal",5,1.6698895,0.0,1],["fast",6,1.4194088,2.7388478,1]]},
+ {"name":"Splintered","groups":[["splitter",1,2.8498417,0.0,1],["swarm",6,0.3,3.0996655,1],["splitter",1,3.6918404,3.5391703,1],["swarm",8,0.3,3.9786751,1]]},
+ {"name":"Veteran Line","groups":[["normal",8,1.0418651,0.0,1],["fast",6,0.7720221,1.0522838,1],["normal",2,0.9585159,1.2502382,2]]},
+ {"name":"The Swarm","groups":[["swarm",3,0.3,0.0,2],["swarm",4,0.3,2.2993154,2],["swarm",4,0.3,2.2993154,2],["swarm",4,0.3,2.2993154,2],["swarm",4,0.3,2.2993154,2],["swarm",5,0.3,2.2993154,2],["swarm",6,0.3,2.2993154,2]]},
+ {"name":"Heavy Footsteps","groups":[["normal",3,1.2322634,0.0,1],["tank",1,2.1769987,1.8051578,1],["fast",4,0.6182936,2.0970097,1],["splitter",2,1.5133059,1.5024966,1],["normal",4,0.9944582,0.8863649,1],["fast",6,0.6463978,1.0917421,1],["splitter",2,1.6041043,1.2971194,1]]},
+ {"name":"Breakthrough","groups":[["swarm",7,0.3,0.0,2],["splitter",1,2.2335212,2.4293169,2],["swarm",8,0.3,2.7737723,2],["fast",4,1.343376,3.1182277,2],["splitter",1,2.3350449,1.4865969,2],["swarm",9,0.3,2.4293169,2]]},
+ {"name":"Fractured Army","groups":[["tank",1,1.8563555,0.0,1],["normal",3,1.1102605,1.854135,2],["fast",3,0.635069,1.3323126,2],["tank",2,1.9407353,1.5543647,1],["normal",5,1.1768761,1.854135,2],["fast",5,0.822703,1.1213631,2]]},
+ {"name":"Iron Valley","groups":[["splitter",1,2.0866203,0.0,2],["normal",4,1.6991051,1.5053475,2],["splitter",2,1.9196907,1.7885317,2],["normal",4,1.5798696,2.0717159,2],["tank",1,2.4920208,2.4890399,2]]}
+];
+const thirdWaves=[null,
+ {"name":"Quick Start","groups":[["fast",8,2.05445,0,1],["normal",3,2.41699,4.10889,1]]},
+ {"name":"The Horde","groups":[["normal",5,1.55812,0,1],["swarm",5,0.3,2.6488,1],["swarm",5,0.3,3.11623,1],["swarm",6,0.3,3.11623,1]]},
+ {"name":"Splintered","groups":[["fast",3,1.4805005,0.0,1],["splitter",1,3.674018,2.5005109,1],["fast",3,1.4161309,2.9709041,1],["splitter",1,3.4660548,3.4412972,1]]},
+ {"name":"Shield Wall","groups":[["shield",1,3.1713489,0.0,1],["normal",2,1.9502355,2.3383385,2],["swarm",4,0.3,3.3907504,2],["normal",2,2.5264415,3.811824,2]]},
+ {"name":"Heavy Column","groups":[["tank",1,3.8530021,0.0,1],["fast",3,1.3780474,3.8483932,2],["tank",1,4.991389,4.4705885,1],["fast",4,1.4978776,3.2261979,2]]},
+ {"name":"Split Decision","groups":[["splitter",3,1.9705672,0.0,1],["swarm",5,0.3,1.8861143,2],["splitter",1,1.8129218,2.1535484,2],["swarm",5,0.3,2.4209825,2],["swarm",8,0.3,2.3365296,2]]},
+ {"name":"Iron Guard","groups":[["normal",3,1.8825751,0.0,2],["shield",2,2.0510161,1.6678955,2],["fast",5,1.137802,1.981658,2],["normal",3,1.4532159,2.2954205,2]]},
+ {"name":"Healing Guard","groups":[["tank",1,6.0448155,0.0,2],["shaman",2,4.3987445,1.175765,1],["normal",1,3.1814818,1.175765,3],["tank",1,6.5704516,4.8413854,2],["shaman",2,4.7307252,1.175765,1],["normal",2,3.0431565,1.175765,3]]},
+ {"name":"Swarm Eclipse","groups":[["swarm",2,0.3,0.0,3],["swarm",3,0.3,1.7085184,3],["swarm",3,0.3,1.7085184,3],["swarm",3,0.3,1.7085184,3],["swarm",4,0.3,1.7085184,3],["swarm",8,0.3,1.7085184,3],["swarm",9,0.3,1.7085184,3],["swarm",9,0.3,1.7085184,3]]},
+ {"name":"Flash Assault","groups":[["shield",1,1.5651034,0.0,2],["splitter",2,1.8443979,1.3306013,2],["fast",5,0.9762135,1.5809125,2],["normal",3,1.2120329,1.8312236,3],["shield",1,1.8852382,1.0802902,2],["fast",5,0.7535683,1.3306013,2],["splitter",2,1.8443979,1.5809125,2]]},
+ {"name":"Juggernauts","groups":[["tank",1,7.3446433,0.0,2],["shaman",1,5.2881432,1.3143046,2],["shield",1,4.8010773,1.3143046,3],["shaman",1,4.6387221,1.3143046,2],["tank",2,6.4632861,1.3143046,2],["shaman",2,4.9170454,1.3143046,2]]},
+ {"name":"Cursed Lands","groups":[["swarm",8,0.3,0.0,3],["normal",2,1.8031733,2.1195195,3],["splitter",1,2.3472888,1.8980772,3],["shaman",1,1.6703079,0.5377885,2],["swarm",9,0.3,0.5377885,3],["normal",3,1.4551925,2.1195195,3],["splitter",1,2.0372695,1.8980772,3],["shaman",2,2.0119618,0.5377885,2]]}
+];
+const finalWaves=[null,
+ {"name":"Veteran Vanguard","groups":[["normal",2,5.56932,0,2],["swarm",3,0.3,9.46785,1],["swarm",5,0.3,7.17281,1]]},
+ {"name":"Quick Raid","groups":[["normal",3,1.9038561,0.0,1],["fast",8,1.6182815,2.6273671,1]]},
+ {"name":"Splintered","groups":[["swarm",4,0.3,0.0,2],["splitter",2,5.9164728,4.9674646,1],["swarm",4,0.3,5.6718066,2]]},
+ {"name":"Shield Wall","groups":[["shield",1,3.9588243,0.0,1],["fast",4,1.5382566,2.5980588,2],["shield",1,3.6810121,3.0868026,1],["normal",1,3.6810121,3.6810121,2],["normal",2,2.2636552,3.5755463,2]]},
+ {"name":"The Horde","groups":[["swarm",4,0.3,0.0,2],["swarm",4,0.3,1.54,2],["swarm",4,0.3,1.54,2],["swarm",5,0.3,1.54,2],["swarm",7,0.3,1.54,2],["swarm",7,0.3,1.54,2],["swarm",7,0.3,1.54,2],["swarm",8,0.3,1.54,2],["swarm",8,0.3,1.54,2]]},
+ {"name":"Chain Reaction","groups":[["quad",1,4.967718,0.0,1],["fast",4,1.3403465,3.9132495,2],["splitter",1,3.018123,2.8119158,2],["fast",4,1.736358,3.2571358,2],["splitter",2,3.2805685,1.9214758,2]]},
+ {"name":"Heavy Company","groups":[["tank",2,1.7654639,0.0,1],["normal",5,1.0558995,1.7633521,2],["tank",3,2.2870783,2.048445,1],["normal",8,0.9714275,1.4782593,2],["tank",1,2.1265816,1.7633521,2]]},
+ {"name":"Field Medics","groups":[["shield",1,3.1947483,0.0,2],["shaman",1,3.2373449,0.8046033,1],["swarm",7,0.3,0.8046033,3],["shield",2,3.3864331,4.0703459,2],["shaman",2,3.2373449,0.8046033,1],["swarm",7,0.3,0.8046033,3],["shaman",3,2.4990031,0.8046033,1],["swarm",8,0.3,0.8046033,3]]},
+ {"name":"The Warlord","groups":[["normal",4,1.6428344,0.0,3],["splitter",1,1.8561147,1.4554937,2],["boss",1,3.8188695,2.7957007,1],["splitter",2,1.7754141,2.017516,2],["normal",6,1.4410828,1.1816879,3]]},
+ {"name":"Breakneck","groups":[["quad",1,2.6548766,0.0,1],["tank",2,2.6734607,2.2168219,2],["fast",4,0.7592947,2.5752303,3],["quad",2,2.4424864,1.8584136,1],["tank",3,2.8752313,2.2168219,2],["fast",4,0.7938081,2.5752303,3]]},
+ {"name":"Iron Legion","groups":[["shield",1,2.6350083,0.0,3],["shaman",1,1.9444925,0.6260677,2],["normal",3,1.8413755,0.6260677,3],["swarm",5,0.3,3.1671658,3],["shield",1,2.2869883,2.1175818,3],["shaman",1,2.5190016,0.6260677,2],["normal",3,1.6204104,0.6260677,3],["swarm",6,0.3,3.1671658,3],["shaman",2,2.3422296,0.6260677,2],["swarm",7,0.3,0.6260677,3]]},
+ {"name":"Heavy Vanguard","groups":[["splitter",1,2.1580387,0.0,3],["fast",4,1.1385756,1.7691714,3],["tank",1,3.7940843,3.3982104,3],["fast",6,1.0474896,2.4523168,3],["splitter",1,2.5994558,1.436357,3],["tank",1,2.9287669,3.3982104,3]]},
+ {"name":"Healing Guard","groups":[["quad",1,6.4743798,0.0,2],["boss",1,9.2259912,5.4061071,2],["shaman",1,3.5738576,1.1006446,3],["quad",2,6.8628426,1.1006446,2],["boss",1,7.1218178,5.4061071,2],["shaman",1,3.8846279,1.1006446,3]]},
+ {"name":"The Royal Guard","groups":[["swarm",7,0.3,0.0,3],["normal",5,0.6096943,0.888033,3],["shield",2,0.9483397,0.7952534,3],["swarm",7,0.3,1.1398632,3],["swarm",7,0.3,1.1001006,3],["normal",8,0.7554907,0.888033,3],["shield",2,0.8230873,0.7952534,3],["swarm",8,0.3,1.1398632,3],["swarm",9,0.3,1.2392699,3]]},
+ {"name":"Last Stand","groups":[["quad",1,2.2194705,0.0,2],["normal",4,1.278608,2.0144107,3],["tank",2,2.0168232,2.3400939,2],["quad",1,2.4124679,1.6887275,2],["normal",6,1.3751067,2.0144107,3],["boss",1,2.7743381,2.3400939,3],["tank",2,2.4293552,1.6887275,2]]}
+];
+const campaign=[null,
+ {name:'The Outpost',description:'Defend the first Aetherstone outpost',gold:120,mana:30,max:1,spells:['frighten'],types:['arrow','cannon'],nodes:[[-20,60],[300,60],[300,180],[60,180],[60,300],[380,300]],sites:[[2,2],[5,2],[6,3],[2,5],[4,5],[6,6],[4,3],[0,0,0,true],[8,8,0,true]],waves:firstWaves,colors:['#284b43','#2c5048']},
+ {name:'Iron Valley',description:'Secure the ore-rich valley',gold:240,mana:20,max:2,spells:['frighten','meteor'],types:['arrow','cannon','mine'],nodes:[[-20,300],[100,300],[100,60],[260,60],[260,340],[380,340]],sites:[[1,2],[1,5],[3,2],[4,0],[5,2],[5,4],[7,3],[7,6],[3,4]],waves:secondWaves,colors:['#3c4a42','#414f46']},
+ {name:'Cursed Lands',description:'Break the ancient seals',gold:260,mana:20,max:3,spells:['frighten','meteor','unlock'],types:['arrow','cannon','mine'],nodes:[[60,-20],[60,260],[180,260],[180,100],[300,100],[300,300],[380,300]],sites:[[2,2],[3,3],[2,4],[5,3],[8,5],[0,1,1],[7,1,1],[3,5,1],[3,7,1],[5,1,1],[5,6,1]],waves:thirdWaves,colors:['#394454','#3e495a']},
+ {name:'Aetherheart',description:'Defend the heart of the reserve',gold:280,mana:20,max:4,spells:['frighten','meteor','unlock'],types:['arrow','cannon','mine'],nodes:[[-20,60],[260,60],[260,180],[100,180],[100,300],[380,300]],sites:[[2,2],[3,2],[5,2],[3,5],[5,5],[1,0,1],[7,2,1],[4,6,1],[5,8,1],[3,3,2],[4,0,2],[1,6,2],[7,4,2]],waves:finalWaves,colors:['#284b43','#2c5048']}
+];
+// Balance-only Shieldbearer weight: 1.75 × 220 = 385 effective base HP.
+// Balance-only Shaman weight: 1.5 × 160 = 240 effective base HP; healing is unchanged.
+// Normal-mode spawn windows and enemy compositions tuned against independent quadratic budgets.
+const enemyUnlock={normal:1,fast:1,swarm:1,tank:2,shield:3,shaman:3,splitter:2,spawnling:2,quad:4,boss:4},towerUnlock={arrow:1,cannon:1,mine:2},spellUnlock={frighten:1,meteor:2,unlock:3};
+// Keep v0.13 campaign saves compatible.
+const STORAGE_KEY='last-stand-v13-campaign';
+let progress={stars:[0,0,0,0],rush:[false,false,false,false],siege:[false,false,false,false],seen:[],tutorials:[],showTutorials:true},storageOK=true;
+let developerMode=false,runIsDev=false,gameMode='normal';
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&Array.isArray(saved.stars)){progress.stars=[0,1,2,3].map(i=>Math.max(0,Math.min(3,Math.floor(Number(saved.stars[i])||0))));progress.rush=[0,1,2,3].map(i=>saved.rush?.[i]===true);progress.siege=[0,1,2,3].map(i=>saved.siege?.[i]===true);progress.seen=Array.isArray(saved.seen)?saved.seen.filter(k=>enemyTypes[k]):[];progress.tutorials=Array.isArray(saved.tutorials)?saved.tutorials.filter(k=>typeof k==='string'):[];progress.showTutorials=saved.showTutorials!==false;}}catch{storageOK=false;}
+function saveProgress(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));}catch{storageOK=false;}}
+// Tutorials are keyed separately from enemy discoveries and stars.
+const mechanics={
+ placement:{name:'Tower Placement',level:1,icon:'+',color:'#77e2b1',text:'Select a tower card, then tap a free + site on the map. Towers can only be built on marked sites.',tip:'Tap the selected card again to cancel.'},
+ arrow:{name:'Piercer',level:1,icon:'➶',color:types.arrow.color,text:'Fires focused crystal bolts at one enemy at a time.',tip:'60 ore · 32 damage every 1.2s.'},
+ cannon:{name:'Blaster',level:1,icon:'✹',color:types.cannon.color,text:'Launches explosive crystal rounds that damage nearby enemies.',tip:'60 ore · 16 damage every 1.8s · splash radius 43.659.'},
+ frighten:{name:'Dread',level:1,icon:'↶',color:spellDefs.frighten.color,text:spellDefs.frighten.hint,tip:'40 aether · 12s cooldown. Select the spell, then tap the map.'},
+ mine:{name:'Extractor',level:2,icon:'◆',color:types.mine.color,text:'Refines Aetherstone into Ore and Aether every 12s.',tip:'60 ore · Lv. I: 12 ore + 4 aether per production.'},
+ upgrade:{name:'Tower Upgrades',tutorialName:'Level II Towers',level:2,icon:'⇧',towerLevel:2,color:'#77e2b1',text:'Select a tower and tap Upgrade to increase its power.',tip:'Lv. II costs 100 ore.'},
+ upgrade3:{name:'Level III Towers',level:3,icon:'⇧',towerLevel:3,color:'#77e2b1',text:'Piercer, Blaster and Extractor can now be upgraded to Level III.',tip:'Upgrade cost: 180 ore.'},
+ upgrade4:{name:'Level IV Towers',level:4,icon:'⇧',towerLevel:4,color:'#77e2b1',text:'Piercer, Blaster and Extractor can now be upgraded to Level IV.',tip:'Upgrade cost: 300 ore.'},
+ sell:{name:'Selling Towers',level:2,icon:'↶',color:types.mine.color,text:'Select a tower and tap Sell to recover 65% of its total Ore cost.',tip:''},
+ meteor:{name:'Starfall',level:2,icon:'☄',color:spellDefs.meteor.color,text:spellDefs.meteor.hint,tip:''},
+ locked:{name:'Sealed Sites',level:3,icon:'▣',color:'#b4a9cf',text:'Use Dispel on a sealed site to make it buildable.',tip:''},
+ unlock:{name:'Dispel',level:3,icon:'◇',color:spellDefs.unlock.color,text:spellDefs.unlock.hint,tip:'20 aether initially · 8s cooldown.'},
+ double:{name:'Double-Sealed Sites',level:4,icon:'▣▣',color:'#e2a4e9',text:'Use Dispel twice to make a double-sealed site buildable.',tip:''}
+};
+const rankTutorials={2:{level:1},3:{level:3}}; // Champion reserved for future campaign levels.
+for(const [k,p] of Object.entries(rankTutorials)){const tier=Number(k);Object.assign(p,{name:tierNames[tier],color:tierColors[tier],icon:'⌃'.repeat(tier-1),text:tierNames[tier]+' enemies have '+(3**(tier-1))+'× the health of regular enemies. Movement speed is unchanged.',tip:'Rank '+rankText(tier)+' · Look for the chevrons above the health bar.'});}
+function tutorialLevel(id){if(id.startsWith('enemy:'))return enemyUnlock[id.slice(6)];if(id.startsWith('rank:'))return rankTutorials[id.slice(5)]?.level;return mechanics[id]?.level;}
+let tutorialQueue=[],currentTutorial=null,devTutorials=[],devSeen=[];
+const tutorialHistory=()=>runIsDev?devTutorials:progress.tutorials;
+const enemyHistory=()=>runIsDev?devSeen:progress.seen;
+function renderTutorialSettings(){const b=$('tutorialToggle');b.textContent=L('Show Tutorials: '+(progress.showTutorials?'ON':'OFF'));b.setAttribute('aria-pressed',String(progress.showTutorials));$('tutorialReset').textContent=L('Reset Tutorials');}
+$('tutorialToggle').onclick=()=>{progress.showTutorials=!progress.showTutorials;saveProgress();renderTutorialSettings();};
+$('tutorialReset').onclick=()=>{progress.tutorials=[];devTutorials=[];saveProgress();$('tutorialReset').textContent=L('Tutorials reset ✓');};
+function clearTutorials(){tutorialQueue=[];currentTutorial=null;$('tutorialOverlay').classList.remove('show');$('gameShell').inert=false;}
+function requestTutorial(id){if(gameMode==='rush'||tutorialLevel(id)!==stageIndex||inCampaign||ended||!progress.showTutorials||tutorialHistory().includes(id)||currentTutorial===id||tutorialQueue.includes(id))return false;tutorialQueue.push(id);showNextTutorial();return true;}
+// Shared vector art: the same silhouettes appear on the battlefield, in tutorials and in the Almanac.
+const svgArt=(shape)=>'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">'+shape+'</svg>';
+function crystal(x,y,s,c,light='#f5dfff'){
+ return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#211f35" stroke-width="2.2" stroke-linejoin="round"><path d="M0 -23 12 -8 9 13 0 22 -11 11 -13 -7Z" fill="${c}"/><path d="M0 -23 0 4 -13 -7Z" fill="${light}" stroke="none"/><path d="M0 4 12 -8 9 13 0 22Z" fill="#46365c" opacity=".65" stroke="none"/><path d="M0 -21V4L-10 11" fill="none" stroke="${light}" stroke-opacity=".7" stroke-width="1.6"/></g>`;
+}
+// The battlefield and every enemy portrait share the same relative sprite scale.
+const enemySpriteSize=key=>enemyTypes[key].r*2.55;
+const maxEnemySpriteSize=Math.max(...Object.keys(enemyTypes).map(enemySpriteSize));
+function enemyPanelIcon(key){return enemyIcon(key,enemySpriteSize(key)/maxEnemySpriteSize);}
+function enemyIcon(key,scale=1){
+ const edge='#121b29',steel='#8495a7',dark='#34475d',light='#c5d0dc',gold='#e1b66f',cyan='#91f2f3',purple='#b4a4f0';
+ const P=(d,f=steel,w=2.3)=>`<path d="${d}" fill="${f}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const L=(d,c=light,w=2.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const C=(x,y,r,f=cyan,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${edge}" stroke-width="${w}"/>`;
+ const core=(x,y,r=6,col=cyan)=>P(`M${x} ${y-r} ${x+r*.75} ${y} ${x} ${y+r} ${x-r*.75} ${y}Z`,col,1.5);
+ const visor=(x,y,w=11,col=cyan)=>L(`M${x-w/2} ${y}H${x+w/2}`,edge,5)+L(`M${x-w/2+1} ${y}H${x+w/2-1}`,col,2.7);
+ let s='';
+ switch(key){
+ case 'normal': // standing infantry, helmet, torso and a single diagonal sword
+ s=P('M24 39H40L44 56 36 59 32 46 28 59 20 56Z',dark)+P('M19 19 10 23 11 38 19 40 23 32 41 32 46 39 54 34 50 21 42 19Z',steel)+P('M21 21H43L45 36 32 45 19 36Z',dark)+P('M25 23H39L39 34 32 39 25 34Z',steel)+core(32,30,5)+P('M21 7 32 3 43 7 45 17 39 23H25L19 17Z',light)+visor(32,14,15)+P('M45 36 50 39 62 18 61 9 56 16Z',light)+L('M43 38 53 43',gold,3);break;
+ case 'fast': // long triangular spectral cloak, single forward spear, no bulky armor
+ s=P('M27 16 41 15 46 27 38 41 22 61 25 43 8 53 16 31Z','#527f98')+P('M28 3 40 5 46 16 37 24 25 21 21 13Z',light)+visor(34,13,12)+P('M17 25 25 21 33 30 24 36Z',dark)+L('M12 49 53 9',edge,6)+L('M12 49 53 9',gold,2.5)+P('M48 7 62 2 57 16Z',cyan)+L('M28 32 17 46M35 34 29 47','#9ae1f3',2.8);break;
+ case 'swarm': // floating mask with a wide white silhouette and trailing wisps
+ s=P('M17 31 7 39 21 39 12 54 29 48 32 61 41 48 54 54 44 39 58 39 47 31Z','#45899c')+P('M5 13 19 6 32 9 45 6 59 13 52 36 32 47 12 36Z',light,3)+P('M14 18 28 22 24 30 15 27ZM50 18 36 22 40 30 49 27Z',edge,1.5)+L('M18 23 24 25M40 25 46 23',cyan,3.7)+P('M27 34H37L32 40Z',dark,1.5);break;
+ case 'tank': // massive stone golem, block shoulders and two oversized fists
+ s=P('M17 41 29 42 28 60 10 60 8 53ZM35 42 47 41 56 53 54 60H36Z',dark)+P('M10 8 23 4 32 12 41 4 54 8 62 22 57 42 47 47 40 40H24L17 47 7 42 2 22Z','#64778b',3)+P('M7 25 20 22 23 41 17 53H3L1 42ZM44 22 57 25 63 42 61 53H47L41 41Z',light)+P('M25 16 39 16 46 25 40 43H24L18 25Z',dark)+core(32,32,10,gold)+P('M24 4H40L43 15 39 21H25L21 15Z',steel)+visor(32,13,13)+L('M9 31 16 29M48 29 55 31',steel,3.5);break;
+ case 'shield': // large kite shield dominates silhouette; helmet visible above
+ s=P('M24 36 40 36 46 57 35 60 32 50 29 60 18 57Z',dark)+P('M19 7 32 2 45 7 47 20 17 20Z',light)+visor(32,12,13)+P('M4 18 32 12 60 18 56 39 32 62 8 39Z',gold,3)+P('M11 24 32 18 53 24 49 36 32 53 15 36Z','#486c80')+P('M28 21H36V46L32 52 28 46Z',light,1.5)+P('M14 30H50L48 36H16Z',light,1.5)+core(32,33,6);break;
+ case 'shaman': // hooded floating mage, robe and tall staff with green ring
+ s=P('M17 17 34 11 43 24 42 40 50 59 34 53 17 60 7 55 19 35Z','#37696b')+P('M21 22 33 22 39 43 32 55 24 45Z','#84bcac')+P('M16 8 28 2 39 8 44 20 35 29 21 29 12 20Z',dark)+P('M20 13 28 9 36 13 36 23 28 25 20 23Z','#111b2a')+visor(28,18,12,'#9df3c2')+L('M51 12 49 59',edge,7)+L('M51 12 49 59',gold,3)+C(51,12,10,'#294d5b',2.5)+C(51,12,5,'#adffcc',1.5)+L('M12 47 25 39M35 38 43 43','#c5f6da',2.6);break;
+ case 'splitter': // floating broken stone shell, two independent visible cores
+ s=P('M5 26 13 8 27 4 29 20 21 25 16 39 5 42Z','#8e9eaf')+P('M59 26 51 8 37 4 35 20 43 25 48 39 59 42Z','#8e9eaf')+P('M7 45 20 40 25 45 22 59 12 54ZM57 45 44 40 39 45 42 59 52 54Z',dark)+P('M26 21 32 13 38 21 35 42 32 53 29 42Z',gold,2)+core(19,32,13,purple)+core(45,32,13,'#8edff7')+L('M9 26 18 13M46 13 55 26',light,2.8);break;
+ case 'spawnling': // small free-flying crystal shard, asymmetric stone plates
+ s=P('M8 37 15 15 30 4 47 10 57 25 49 43 29 61 26 46Z',dark,3)+P('M30 4 45 18 39 35 29 56 17 31Z','#b0a6e9')+P('M30 8 30 29 18 29Z','#f2e7ff',1.2)+P('M43 20 55 25 49 43 38 36Z',steel)+L('M30 30 29 47',cyan,3.4);break;
+ case 'quad': // siege construct: two enclosed shell modules suspended under a central obelisk
+ s=P('M32 2 44 16 42 34 55 48 49 59 32 52 15 59 9 48 22 34 20 16Z',dark,3)+P('M32 3 40 18 37 35 32 45 27 35 24 18Z',gold)+core(32,21,9,cyan)+P('M3 20 15 14 27 25 23 48 13 55 3 45Z',steel)+P('M61 20 49 14 37 25 41 48 51 55 61 45Z',steel)+P('M7 25 15 21 23 28 21 42 13 47 7 40Z',dark)+P('M57 25 49 21 41 28 43 42 51 47 57 40Z',dark)+core(15,34,9,purple)+core(49,34,9,purple)+L('M26 47 32 53 38 47',cyan,3);break;
+ case 'boss': // crowned commander, flowing red-violet cape and long sword
+ s=P('M16 19 32 13 48 19 59 58 42 53 32 63 22 53 5 58Z','#7d4058',3)+P('M8 21 16 13 25 19 24 32 10 35 4 29ZM40 19 48 13 56 21 60 29 54 35 40 32Z',gold)+P('M22 21H42L45 38 32 52 19 38Z',steel)+P('M26 27H38V39L32 45 26 39Z',dark)+core(32,33,8,'#ffe1a0')+P('M18 7 23 1 29 8 32 1 35 8 41 1 46 7 42 19 32 24 22 19Z',gold)+P('M23 12H41L39 21 32 25 25 21Z',dark)+visor(32,15,13,'#ffe3a3')+P('M49 39 53 42 63 18 60 11 55 17Z',light)+L('M45 38 57 43',gold,3.5);break;
+ }
+ return svgArt(scale===1?s:`<g transform="translate(32 32) scale(${scale}) translate(-32 -32)">${s}</g>`);
+}
+function towerParts(key,level=1){
+ const c=types[key].color,edge='#182a2d',metal='#697777',dark='#35494b',stone='#525e5a';
+ const P=(d,f=metal,w=2.5)=>`<path d="${d}" fill="${f}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ const L=(d,stroke=c,w=2.5)=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const C=(x,y,r,f=dark,w=2.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${edge}" stroke-width="${w}"/>`;
+ const lv=level-1;
+ const platforms=['M12 11H52V53H12Z','M16 5H48L59 16V48L48 59H16L5 48V16Z','M23 5H41V11H53V23H59V41H53V53H41V59H23V53H11V41H5V23H11V11H23Z','M32 2 47 9 56 17 62 32 56 47 47 56 32 62 17 56 8 47 2 32 8 17 17 9Z'];
+ let base=P(platforms[lv],stone,3)+P(['M17 16H47V48H17Z','M18 11H46L53 18V46L46 53H18L11 46V18Z','M17 17H47V47H17Z','M32 9 48 16 55 32 48 48 32 55 16 48 9 32 16 16Z'][lv],dark,2);
+ if(level===1)base+=L('M15 15H24M40 49H49', '#bac2b0',2.5);
+ if(level===2)base+=P('M8 23H17V41H8ZM47 23H56V41H47Z',c,2)+L('M21 10H43M21 54H43','#aab9b4',2.4);
+ if(level===3)base+=[[13,13],[51,13],[13,51],[51,51]].map(([x,y])=>crystal(x,y,.24,c,'#f1ffe6')).join('')+L('M27 8H37M27 56H37',c,3);
+ if(level===4)base+=`<circle cx="32" cy="32" r="25" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="15 5"/>`+[[32,7],[57,32],[32,57],[7,32]].map(([x,y])=>P(`M${x} ${y-4} ${x+4} ${y} ${x} ${y+4} ${x-4} ${y}Z`,c,1.5)).join('');
+ let barrel='';
+ if(key==='arrow'){
+  base+=P('M19 16H45L50 25V39L45 48H19L14 39V25Z','#40635b')+C(32,32,11);
+  const shapes=[
+   P('M20 27 47 27 58 32 47 37 20 37Z',dark)+P('M25 29 52 32 25 35Z',c,1.4),
+   P('M17 25H43L58 28V36L43 39H17Z',metal)+P('M21 28 53 30 57 32 53 34 21 36Z',c,1.6)+L('M25 24V40',dark,3),
+   P('M17 19 33 25 55 26 60 32 55 38 33 39 17 45 23 32Z',dark)+P('M24 26 52 28 58 32 52 36 24 38Z',c,1.6)+L('M19 21 29 27M19 43 29 37','#cbffe4',2.8),
+   P('M15 18 28 22 43 23 57 28 61 32 57 36 43 41 28 42 15 46 21 32Z',metal)+P('M24 25 43 27 58 32 43 37 24 39Z',c,1.8)+L('M23 32H56','#ecfff3',3)+L('M34 22V28M34 36V42',dark,3)
+  ];barrel=shapes[lv]+C(25,32,4,dark,1.7);
+ }else if(key==='cannon'){
+  base+=P('M15 19 25 14H39L49 19V45L39 50H25L15 45Z','#825b50')+C(32,32,11);
+  const shapes=[
+   P('M20 25H53L58 28V36L53 39H20Z',dark)+P('M37 25H43V39H37Z',c,1.6)+L('M53 28V36','#ffd3a8',3),
+   P('M17 23H48L59 26V38L48 41H17Z',metal)+P('M31 23H39V41H31Z',c,1.8)+P('M49 26H57V38H49Z',dark,1.7)+L('M55 29V35','#ffd9ad',3),
+   P('M17 19H35L46 23H60V41H46L35 45H17Z',dark)+P('M26 21H36V43H26Z',c,2)+P('M43 24H55V40H43Z',metal)+L('M57 27V37','#ffd9ad',4),
+   P('M15 18 32 18 42 23 58 23 61 27V37L58 41H42L32 46H15Z',metal)+P('M23 20H33V44H23Z',c)+P('M39 25H57V39H39Z',dark,2)+L('M43 29H55M43 35H55',c,3)+L('M59 28V36','#ffe0b3',3)
+  ];barrel=shapes[lv]+C(22,32,4,dark,1.7);
+ }else{
+  const k='#bca3ff',light='#f0dfff';
+  const shapes=[
+   P('M17 22 25 14H39L47 22V48H17Z','#8d6a42')+crystal(32,28,.65,k,light)+P('M24 41H40V49H24Z',c,2),
+   P('M12 22 21 13H43L52 22V49H12Z','#8d6a42')+crystal(32,28,.72,k,light)+P('M12 27H21V42H12ZM43 27H52V42H43Z',c,2)+P('M23 43H41V50H23Z','#c5a46c'),
+   P('M14 17H50V47H14Z','#8d6a42')+C(32,31,19,dark)+crystal(32,28,.79,k,light)+L('M14 23 21 31 14 40M50 23 43 31 50 40',c,4)+P('M24 43H40V52H24Z','#e7b963'),
+   C(32,32,22,'#866843')+C(32,32,17,dark)+crystal(32,29,.93,k,light)+L('M14 17 23 25M50 17 41 25M14 47 23 39M50 47 41 39',c,5)+P('M26 45H38V55H26Z','#ffe0a1')
+  ];base+=shapes[lv];
+ }
+ return {base,barrel};
+}
+function towerPortrait(key,level=1){const p=towerParts(key,level);return svgArt(p.base+p.barrel);}
+function resourcePortrait(kind){return svgArt(kind==='ore'?'<path d="M7 28 22 9 43 10 57 27 48 48 28 57 9 45Z" fill="#bb793c" stroke="#392c28" stroke-width="4" stroke-linejoin="round"/><path d="M22 9 32 30 7 28ZM22 9 43 10 32 30Z" fill="#ffe09a"/><path d="M32 30 57 27 48 48 28 57Z" fill="#e9a94c"/><path d="M32 30 9 45 28 57Z" fill="#99613b"/><path d="M32 30 48 48M22 9 32 30 7 28" stroke="#714b34" stroke-width="2.5" fill="none"/>':'<path d="M32 4C24 17 11 31 11 42a21 21 0 0 0 42 0C53 31 40 17 32 4Z" fill="#9274eb" stroke="#322553" stroke-width="4"/><path d="M32 9 18 36 32 49 46 36Z" fill="#c6b4ff"/><path d="M32 14 25 35 32 41 36 32Z" fill="#f6eeff"/><path d="M19 43Q24 53 36 53" fill="none" stroke="#e5d6ff" stroke-width="3" stroke-linecap="round"/>');}
+function resIcon(kind){const label=kind==='ore'?'Ore':'Aether';return '<span class="resource-icon '+kind+'" role="img" aria-label="'+label+'" title="'+label+'">'+resourcePortrait(kind)+'</span>';}
+function resAmount(n,kind){return n+' '+resIcon(kind);}
+function starfallCostText(){const p=spellDefs.meteor;return Math.round(p.costFraction*100)+'% of current '+resIcon('aether')+' · Min '+resAmount(p.minCost,'aether');}
+function spellPortrait(key){const c=spellDefs[key].color;let s=`<circle cx="32" cy="32" r="27" fill="#272238" stroke="${c}" stroke-width="2" stroke-opacity=".5"/>`;
+ if(key==='frighten')s+=`<path d="M10 33Q20 10 32 13T54 33M13 38Q24 49 32 48T51 38" stroke="${c}" stroke-width="3" fill="none"/><path d="M21 21 32 16 43 21 46 36 38 46 32 39 26 46 18 36Z" fill="#8a69c4" stroke="${c}" stroke-width="2"/><path d="M23 29 29 34 21 36M41 29 35 34 43 36" stroke="#fff3ff" stroke-width="3" fill="none"/>`;
+ else if(key==='meteor')s+=`<path d="M5 7 29 14 39 24 56 40 40 56 24 44 14 31Z" fill="#a8617c" stroke="#f8ae80" stroke-width="2"/><path d="M6 7 31 25 40 37 28 30Z" fill="#ffda9a"/>`+crystal(40,40,.58,'#d4a3ff','#fff3cb')+`<path d="M7 44 20 48M46 5 47 16M57 18 53 26" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`;
+ else s+=`<path d="M14 14 26 10M38 10 50 14 54 26M54 38 50 50 38 54M26 54 14 50 10 38M10 26 14 14" fill="none" stroke="${c}" stroke-width="3.5"/><path d="M32 12 42 32 32 52 22 32Z" fill="#5b568a" stroke="${c}" stroke-width="2.5"/><path d="M49 11 34 30 43 32 22 52" stroke="#f1fff6" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+ return svgArt(s);
+}
+// One visible padlock per remaining magical seal, shared by map and help portraits.
+function sealLockGlyph(n){
+ const lock=(x,scale)=>`<g transform="translate(${x} 32) scale(${scale})"><path d="M-7 -3V-9a7 7 0 0 1 14 0V-3" fill="none" stroke="#181626" stroke-width="7" stroke-linecap="round"/><path d="M-7 -3V-9a7 7 0 0 1 14 0V-3" fill="none" stroke="#f2dcff" stroke-width="4" stroke-linecap="round"/><rect x="-12" y="-4" width="24" height="20" rx="3.5" fill="#e4bcfa" stroke="#181626" stroke-width="2.5"/><path d="M-9 -1H9" stroke="#fff0ff" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="4" r="2.8" fill="#30213d"/><path d="M-1.5 5 1.5 5 2.3 11 -2.3 11Z" fill="#30213d"/></g>`;
+ return n===2?lock(21,.79)+lock(43,.79):lock(32,1.18);
+}
+function sealPortrait(n){let s='<circle cx="32" cy="32" r="27" fill="#292737" stroke="#c4a7fa" stroke-width="2.5"/>';for(let i=0;i<n;i++){const r=21-i*9;s+=`<circle cx="32" cy="32" r="${r}" fill="none" stroke="${i?'#f5c7ff':'#c6abff'}" stroke-width="3" stroke-dasharray="5 3"/>`;}return svgArt(s+sealLockGlyph(n));}
+const artCache=new Map();
+function artImage(id,svg){if(!artCache.has(id)){const image=new Image();image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);artCache.set(id,image);}return artCache.get(id);}
+function prepareArt(){for(const key of Object.keys(enemyTypes))artImage('e:'+key,enemyIcon(key));for(const key of Object.keys(types))for(let lv=1;lv<=4;lv++){const p=towerParts(key,lv);artImage('t:'+key+':'+lv,svgArt(p.base));if(p.barrel)artImage('barrel:'+key+':'+lv,svgArt(p.barrel));}for(const k of ['ore','aether'])artImage('res:'+k,resourcePortrait(k));for(const n of [1,2])artImage('seal-lock:'+n,svgArt(sealLockGlyph(n)));}
+function drawSprite(id,x,y,size,angle=0,flash=false){const img=artCache.get(id);if(!img?.complete||!img.naturalWidth)return;ctx.save();ctx.translate(x,y);ctx.rotate(angle);if(flash)ctx.filter='brightness(1.8)';ctx.drawImage(img,-size/2,-size/2,size,size);ctx.restore();}
+const landscapes=[null,{ground:['#304c3b','#3a5942'],road:'#8b8065',rim:'#25362f',dust:'#cabd90',rock:'#637467',crystal:'#84c9b2'}, {ground:['#58483d','#635245'],road:'#ad9273',rim:'#3e3330',dust:'#dfc19b',rock:'#846c55',crystal:'#dcaf72'}, {ground:['#302e45','#39354e'],road:'#747185',rim:'#232334',dust:'#b0a7c3',rock:'#55516a',crystal:'#c0a3ff'}, {ground:['#253a48','#2c4453'],road:'#718e94',rim:'#172b35',dust:'#b7cfce',rock:'#486475',crystal:'#8bdcda'}];
+let terrainCache=null,terrainStage=0;
+function terrainArt(){if(terrainCache&&terrainStage===stageIndex)return terrainCache;terrainStage=stageIndex;const theme=landscapes[stageIndex],map=document.createElement('canvas');map.width=720;map.height=720;const g=map.getContext('2d');g.scale(2,2);let seed=913*stageIndex;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(let r=0;r<GRID;r++)for(let c=0;c<GRID;c++){const x=c*CELL,y=r*CELL;g.fillStyle=theme.ground[(r+c)%2];g.fillRect(x,y,CELL,CELL);g.strokeStyle='#ffffff09';g.strokeRect(x+.5,y+.5,CELL-1,CELL-1);if(road(c,r)||padKeys.has(c+','+r))continue;
+  for(let i=0;i<5;i++){const xx=x+5+rand()*30,yy=y+5+rand()*30;g.fillStyle=rand()<.5?'#00000018':'#ffffff10';g.beginPath();g.ellipse(xx,yy,1+rand()*3,.6+rand()*1.5,rand(),0,Math.PI*2);g.fill();}
+  if(rand()<.72){const xx=x+11+rand()*18,yy=y+11+rand()*18;g.fillStyle='#00000026';g.beginPath();g.ellipse(xx,yy+4,7,3,0,0,Math.PI*2);g.fill();if(stageIndex===1&&rand()<.65){g.strokeStyle='#91a986';g.lineWidth=1.2;for(let j=-1;j<=1;j++){g.beginPath();g.moveTo(xx,yy+3);g.lineTo(xx+j*4,yy-3-Math.abs(j));g.stroke();}}else{const h=5+rand()*8;g.beginPath();g.moveTo(xx-5,yy+4);g.lineTo(xx-4,yy-h*.3);g.lineTo(xx+1,yy-h);g.lineTo(xx+5,yy-h*.3);g.lineTo(xx+4,yy+4);g.closePath();g.fillStyle=theme.rock;g.fill();g.beginPath();g.moveTo(xx+1,yy-h);g.lineTo(xx+1,yy+3);g.lineTo(xx-4,yy-h*.3);g.closePath();g.fillStyle=theme.crystal;g.globalAlpha=stageIndex===4?.9:.55;g.fill();g.globalAlpha=1;}}
+ }
+ g.beginPath();nodes.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineJoin='round';g.lineCap='butt';g.lineWidth=36;g.strokeStyle=theme.rim;g.stroke();g.lineWidth=29;g.strokeStyle=theme.road;g.stroke();g.lineWidth=1.3;g.strokeStyle=theme.dust+'80';g.setLineDash([5,9]);g.stroke();g.setLineDash([]);
+ for(const s of segments){for(let d=10;d<s.len;d+=15){const t=d/s.len,x=s.a[0]+(s.b[0]-s.a[0])*t,y=s.a[1]+(s.b[1]-s.a[1])*t;const a=Math.atan2(s.b[1]-s.a[1],s.b[0]-s.a[0]);g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#ffffff15';g.fillRect(-2,-11+rand()*2,4,1);g.fillStyle='#00000014';g.fillRect(-2,8+rand()*2,5,1);g.restore();}}
+ terrainCache=map;return map;}
+function drawSite(x,y,n,occupied){circle(x,y+2,17,'#111b26a0');circle(x,y,16,n?'#29263b':occupied?'#364948':'#46564f',n?(selectedSpell==='unlock'?'#b6f7de':'#b89de5'):'#d0bd8a',n&&selectedSpell==='unlock'?2.3:1.4);if(n){for(let i=0;i<n;i++){const r=13-i*5;ctx.save();ctx.setLineDash([3,2.5]);circle(x,y,r,null,i?'#f3c6ff':'#be9af2',1.8);ctx.restore();}drawSprite('seal-lock:'+n,x,y,40);}else if(!occupied){circle(x,y,11,'#283c39','#9aab8d',.7);line(x-5,y,x+5,y,'#eaddac',2.3);line(x,y-5,x,y+5,'#eaddac',2.3);}}
+
+function showNextTutorial(){if(!tutorialQueue.length||modalType||inCampaign||ended)return;const id=tutorialQueue.shift();if(tutorialHistory().includes(id)){showNextTutorial();return;}currentTutorial=id;modalType='tutorial';aim=null;const isEnemy=id.startsWith('enemy:'),isRank=id.startsWith('rank:'),key=isEnemy?id.slice(6):isRank?id.slice(5):id,p=isEnemy?enemyTypes[key]:isRank?rankTutorials[key]:mechanics[key];const content=isEnemy?'<p class="tutorial-numbers">Health '+p.hp+' · Speed '+p.speed+'</p><p>'+p.trait+'</p>':'<p>'+p.text+'</p>'+(key==='meteor'?'<p class="tip">'+starfallCostText()+' · '+spellDefs.meteor.cd+'s cooldown</p>':p.tip?'<p class="tip">'+p.tip+'</p>':'');const icon=isEnemy?enemyPanelIcon(key):p.towerLevel?['arrow','cannon','mine'].map(type=>towerPortrait(type,p.towerLevel)).join(''):types[key]?towerPortrait(key):spellDefs[key]?spellPortrait(key):key==='locked'||key==='double'?sealPortrait(key==='double'?2:1):'<span style="font-size:'+(key==='double'?26:42)+'px;color:'+p.color+'">'+p.icon+'</span>';
+ $('tutorialModal').innerHTML=LH('<div class="eyebrow">'+(isEnemy?'NEW ENEMY DISCOVERED':isRank?'NEW ENEMY RANK':types[key]?'NEW BUILDING':spellDefs[key]?'NEW SPELL':p.towerLevel?'NEW TOWER LEVEL':key==='locked'||key==='double'?'NEW SITE TYPE':key==='sell'?'NEW TOWER ACTION':'BUILDING BASICS')+'</div><div class="tutorial-icon'+(p.towerLevel?' upgrade-preview':'')+'">'+icon+'</div><h2 id="tutorialTitle" style="color:'+p.color+'">'+(p.tutorialName||p.name)+'</h2>'+content+'<button class="primary" id="continueTutorial">Continue</button>');$('tutorialOverlay').classList.add('show');$('gameShell').inert=true;$('continueTutorial').onclick=()=>{tutorialHistory().push(id);if(!runIsDev)saveProgress();currentTutorial=null;modalType='';$('tutorialOverlay').classList.remove('show');$('gameShell').inert=false;showNextTutorial();if(!modalType)ui();};$('continueTutorial').focus({preventScroll:true});}
+function checkMechanicTutorials(){if(gameMode==='rush'||inCampaign||ended||paused||modalType||!progress.showTutorials)return;
+ if(stageIndex===3&&!spellProblem('unlock'))requestTutorial('unlock');}
+function requestOpeningTutorials(){
+ if(stageIndex===1){requestTutorial('placement');requestTutorial('arrow');requestTutorial('cannon');requestTutorial('frighten');}
+ if(stageIndex===2){requestTutorial('mine');requestTutorial('upgrade');if(gameMode!=='siege')requestTutorial('sell');requestTutorial('meteor');}
+ if(stageIndex===3){requestTutorial('upgrade3');requestTutorial('locked');requestTutorial('unlock');}
+ if(stageIndex===4){requestTutorial('upgrade4');requestTutorial('double');}
+}
+function getStars(l){return l>=18?3:l>=12?2:l>0?1:0;}
+function starHTML(n){return '<span class="stars" aria-label="'+n+' of 3 stars">'+'★'.repeat(n)+'<span class="empty">'+'☆'.repeat(3-n)+'</span></span>';}
+function levelAvailable(n){return n>=1&&n<=4&&(developerMode||n===1||progress.stars[n-2]>0);}
+function rushAvailable(n){return levelAvailable(n)&&(developerMode||progress.stars[n-1]===3);}
+function siegeAvailable(n){return rushAvailable(n);}
+function intermission(){return gameMode==='rush'?INTERMISSION/2:INTERMISSION;}
+function modalPauses(){return !!modalType&&gameMode!=='rush';}
+function challengeIcon(mode,earned=true){const label=mode==='rush'?'Rush':'Siege',shape=mode==='rush'?'<path d="M13.5 1 3 13h8l-1 10L21 10h-8z"/>':'<path d="M12 2 3 5v6c0 5 3.7 9.1 9 12 5.3-2.9 9-7 9-12V5z"/><path d="M12 6v12" stroke="#172838" stroke-opacity=".55" stroke-width="1.6"/>';return '<span class="challenge-mark'+(earned?'':' unearned')+'" title="'+label+(earned?' earned':' not earned')+'" aria-label="'+label+(earned?' earned':' not earned')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg></span>';}
+function totalStars(){return progress.stars.reduce((a,b)=>a+b,0)+progress.rush.filter(Boolean).length+progress.siege.filter(Boolean).length;}
+
+function openSettings(){if(!inCampaign||modalType)return;modalType='settings';$('campaign').inert=true;renderTutorialSettings();$('settingsOverlay').classList.add('show');$('closeSettings').focus({preventScroll:true});}
+function closeSettings(){if(modalType!=='settings')return;modalType='';$('settingsOverlay').classList.remove('show');$('campaign').inert=false;$('openSettings').focus({preventScroll:true});}
+$('openSettings').onclick=openSettings;$('closeSettings').onclick=closeSettings;
+$('devToggle').onclick=()=>{developerMode=!developerMode;showCampaign();openSettings();$('devToggle').focus({preventScroll:true});};
+let stageIndex=1,stage=campaign[1],nodes=[],segments=[],pathLength=0,pads=[],padKeys,startingOpen,locks,waveDefs=firstWaves,inCampaign=true;
+function configureStage(n){stageIndex=n;stage=campaign[n];START_GOLD=stage.gold;START_MANA=stage.mana;MAX_TOWER_LEVEL=stage.max;TOTAL_WAVES=stage.waves.length-1;waveDefs=stage.waves;nodes=stage.nodes;segments=[];pathLength=0;for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);segments.push({a,b,len,start:pathLength});pathLength+=len;}pads=stage.sites.map(([c,r])=>[c,r]);padKeys=new Set(pads.map(([c,r])=>c+','+r));startingOpen=stage.sites.filter(p=>!p[2]).map(([c,r])=>c+','+r);}
+function position(d){const s=segments.find(s=>d<s.start+s.len)||segments[segments.length-1],t=Math.max(0,Math.min(1,(d-s.start)/s.len));return{x:s.a[0]+(s.b[0]-s.a[0])*t,y:s.a[1]+(s.b[1]-s.a[1])*t};}
+function road(c,r){const x=c*CELL+20,y=r*CELL+20;return segments.some(({a,b})=>x>=Math.min(a[0],b[0])&&x<=Math.max(a[0],b[0])&&y>=Math.min(a[1],b[1])&&y<=Math.max(a[1],b[1]));}
+const canBuild=(c,r)=>openPads.has(c+','+r)&&padKeys.has(c+','+r)&&!road(c,r);
+function preview(stage){const t=landscapes[campaign.indexOf(stage)];return '<svg viewBox="0 0 360 360" aria-hidden="true" style="background:'+t.ground[0]+'"><polyline points="'+stage.nodes.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+t.rim+'" stroke-width="36" stroke-linejoin="round"/><polyline points="'+stage.nodes.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+t.road+'" stroke-width="28" stroke-linejoin="round"/>'+stage.sites.map(([c,r,k,f])=>{const x=c*40+20,y=r*40+20;return '<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(f?'#efc568':k?'#46365c':'#6e9f8a')+'" stroke="'+(k?'#d7b1ff':'#e0cb9a')+'" stroke-width="3"/>'+(k===2?'<circle cx="'+x+'" cy="'+y+'" r="6" fill="none" stroke="#edcdff" stroke-width="3"/>':'')+(k?'<g transform="translate('+x+' '+y+') scale(.48) translate(-32 -32)">'+sealLockGlyph(k)+'</g>':'');}).join('')+'</svg>';}
+function showCampaign(){
+ cancelResultDelay();inCampaign=true;clearTutorials();modalType='';almanacOrigin=null;$('settingsOverlay').classList.remove('show');$('campaign').inert=false;renderTutorialSettings();$('overlay').classList.remove('show','enemy-detail-overlay');$('almanacOverlay').classList.remove('show');$('gameShell').hidden=true;$('campaign').hidden=false;
+ $('devToggle').setAttribute('aria-checked',String(developerMode));$('devNote').textContent=L(developerMode?'ON · All challenges open. Test results are not saved.':'OFF · Unlock all levels and challenges for testing.');
+ $('starTotal').textContent=L('★ '+totalStars()+' / 20');
+ $('stageList').innerHTML=LH(campaign.slice(1).map((st,i)=>{const n=i+1,available=levelAvailable(n),rush=rushAvailable(n),siege=siegeAvailable(n);return '<article class="stage-card'+(available?'':' locked')+'">'+preview(st)+'<div class="stage-info"><span class="stage-tag">LEVEL '+n+(available?'':' · LOCKED')+'</span><strong class="stage-name">'+st.name+'</strong><small>'+(st.waves.length-1)+' waves · '+st.description+'</small><div class="stage-result">'+starHTML(progress.stars[i])+challengeIcon('rush',progress.rush[i])+challengeIcon('siege',progress.siege[i])+'</div><div class="stage-actions"><button class="normal-btn" data-stage="'+n+'" '+(available?'':'disabled')+'>'+(available?'Normal':'🔒 Normal')+'</button><button class="rush-btn" data-rush="'+n+'" '+(rush?'':'disabled')+' title="'+(rush?'3 lives · halved intermissions · forced 2× · no pause':'Earn 3 stars in Normal to unlock')+'">'+(rush?'Rush':'🔒 Rush')+'</button><button class="siege-btn" data-siege="'+n+'" '+(siege?'':'disabled')+' title="'+(siege?'3 lives · both directions · no selling':'Earn 3 stars in Normal to unlock')+'">'+(siege?'Siege':'🔒 Siege')+'</button></div></div></article>';}).join(''));
+ for(const b of document.querySelectorAll('[data-stage]'))b.onclick=()=>playStage(Number(b.dataset.stage),'normal');for(const b of document.querySelectorAll('[data-rush]'))b.onclick=()=>playStage(Number(b.dataset.rush),'rush');for(const b of document.querySelectorAll('[data-siege]'))b.onclick=()=>playStage(Number(b.dataset.siege),'siege');
+ $('saveNote').textContent=L((storageOK?'Progress is saved on this device when browser storage is available.':'Browser storage unavailable: progress lasts only in this open page.')+' 18–20 lives: ★★★ · 12–17: ★★ · 1–11: ★. Each challenge victory adds one star.');window.scrollTo(0,0);
+}
+function playStage(n,mode='normal'){if(!campaign[n]||!levelAvailable(n)||(mode==='rush'&&!rushAvailable(n))||(mode==='siege'&&!siegeAvailable(n)))return;gameMode=['rush','siege'].includes(mode)?mode:'normal';runIsDev=developerMode;configureStage(n);inCampaign=false;$('campaign').hidden=true;$('gameShell').hidden=false;$('stageLabel').textContent=L('LEVEL '+n+' / '+stage.name.toUpperCase()+(gameMode!=='normal'?' · '+gameMode.toUpperCase():'')+(runIsDev?' · DEV':''));reset();resize();window.scrollTo(0,0);}
+let gold,mana,lives,wave,towers,enemies,shots,particles,selectedType,selectedTower,selectedSpell,active,paused,speed,ended,queue,spawnTimer,kills,leaks,built,upgrades,spawnTotalEHP,waveStats,elapsed,modalType,uiTimer,earned,manaEarned,manaSpent,manaDecayed,minesBuilt,floatTexts,openPads,cooldowns,spellCasts,zones,effects,aim,restRemaining,earlyCalls,skippedTime,pendingSplits,splitEvents;
+let resultTimeout=null;
+function cancelResultDelay(){if(resultTimeout!==null){clearTimeout(resultTimeout);resultTimeout=null;$('gameShell').inert=false;}}
+function reset(){
+ cancelResultDelay();clearTutorials();gold=START_GOLD;mana=START_MANA;earned=manaEarned=manaSpent=manaDecayed=minesBuilt=0;floatTexts=[];lives=gameMode==='normal'?20:3;wave=0;towers=[];enemies=[];shots=[];particles=[];selectedType=selectedTower=selectedSpell=null;active=paused=ended=false;speed=gameMode==='rush'?2:1;queue=[];spawnTimer=0;kills=leaks=built=upgrades=spawnTotalEHP=elapsed=uiTimer=0;waveStats=[];modalType='';openPads=new Set(startingOpen);locks=new Map(stage.sites.filter(p=>p[2]).map(([c,r,k])=>[c+','+r,k]));for(const [c,r,k,f] of stage.sites){if(f)towers.push({type:'mine',c,r,x:c*CELL+20,y:r*CELL+20,level:1,damage:0,range:0,rate:MINE_PERIOD,cd:0,produceIn:MINE_PERIOD,angle:0,spent:0,fixed:true});}cooldowns={unlock:0,frighten:0,meteor:0};spellCasts={unlock:0,frighten:0,meteor:0};zones=[];effects=[];aim=null;restRemaining=earlyCalls=skippedTime=splitEvents=0;pendingSplits=[];$('almanacOverlay').classList.remove('show');$('overlay').classList.remove('show','enemy-detail-overlay');message(gameMode==='siege'?'Siege: defend both gates. Towers cannot be sold.':gameMode==='rush'?'Rush: 2× speed, no pause. Prepare your defenses.':stageIndex===1?'Your two extractors supply ore and aether. Build your defenses.':'Build extractors for ore and aether. Scout the next wave above.');if(!inCampaign)requestOpeningTutorials();ui();draw();
+}
+function message(s,warn=false){$('notice').textContent=L(s);$('notice').classList.toggle('warn',warn);}
+function ui(){
+ const income=towers.reduce((sum,t)=>sum+(t.type==='mine'?mineIncome[t.level]:0),0),manaRate=towers.reduce((sum,t)=>sum+(t.type==='mine'?mineMana[t.level]:0),0);
+ const netMana=manaRate/MINE_PERIOD-mana*(1-MANA_RETENTION_PER_SECOND),netLabel=(Math.abs(netMana)<.005?0:netMana).toFixed(2);
+ $('gold').textContent=L(gold);$('mana').textContent=L(Math.floor(mana));$('income').textContent=L('+'+(income/MINE_PERIOD).toFixed(2)+'/s');$('manaIncome').textContent=L((Number(netLabel)>=0?'+':'')+netLabel+'/s');$('manaIncome').title=L('Average aether production minus 1% decay per game second');$('life').textContent=L(lives);$('wave').textContent=L(wave+' / '+TOTAL_WAVES);
+ const waiting=active&&wave<TOTAL_WAVES&&!queue.length;
+ $('badge').textContent=L(ended?'FINISHED':paused?'PAUSED':active?'WAVE '+wave:'PREPARE');
+ $('progress').style.width=(ended?100:waiting?100*restRemaining/intermission():active?100*(Math.max(0,Math.min(1,1-queueEHP(queue)/Math.max(1,spawnTotalEHP)))):0)+'%';$('progress').style.background=waiting?'#ffad62':'var(--green)';$('progress').style.opacity=waiting?'1':'.8';
+ updateWavePreview(waiting);$('almanac').disabled=ended;$('start').disabled=ended||paused||(active&&!waiting);$('start').textContent=L(ended?'Game over':waiting?'Call wave '+(wave+1)+' ▶':active?queue.length?'Wave '+wave+' spawning…':'Clear remaining enemies':'Start wave 1 ▶');$('speed').textContent=L(speed+'×');$('pause').textContent=L(paused?'▶':'Ⅱ');$('pause').disabled=ended||gameMode==='rush';$('speed').disabled=ended||gameMode==='rush';$('pause').title=L(gameMode==='rush'?'Rush cannot be paused':'Pause / resume');$('speed').title=L(gameMode==='rush'?'Rush is locked at 2×':'Change speed');
+ $('cards').style.display=selectedTower?'none':'grid';$('cards').style.gridTemplateColumns='repeat(3,minmax(0,1fr))';$('spells').style.gridTemplateColumns='repeat(3,minmax(0,1fr))';$('selection').style.display=selectedTower?'grid':'none';
+ for(const b of document.querySelectorAll('.card')){const t=b.dataset.type,locked=!stage.types.includes(t),sel=!locked&&t===selectedType&&!selectedSpell;b.hidden=false;b.disabled=locked;b.classList.toggle('locked-slot',locked);b.classList.toggle('active',sel);b.classList.toggle('poor',!locked&&gold<types[t].cost);b.setAttribute('aria-pressed',String(sel));if(locked)b.setAttribute('aria-label',L('Locked tower slot'));else b.removeAttribute('aria-label');}
+ for(const b of document.querySelectorAll('.spell')){const k=b.dataset.spell,p=spellDefs[k],cd=cooldowns[k],cost=spellCost(k),locked=!stage.spells.includes(k),sel=!locked&&k===selectedSpell;b.hidden=false;b.classList.toggle('locked-slot',locked);b.classList.toggle('active',sel);b.classList.toggle('poor',!locked&&(mana<cost||cost<=0||(k==='meteor'&&cost<p.minCost)));b.setAttribute('aria-pressed',String(sel));if(locked)b.setAttribute('aria-label',L('Locked spell slot'));else b.removeAttribute('aria-label');b.disabled=locked||ended||paused||(k==='unlock'&&openPads.size===pads.length);$(k+'Status').innerHTML=LH(k==='unlock'&&openPads.size===pads.length?'All sites open':cd>0?(k==='unlock'?resAmount(cost,'aether')+' · '+Math.ceil(cd)+'s CD':Math.ceil(cd)+'s cooldown'):resAmount(costLabel(k,cost),'aether')+' · '+p.cd+'s');if(k==='meteor'&&!locked){const m=meteorStats(Math.max(cost,p.minCost));b.title=L((mana<p.minCost?'Requires 30 Aether · ':'')+'Impact '+spellNumber(m.damage)+' · Crit '+spellNumber(m.damage*m.critMultiplier)+' · Burn '+spellNumber(m.dps)+'/s · Radius '+spellNumber(m.radius));}else if(k==='meteor')b.removeAttribute('title');b.querySelector('.coolfill').style.width=(cd/p.cd*100)+'%';}
+ if(selectedTower){const t=selectedTower,price=upgradeCost(t);$('towerName').textContent=L(types[t.type].name+' · Lv. '+t.level);$('towerInfo').innerHTML=LH(t.type==='mine'?'+'+resAmount(mineIncome[t.level],'ore')+' / +'+resAmount(mineMana[t.level],'aether')+' per 12s':'DMG '+t.damage+' · '+t.rate+'s · R '+t.range);$('selection').style.gridTemplateColumns='minmax(0,1fr) auto auto';$('upgrade').hidden=false;$('sell').hidden=false;$('upgrade').innerHTML=LH(stageIndex===1?'Upgrade 🔒':t.level===MAX_TOWER_LEVEL?(MAX_TOWER_LEVEL===4?'Max level':'Locked'):'Upgrade '+resAmount(price,'ore'));$('upgrade').disabled=stageIndex===1||t.fixed||t.level>=MAX_TOWER_LEVEL||gold<price||ended||paused;$('sell').innerHTML=LH(stageIndex===1?'Sell 🔒':gameMode==='siege'?'No sale':'Sell '+resAmount(Math.floor(t.spent*.65),'ore'));$('sell').disabled=stageIndex===1||!!t.fixed||ended||paused||gameMode==='siege';$('sell').title=L(gameMode==='siege'?'Towers cannot be sold in Siege':'');}
+ checkMechanicTutorials();
+}
+function spellCost(k){const p=spellDefs[k];return k==='meteor'?Math.max(p.minCost,Math.floor(Math.max(0,mana)*p.costFraction)):p.cost+(p.costStep||0)*spellCasts[k];}
+// Both Starfall radii scale with cost, starting at their base values at the minimum cost.
+function meteorStats(cost=spellCost('meteor')){const p=spellDefs.meteor,scale=(Math.max(p.minCost,cost)/p.minCost)**p.radiusExponent,damage=cost*2.5;return {...p,damage,dps:damage/p.duration,radius:p.radius*scale,critRadius:p.critRadius*scale};}
+function spellNumber(n){return n>0&&n<.05?'<0.1':String(Math.round(n*10)/10);}
+function costLabel(k,cost=spellCost(k)){return k==='meteor'?spellNumber(Math.max(cost,spellDefs.meteor.minCost)).replace('<','&lt;'):cost;}
+function upgradeCost(t){return levelPrices[t.level+1]||0;}
+function clearSpell(){selectedSpell=null;aim=null;}
+function pickType(type){if(ended||paused||modalType||!stage.types.includes(type))return;if(selectedType===type&&!selectedSpell){selectedType=null;message('Build selection cancelled.');ui();return;}clearSpell();selectedType=type;selectedTower=null;message(types[type].name+' selected · Tap a free + site. Tap again to cancel.');requestTutorial(type);ui();}
+for(const b of document.querySelectorAll('.card'))b.addEventListener('click',()=>pickType(b.dataset.type));
+function spellProblem(k){const p=spellDefs[k];if(!stage.spells.includes(k))return 'Locked.';if(cooldowns[k]>0)return p.name+' is on cooldown ('+Math.ceil(cooldowns[k])+'s).';const cost=spellCost(k);if(k==='meteor'&&mana<p.minCost)return 'Need at least '+p.minCost+' Aether for Starfall.';if(mana<cost)return 'Need '+cost+' aether for '+p.name+'.';if(k!=='unlock'&&!active)return 'Start a wave to use '+p.name+'.';if(k==='unlock'&&openPads.size===pads.length)return 'All sites are unlocked.';return '';}
+function pickSpell(k){if(ended||paused||modalType||!stage.spells.includes(k))return;if(selectedSpell===k){clearSpell();message('Spell cancelled.');ui();return;}const error=spellProblem(k);if(error){clearSpell();message(error,true);ui();return;}selectedTower=selectedType=null;selectedSpell=k;aim=null;message((k==='meteor'?'Tap the map to cast Starfall.':spellDefs[k].hint)+' Tap spell again to cancel.');ui();}
+for(const b of document.querySelectorAll('.spell'))b.addEventListener('click',()=>pickSpell(b.dataset.spell));
+function castSpell(k,x,y,c=Math.floor(x/CELL),r=Math.floor(y/CELL)){
+ if(ended||paused||modalType)return false;const p=spellDefs[k],cost=spellCost(k),error=spellProblem(k);if(error){message(error,true);clearSpell();ui();return false;}
+ if(k==='unlock'){const key=c+','+r;if(!padKeys.has(key)||openPads.has(key)){message('Choose a sealed site (rune circle).',true);return false;}const remaining=(locks.get(key)||1)-1;if(remaining>0)locks.set(key,remaining);else{locks.delete(key);openPads.add(key);}burst(c*CELL+20,r*CELL+20,p.color,18);effects.push({x:c*CELL+20,y:r*CELL+20,r:22,life:.65,max:.65,color:p.color});message(remaining?'One seal broken. One left. Next Dispel: '+(cost+p.costStep)+' aether.':openPads.size===pads.length?'All seals broken!':'Site unsealed! Next Dispel: '+(cost+p.costStep)+' aether.');}
+ else if(k==='frighten'){let n=0;for(const e of enemies){if(!e.dead&&Math.hypot(e.x-x,e.y-y)<=p.radius){e.fearTimer=Math.max(e.fearTimer,p.duration*(e.type==='boss'?.5:1));n++;burst(e.x,e.y,p.color,4);}}effects.push({x,y,r:p.radius,life:.7,max:.7,color:p.color});message('Dread: '+n+' enemies turned back.');}
+ else if(k==='meteor'){const p=meteorStats(cost);let n=0,crits=0;for(const e of enemies){const dist=Math.hypot(e.x-x,e.y-y);if(!e.dead&&dist<=p.radius){const critical=dist<=p.critRadius;hurt(e,p.damage*(critical?p.critMultiplier:1));n++;if(critical){crits++;floatTexts.push({x:e.x,y:e.y-15,text:'CRIT '+spellNumber(p.damage*p.critMultiplier),life:.8});}}}flushSplits();zones.push({x,y,r:p.radius,life:p.duration,max:p.duration,dps:p.dps});effects.push({x,y,r:p.radius,life:.55,max:.55,color:p.color,meteor:true,critRadius:p.critRadius});burst(x,y,p.color,24);message('Starfall: '+n+' hits · '+crits+' critical. Ground burns for 5s.');}
+ mana-=cost;manaSpent+=cost;cooldowns[k]=p.cd;spellCasts[k]++;clearSpell();ui();return true;
+}
+function point(e){const rect=canvas.getBoundingClientRect();return{x:(e.clientX-rect.left)*SIZE/rect.width,y:(e.clientY-rect.top)*SIZE/rect.height};}
+canvas.addEventListener('pointerdown',e=>{if(selectedSpell&&!paused&&!modalType){aim=point(e);try{canvas.setPointerCapture(e.pointerId);}catch{}}});
+canvas.addEventListener('pointermove',e=>{if(selectedSpell)aim=point(e);});
+canvas.addEventListener('pointerleave',()=>{aim=null;});canvas.addEventListener('pointercancel',()=>{aim=null;});
+canvas.addEventListener('pointerup',e=>{if(ended||paused||modalType)return;const {x,y}=point(e),c=Math.floor(x/CELL),r=Math.floor(y/CELL);aim=null;if(c<0||r<0||c>=GRID||r>=GRID)return;
+ if(selectedSpell){castSpell(selectedSpell,x,y,c,r);return;}
+ const existing=towers.find(t=>t.c===c&&t.r===r);if(existing){selectedType=null;selectedTower=selectedTower===existing?null:existing;message(selectedTower?(stageIndex===1?'Tower selected.':gameMode==='siege'?'Tower selected.':'Tower selected · Upgrade or sell.'):'Select a tower type to build.');ui();return;}
+ if(selectedTower){selectedTower=null;message('Select a tower type to build.');ui();return;}
+ if(!canBuild(c,r)){message(padKeys.has(c+','+r)?'Sealed site. Use the Dispel spell.':'You can only build on open + sites.',true);return;}
+ if(!selectedType){message('Select a tower type below, then tap a free + site.');return;}
+ const p=types[selectedType];if(gold<p.cost){message('Not enough ore: need '+p.cost+'.',true);return;}
+ gold-=p.cost;built++;if(selectedType==='mine')minesBuilt++;const t={type:selectedType,c,r,x:c*CELL+20,y:r*CELL+20,level:1,damage:p.damage,range:p.range,rate:p.rate,cd:0,produceIn:p.rate,angle:-Math.PI/2,spent:p.cost};towers.push(t);message(t.type==='mine'?'Extractor built! Generates ore and aether every 12s after wave 1 starts.':p.name+' built! '+(MAX_TOWER_LEVEL>1?'Tap tower to upgrade.':''));burst(t.x,t.y,p.color,7);ui();
+});
+$('upgrade').addEventListener('click',()=>{if(!selectedTower||ended||paused||modalType)return;let t=selectedTower,cost=upgradeCost(t);if(stageIndex===1||t.fixed||t.level>=MAX_TOWER_LEVEL||gold<cost)return;gold-=cost;t.spent+=cost;t.level++;if(t.type!=='mine'){t.damage=towerDamage(t.type,t.level);t.range+=10;}upgrades++;burst(t.x,t.y,'#e4ffd0',12);message(types[t.type].name+' upgraded to level '+t.level+'!');ui();});
+$('sell').addEventListener('click',()=>{if(stageIndex===1||gameMode==='siege'||!selectedTower||ended||paused||modalType)return;let t=selectedTower;if(t.fixed)return;gold+=Math.floor(t.spent*.65);towers=towers.filter(x=>x!==t);selectedTower=null;message('Tower sold.');ui();});
+// Siege uses two independent spawn timelines. Allocate each type/rank as evenly as possible.
+// d is distance travelled from the enemy's own entry; dir chooses its physical path orientation.
+function wavePlan(w){
+ const plan=[],groups=waveDefs[w].groups,totals=new Map(),remaining=new Map(),gateTimes=new Map();
+ const keyOf=(type,tier)=>type+':'+tier;
+ if(gameMode==='siege'){
+  for(const [type,count,,,tier=1] of groups){const key=keyOf(type,tier);totals.set(key,(totals.get(key)||0)+count);}
+  // Alternate the extra unit for odd counts across all waves, deterministically for the preview.
+  let odd=0;for(let i=1;i<w;i++){const prev=new Map();for(const [type,count,,,tier=1] of waveDefs[i].groups){const k=keyOf(type,tier);prev.set(k,(prev.get(k)||0)+count);}for(const n of prev.values())odd+=n%2;}
+  for(const [k,n] of totals){const a=Math.floor(n/2)+(n%2&&odd++%2===0?1:0);remaining.set(k,{a,b:n-a,initialA:a,initialB:n-a});}
+ }
+ for(const [g,[type,count,interval,gap,tier=1]] of groups.entries()){
+  let a=count,preferA=true;
+  if(gameMode==='siege'){
+   const rem=remaining.get(keyOf(type,tier));const doneA=rem.initialA-rem.a,doneB=rem.initialB-rem.b;
+   preferA=doneA===doneB?(w+g)%2===1:doneA<doneB;
+   const lo=Math.max(0,count-rem.b),hi=Math.min(count,rem.a);
+   // Keep existing Swarm packs intact whenever possible, then split into contiguous subpacks.
+   if(type==='swarm'&&rem.a+rem.b>count&&(rem.a>=count||rem.b>=count))a=preferA?(rem.a>=count?count:0):(rem.b>=count?0:count);
+   else a=Math.max(lo,Math.min(hi,preferA?Math.ceil(count/2):Math.floor(count/2)));
+   rem.a-=a;rem.b-=count-a;
+  }
+  if(gameMode==='siege'){
+   // Each gate starts on its own at 75% of normal spawn rate (150% combined).
+   for(const [dir,n] of [[1,a],[-1,count-a]]){
+    if(!n)continue;
+    let at=gateTimes.has(dir)?gateTimes.get(dir)+gap*SIEGE_SPAWN_INTERVAL_SCALE:.1;
+    for(let i=0;i<n;i++){plan.push({type,tier,dir,at});if(i<n-1)at+=interval*SIEGE_SPAWN_INTERVAL_SCALE;}
+    gateTimes.set(dir,at);
+   }
+  }else for(let i=0;i<count;i++)plan.push({type,tier,dir:1,delay:plan.length===0?.1:i===0?gap:interval});
+ }
+ // Interleave absolute times into one event queue. Equal times spawn in the same tick.
+ // No gate waits for the other; the intermission starts only when both queues are empty.
+ if(gameMode==='siege'){
+  plan.sort((a,b)=>a.at-b.at);
+  // Preserve the authored low-to-high rank order even when the gates overlap.
+  // Only rank assignments change: entry times, enemy types and gate totals stay intact.
+  for(const type of new Set(plan.map(e=>e.type))){
+   const slots=plan.filter(e=>e.type===type),ranks=slots.map(e=>e.tier).sort((a,b)=>a-b);
+   slots.forEach((e,i)=>e.tier=ranks[i]);
+  }
+  let lastAt=0;
+  return plan.map(({at,...entry})=>{const delay=Math.max(0,at-lastAt);lastAt=at;return {...entry,delay};});
+ }
+ return plan;
+}
+// Count direct spawns only, using the exact same deterministic plan as the battle.
+let previewKey='';
+function countSpawnEntries(entries){const counts=new Map();for(const e of entries){const key=e.type+':'+e.tier;if(!counts.has(key))counts.set(key,{type:e.type,tier:e.tier,count:0});counts.get(key).count++;}return [...counts.values()];}
+function nextWaveCounts(w){return countSpawnEntries(wavePlan(w));}
+function rankedEnemyIcon(type,tier){const rank=tier>1?'<span class="rank" style="color:'+tierColors[tier]+'">'+'⌃'.repeat(tier-1)+'</span>':'';return '<span class="icon-wrap">'+enemyPanelIcon(type)+rank+'</span>';}
+function scoutUnits(counts,label){return counts.map(({type,tier,count})=>'<button type="button" class="next-unit" data-preview-type="'+type+'" data-preview-tier="'+tier+'" aria-label="'+enemyTypes[type].name+' '+tierNames[tier]+', '+count+' '+label+'. View details.">'+rankedEnemyIcon(type,tier)+'<b><small>×</small>'+count+'</b></button>').join('');}
+function updateWavePreview(waiting){
+ const spawning=!ended&&active&&queue.length>0;
+ const hasNext=!ended&&!spawning&&wave<TOTAL_WAVES;
+ const w=spawning?wave:wave+1;
+ // Show the unspawned queue only. Once it empties, preview the next wave
+ // even while earlier enemies are still walking on the map.
+ const counts=spawning?countSpawnEntries(queue):hasNext?nextWaveCounts(w):[];
+ const state=ended?'end':spawning?'current':hasNext?'next':'final';
+ const key=language+':'+stageIndex+':'+gameMode+':'+state+':'+w+':'+JSON.stringify(counts);
+ if(key!==previewKey){
+  previewKey=key;
+  $('nextTitle').innerHTML=LH((spawning?'CURRENT':hasNext?'NEXT':'WAVE')+' <b>'+String(spawning||hasNext?w:wave).padStart(2,'0')+'</b>');
+  $('nextList').hidden=!counts.length;
+  $('nextEmpty').hidden=!!counts.length;
+  $('nextList').innerHTML=LH(scoutUnits(counts,spawning?'not yet spawned':'incoming'));
+ }
+ $('nextEmpty').textContent=L(ended?(lives>0?'Victory':'Defeat'):'All enemies spawned');
+ $('nextTime').textContent=L(ended?'–':spawning?'Spawn':waiting?(gameMode==='rush'?(Math.ceil(restRemaining*10)/10).toFixed(1):Math.ceil(restRemaining))+'s':hasNext?'Ready':'Clear');
+}
+$('nextList').addEventListener('click',e=>{const b=e.target.closest('[data-preview-type]');if(!b||ended||modalType||inCampaign)return;showModal('enemyDetails',{type:b.dataset.previewType,tier:Number(b.dataset.previewTier)});});
+
+function startWave(early=false){if(ended||paused||modalPauses()||wave>=TOTAL_WAVES||(active&&queue.length))return;
+ const skipped=early&&wave>0?restRemaining:0;
+ if(skipped>0){advanceResourceTimers(skipped);earlyCalls++;skippedTime+=skipped;}
+ restRemaining=0;wave++;active=true;queue=wavePlan(wave);spawnTotalEHP=queueEHP(queue);spawnTimer=queue[0].delay;
+ const hasMine=towers.some(t=>t.type==='mine');message('Wave '+wave+' started'+(skipped>0?' · Timers +'+(Math.round(skipped*10)/10)+'s':'')+(!hasMine?' — No extractors!':''),!hasMine);ui();}
+$('start').addEventListener('click',()=>startWave(true));$('speed').addEventListener('click',()=>{if(gameMode==='rush'||modalType||ended)return;speed=speed===1?2:1;ui();});
+function setPause(v){if(gameMode==='rush'||ended||modalType)return;paused=v;message(v?'Paused. Tap ▶ to resume.':active?(queue.length||wave===TOTAL_WAVES?'Wave '+wave+' resumed.':'Next wave in '+Math.ceil(restRemaining)+'s. Call early to advance timers.') :wave?'Wave '+wave+' resumed.':'Prepare your defenses.');ui();}
+$('pause').addEventListener('click',()=>setPause(!paused));
+function showModal(kind,detail){modalType=kind;aim=null;const m=$('modal');$('overlay').classList.add('show');$('overlay').classList.toggle('enemy-detail-overlay',kind==='enemyDetails');
+ if(kind==='enemyDetails'){const {type,tier}=detail,p=enemyTypes[type];m.innerHTML=LH('<div class="eyebrow">ENEMY DETAILS</div><div class="detail-icon">'+rankedEnemyIcon(type,tier)+'</div><h2 style="color:'+p.color+'">'+p.name+'</h2><p class="detail-rank" style="color:'+(tierColors[tier]||'#d0dfe7')+'">'+tierNames[tier]+' · Rank '+rankText(tier)+' · ×'+(3**(tier-1))+' HP</p><div class="summary"><span><b>'+tierHP(type,tier).toLocaleString(language==='tr'?'tr-TR':'en-US')+'</b>Health</span><span><b>'+p.speed+'</b>Speed</span></div><p>'+(type==='shaman'?'Heals nearby non-Shaman allies for '+(p.heal*2**(tier-1))+' HP every 2s.':p.trait)+'</p>'+'<button class="primary" id="closeModal">Back to game</button>');$('closeModal').onclick=closeModal;}
+ else if(kind==='campaign'){m.innerHTML=LH('<h2>Menu</h2><button class="primary" id="closeModal">Continue</button><button id="restartLevel">Restart level</button><button id="goMap">Campaign map</button><p>Restarting or leaving ends the current battle.</p>');$('goMap').onclick=showCampaign;$('restartLevel').onclick=reset;$('closeModal').onclick=closeModal;}
+ else {const win=lives>0,isChallenge=gameMode!=='normal',modeName=gameMode==='rush'?'Rush':'Siege',stars=win&&!isChallenge?getStars(lives):0;
+ const reward=isChallenge?(win?'<div class="rush-award">'+challengeIcon(gameMode,true)+(runIsDev?' · TEST':'')+'</div>':'<p>'+modeName+' challenge failed.</p>'):'<div class="big-stars">'+starHTML(stars)+'</div>';
+ const result=win?'You survived all '+TOTAL_WAVES+' waves.'+(isChallenge?' '+modeName+' challenge complete!':stageIndex<4?' Try Level '+(stageIndex+1)+' next!':' Campaign complete!'):'Your base fell. Try a new strategy.';
+ m.innerHTML=LH('<h2>'+(win?'Victory!':'Defeat!')+'</h2>'+reward+'<p>'+result+'</p>'+(runIsDev?'<p class="dev-run-note">Developer test · stars and challenge awards not saved.</p>':'')+'<div class="summary"><span><b>'+wave+'</b>Wave</span><span><b>'+kills+'</b>Kills</span><span><b>'+lives+'</b>Lives</span></div>'+(win&&!isChallenge&&stageIndex<4&&levelAvailable(stageIndex+1)?'<button class="primary" id="nextStage">Next level ▶</button>':'')+'<button id="goMap" '+(win?'':'class="primary"')+'>Campaign map</button><button id="confirmReset">Play again</button><button class="report" id="copyReport">Copy playtest report</button><p id="copyStatus" style="font-size:11px"></p>');$('confirmReset').onclick=reset;$('goMap').onclick=showCampaign;if($('nextStage'))$('nextStage').onclick=()=>playStage(stageIndex+1,'normal');$('copyReport').onclick=copyReport;}}
+
+function closeModal(){modalType='';$('overlay').classList.remove('show','enemy-detail-overlay');$('almanacOverlay').classList.remove('show');showNextTutorial();}
+function almanacPortrait(p){if(p===mechanics.locked||p===mechanics.double)return sealPortrait(p===mechanics.double?2:1);let key=Object.keys(enemyTypes).find(k=>enemyTypes[k]===p);if(key)return enemyPanelIcon(key);key=Object.keys(types).find(k=>types[k]===p);if(key)return towerPortrait(key);key=Object.keys(spellDefs).find(k=>spellDefs[k]===p);if(key)return spellPortrait(key);return '<span class="art-glyph'+(p.icon?.length>1?' pair':'')+'" aria-hidden="true">'+(p.icon||'·')+'</span>';}
+function almanacEntry(p,body){return '<article class="almanac-entry illustrated"><div class="almanac-art" style="--art:'+p.color+'" aria-hidden="true">'+almanacPortrait(p)+'</div><div class="almanac-entry-body"><h3 style="color:'+p.color+'">'+p.name+'</h3>'+body+'</div></article>';}
+
+// The Wave Almanac reads the authored stage definitions, without changing the running game.
+let waveBookLevel=1;
+function waveBookCounts(def){
+ const counts=new Map();
+ for(const [type,count,, ,tier] of def.groups){
+  const rank=tier||1,key=type+':'+rank;
+  if(!counts.has(key))counts.set(key,{type,tier:rank,count:0});
+  counts.get(key).count+=count;
+ }
+ return [...counts.values()];
+}
+function waveBookHTML(){
+ const st=campaign[waveBookLevel];
+ const tabs=[1,2,3,4].map(n=>'<button type="button" data-wave-book-level="'+n+'" aria-pressed="'+(n===waveBookLevel)+'" '+(levelAvailable(n)?'':'disabled')+'>'+(!levelAvailable(n)?'🔒 ':'')+'Lv. '+n+'</button>').join('');
+ const head='<div class="wave-book-head"><div class="wave-book-levels" aria-label="Campaign levels">'+tabs+'</div><div class="wave-book-caption"><strong>'+st.name+'</strong><span>'+(st.waves.length-1)+' waves</span></div></div>';
+ return head+st.waves.slice(1).map((def,i)=>'<article class="wave-book-entry"><h3><span class="wave-book-index">WAVE '+String(i+1).padStart(2,'0')+'</span></h3><div class="wave-book-units">'+waveBookCounts(def).map(({type,tier,count})=>'<div class="wave-book-unit" title="'+enemyTypes[type].name+' · '+tierNames[tier]+' · ×'+count+'" aria-label="'+count+' '+enemyTypes[type].name+' '+tierNames[tier]+'">'+rankedEnemyIcon(type,tier)+'<span class="wave-book-count">×'+count+'</span><span class="wave-book-name">'+enemyTypes[type].name+'</span></div>').join('')+'</div></article>').join('');
+}
+
+function renderAlmanac(tab){
+ const referenceLevel=inCampaign?Math.max(1,...[1,2,3,4].filter(levelAvailable)):stageIndex,referenceStage=campaign[referenceLevel];
+ for(const b of document.querySelectorAll('[data-almanac]'))b.setAttribute('aria-pressed',String(b.dataset.almanac===tab));
+ let html='';
+ if(tab==='enemies'){html='<p>Rank health: I ×1 · II ×3 · III ×9.</p>'+[['normal','fast','swarm'],['splitter','spawnling','tank'],['shield','shaman'],['quad','boss']].map(group=>group.map(key=>[key,enemyTypes[key]]).map(([key,p])=>almanacEntry(p,'<p class="numbers">Speed '+p.speed+'</p><p class="numbers">'+[1,2,3].map(tier=>'<span style="color:'+(tierColors[tier]||'#d6e6f1')+'">'+rankText(tier)+' '+tierHP(key,tier).toLocaleString(language==='tr'?'tr-TR':'en-US')+' HP</span>').join(' · ')+'</p><p>'+p.trait+'</p>')).join('')).join('<hr class="enemy-group-divider">');}
+ if(tab==='towers'){html=Object.entries(types).map(([key,p])=>{const levels=[];for(let lv=1;lv<=4;lv++){const price=levelPrices[lv];if(lv>referenceStage.max||(!referenceStage.types.includes(key)&&!(key==='mine'&&lv===1&&referenceLevel===1))){levels.push('<div class="tower-level-row locked-row">Lv. '+lv+' · Locked</div>');continue;}levels.push('<div class="tower-level-row"><span class="tower-level-art">'+towerPortrait(key,lv)+'</span><span>Lv. '+lv+' ('+resAmount(price,'ore')+') · '+(key==='mine'?resAmount(mineIncome[lv],'ore')+' + '+resAmount(mineMana[lv],'aether')+' / 12s':towerDamage(key,lv)+' DMG · '+p.rate.toFixed(1)+'s · '+(p.range+(lv-1)*10)+' range')+'</span></div>');}return almanacEntry(p,'<p>'+({arrow:'Focused crystal bolts.',cannon:'Explosive crystal rounds. Splash radius: '+p.splash+'.',mine:'Refines Aetherstone into Ore and Aether every 12s.'}[key])+'</p><div class="levels">'+levels.join('')+'</div>');}).join('');}
+ if(tab==='spells'){html='<p>Aether is volatile energy refined from Aetherstone. During play, 1% of your current Aether dissipates per second. There is no storage limit.</p>'+['frighten','meteor','unlock'].map(key=>[key,spellDefs[key]]).map(([key,p])=>!referenceStage.spells.includes(key)?almanacEntry(p,'<p class="locked-info">Locked</p>'):almanacEntry(p,'<p class="numbers">'+(key==='meteor'?starfallCostText():key==='unlock'&&!inCampaign?(openPads.size===pads.length?'All sites open':resAmount(spellCost(key),'aether')+' next'):resAmount(p.cost,'aether'))+' · '+p.cd+'s cooldown'+(p.radius&&key!=='meteor'?' · '+p.radius+' radius':'')+'</p><p>'+p.hint+'</p>')).join('');}
+ if(tab==='mechanics'){
+  const groups=[[mechanics.placement,mechanics.upgrade,mechanics.sell],[rankTutorials[2],rankTutorials[3]],[mechanics.locked,mechanics.double]];
+  const divider='<hr class="enemy-group-divider">';
+  html=groups.map(entries=>entries.map(p=>almanacEntry(p,p.level>referenceLevel?'<p class="locked-info">Locked</p>':'<p>'+p.text+'</p>'+(p.tip?'<p class="numbers">'+p.tip+'</p>':''))).join('')).join(divider)+divider+almanacEntry({name:'Rush',color:'#efc568',icon:'ϟ'},'<p>3 lives · halved intermissions · 2× speed · no pause.</p>')+almanacEntry({name:'Siege',color:'#efc568',icon:'⛨'},'<p>3 lives · two simultaneous entry gates · no tower sales.</p>');
+ }
+ if(tab==='waves'){if(!levelAvailable(waveBookLevel))waveBookLevel=referenceLevel;html=waveBookHTML();}
+ const content=$('almanacContent');content.innerHTML=LH(html);content.scrollTop=0;
+}
+let almanacOrigin=null;
+function openAlmanac(origin){
+ if(origin==='settings'){if(!inCampaign||modalType!=='settings')return;$('settingsOverlay').classList.remove('show');}
+ else if(inCampaign||ended||modalType)return;
+ almanacOrigin=origin;modalType='almanac';aim=null;
+ waveBookLevel=inCampaign?Math.max(1,...[1,2,3,4].filter(levelAvailable)):stageIndex;
+ if(inCampaign)$('campaign').inert=true;else $('gameShell').inert=true;
+ renderAlmanac('enemies');$('almanacOverlay').classList.add('show');$('closeAlmanac').focus({preventScroll:true});
+}
+function closeAlmanac(){
+ if(modalType!=='almanac')return;
+ const origin=almanacOrigin;almanacOrigin=null;
+ $('almanacOverlay').classList.remove('show');$('campaign').inert=false;$('gameShell').inert=false;
+ if(origin==='settings'&&inCampaign){modalType='';openSettings();$('campaignAlmanac').focus({preventScroll:true});return;}
+ closeModal();
+ if(!modalType&&!ended)$('almanac').focus({preventScroll:true});
+}
+$('almanac').addEventListener('click',()=>openAlmanac('battle'));
+$('campaignAlmanac').addEventListener('click',()=>openAlmanac('settings'));
+$('closeAlmanac').addEventListener('click',closeAlmanac);
+$('almanacContent').addEventListener('click',e=>{const b=e.target.closest('[data-wave-book-level]');if(!b)return;const n=Number(b.dataset.waveBookLevel);if(!levelAvailable(n))return;waveBookLevel=n;renderAlmanac('waves');$('almanacContent').querySelector('[data-wave-book-level="'+n+'"]').focus({preventScroll:true});});
+for(const b of document.querySelectorAll('[data-almanac]'))b.addEventListener('click',()=>renderAlmanac(b.dataset.almanac));
+$('campaignBtn').addEventListener('click',()=>{if(modalType&&modalType!=='end')return;ended?showCampaign():showModal('campaign');});
+function copyReport(){const report='Aetherstone v0.40 | Level '+stageIndex+' ('+stage.name+') | Mode: '+gameMode+(runIsDev?' (DEV)':'')+(gameMode!=='normal'?' | Challenge star: '+(ended&&lives>0?'won':'no'):' | Stars: '+getStars(lives)*(ended&&lives>0?1:0))+' | '+(lives>0?'Victory':'Defeat')+' | Wave: '+wave+'/'+TOTAL_WAVES+' | Lives: '+lives+' | Kills: '+kills+' | Splits: '+splitEvents+' | Leaks: '+leaks+' | Ore: '+gold+' | Aether: '+mana.toFixed(2)+' | Ore produced: '+earned+' | Aether produced: '+manaEarned+' | Aether spent: '+manaSpent.toFixed(2)+' | Aether decayed: '+manaDecayed.toFixed(2)+' | Spells: '+JSON.stringify(spellCasts)+' | Sites open: '+openPads.size+' | Extractors built: '+minesBuilt+' | Towers built: '+built+' | Upgrades: '+upgrades+' | Early calls: '+earlyCalls+' | Time skipped: '+Math.round(skippedTime*10)/10+'s | Time: '+Math.round(elapsed)+'s | Wave clear lives/ore/aether: '+waveStats.map(s=>s.w+':'+s.l+'/'+s.g+'/'+s.m.toFixed(2)).join(', ');const localReport=language==='tr'?report.split(' | ').map(part=>L(part.replace(/^Mode: normal$/,'Mode: Normal').replace(/^Mode: rush/,'Mode: Rush').replace(/^Mode: siege/,'Mode: Siege'))).join(' | '):report;function fallback(){const ta=document.createElement('textarea');ta.value=localReport;ta.readOnly=true;ta.style.cssText='width:100%;height:68px;margin-top:6px;font-size:11px';$('copyStatus').textContent=L('Report (select and copy):');$('copyStatus').appendChild(ta);ta.select();try{if(document.execCommand('copy'))$('copyStatus').firstChild.textContent=L('Report copied!');}catch{}}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(localReport).then(()=>$('copyStatus').textContent=L('Report copied!')).catch(fallback);else fallback();}
+function spawn(type,d=0,tier=1,waveId=wave,dir=1,direct=true){const p=enemyTypes[type],hp=tierHP(type,tier),pos=position(dir===-1?pathLength-d:d);const e={type,tier,waveId,dir,direct,hp,maxHp:hp,d,x:pos.x,y:pos.y,fearTimer:0,healTimer:p.healPeriod||0,healFlash:0,flash:0,dead:false};enemies.push(e);if(!enemyHistory().includes(type)){enemyHistory().push(type);if(!runIsDev)saveProgress();}if(tier===1){requestTutorial('enemy:'+type);if(type==='splitter')requestTutorial('enemy:spawnling');}else requestTutorial('rank:'+tier);return e;}
+function flushSplits(){for(const child of pendingSplits)spawn(child.type,child.d,child.tier,child.waveId,child.dir,false);pendingSplits=[];}
+function hurt(e,d,source){if(e.dead)return;if(source==='arrow')d*=1-(enemyTypes[e.type].arrowResist||0);e.hp-=d;e.flash=.12;if(e.hp<=0){e.dead=true;kills++;const p=enemyTypes[e.type];burst(e.x,e.y,p.color,6);if(p.split){splitEvents++;for(let i=0;i<p.splitCount;i++)pendingSplits.push({type:p.split,d:Math.max(0,e.d-i*9),tier:e.tier,waveId:e.waveId,dir:e.dir});effects.push({x:e.x,y:e.y,r:18,life:.4,max:.4,color:p.color});}}}
+function burst(x,y,color,n){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,v=12+Math.random()*55;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.3,color});}}
+
+function advanceResourceTimers(dt){
+ if(dt<=0)return;
+ // Apply decay to existing mana for the whole interval, and to new mana only after its production tick. This also handles Early Call time skips.
+ const retained=mana*MANA_RETENTION_PER_SECOND**dt;manaDecayed+=mana-retained;mana=retained;
+ for(const k of Object.keys(cooldowns))cooldowns[k]=Math.max(0,cooldowns[k]-dt);
+ for(const t of towers){if(t.type!=='mine')continue;t.produceIn-=dt;while(t.produceIn<=1e-8){const sinceProduction=Math.max(0,-t.produceIn);t.produceIn+=t.rate;const amount=mineIncome[t.level],manaAmount=mineMana[t.level],retainedProduction=manaAmount*MANA_RETENTION_PER_SECOND**sinceProduction;gold+=amount;earned+=amount;mana+=retainedProduction;manaEarned+=manaAmount;manaDecayed+=manaAmount-retainedProduction;floatTexts.push({x:t.x,y:t.y-16,ore:amount,aether:manaAmount,life:1.25});burst(t.x,t.y,types.mine.color,4);}}
+}
+function advanceVisualTimers(dt){
+ for(const f of floatTexts){f.y-=15*dt;f.life-=dt;}floatTexts=floatTexts.filter(f=>f.life>0);
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}particles=particles.filter(p=>p.life>0);
+ for(const s of shots)s.life-=dt;shots=shots.filter(s=>s.life>0);for(const e of effects)e.life-=dt;effects=effects.filter(e=>e.life>0);
+}
+function update(dt){
+ if(active)elapsed+=dt;uiTimer+=dt;advanceVisualTimers(dt);
+ if(!active)return;
+ advanceResourceTimers(dt);
+ if(!queue.length&&wave<TOTAL_WAVES){restRemaining=Math.max(0,restRemaining-dt);if(restRemaining<=1e-8)startWave();}
+ if(queue.length){spawnTimer-=dt;while(queue.length&&spawnTimer<=0){const entry=queue.shift();spawn(entry.type,0,entry.tier,wave,entry.dir);if(queue.length){spawnTimer+=queue[0].delay;}else if(wave<TOTAL_WAVES){restRemaining=intermission();message('Next: Wave '+(wave+1)+' · Call early to advance resource & spell timers.');ui();}else{message('Final wave spawned. Defeat the remaining enemies!');ui();}if(modalPauses())break;}}
+ if(modalPauses())return;
+ for(const e of enemies){if(e.dead)continue;e.flash-=dt;e.healFlash=Math.max(0,e.healFlash-dt);const v=enemyTypes[e.type].speed;const reverse=Math.min(dt,Math.max(0,e.fearTimer));e.fearTimer=Math.max(0,e.fearTimer-dt);e.d=Math.max(0,e.d-v*reverse)+v*(dt-reverse);const p=position(e.dir===-1?pathLength-e.d:e.d);e.x=p.x;e.y=p.y;if(e.d>=pathLength){e.dead=true;leaks++;lives=Math.max(0,lives-1);burst(Math.max(8,Math.min(352,e.x)),Math.max(8,Math.min(352,e.y)),'#ff7598',10);}}
+ if(lives<=0){finish(false);return;}
+ // Shamans periodically heal nearby allies, but not themselves or other Shamans.
+ for(const healer of enemies){if(healer.dead||healer.type!=='shaman')continue;const p=enemyTypes.shaman;healer.healTimer-=dt;while(healer.healTimer<=0){healer.healTimer+=p.healPeriod;let n=0;for(const ally of enemies){if(ally.dead||ally.type==='shaman'||ally.hp>=ally.maxHp||Math.hypot(ally.x-healer.x,ally.y-healer.y)>p.healRange)continue;ally.hp=Math.min(ally.maxHp,ally.hp+p.heal*2**(healer.tier-1));ally.healFlash=.5;n++;}if(n)effects.push({x:healer.x,y:healer.y,r:p.healRange,life:.5,max:.5,color:p.color,heal:true});}}
+ for(const z of zones){const tick=Math.min(z.life,dt);for(const e of enemies){if(!e.dead&&Math.hypot(e.x-z.x,e.y-z.y)<=z.r){hurt(e,z.dps*tick);}}z.life-=dt;}zones=zones.filter(z=>z.life>0);
+ for(const t of towers){if(t.type==='mine')continue;t.cd-=dt;if(t.cd>0)continue;const target=enemies.filter(e=>!e.dead&&(e.x-t.x)**2+(e.y-t.y)**2<=t.range*t.range).sort((a,b)=>b.d-a.d)[0];if(!target)continue;t.angle=Math.atan2(target.y-t.y,target.x-t.x);t.cd=t.rate;const p=types[t.type];shots.push({x:t.x,y:t.y,tx:target.x,ty:target.y,color:p.color,life:.14,splash:p.splash||0});if(p.splash){for(const e of enemies){if(!e.dead&&Math.hypot(e.x-target.x,e.y-target.y)<=p.splash)hurt(e,t.damage);}}else{hurt(target,t.damage,t.type);}}
+
+ flushSplits();enemies=enemies.filter(e=>!e.dead);
+ for(let w=1;w<=wave;w++){if(w===wave&&queue.length)continue;if(!waveStats.some(s=>s.w===w)&&!enemies.some(e=>e.waveId===w))waveStats.push({w,l:lives,g:gold,m:mana});}
+ if(wave===TOTAL_WAVES&&!queue.length&&!enemies.length){finish(true);return;}
+ if(uiTimer>=.12){uiTimer=0;ui();}}
+function finish(win){if(ended)return;clearTutorials();$('almanacOverlay').classList.remove('show');$('overlay').classList.remove('show','enemy-detail-overlay');if(win&&!runIsDev){if(gameMode==='rush')progress.rush[stageIndex-1]=true;else if(gameMode==='siege')progress.siege[stageIndex-1]=true;else progress.stars[stageIndex-1]=Math.max(progress.stars[stageIndex-1],getStars(lives));saveProgress();}active=false;restRemaining=0;ended=true;paused=false;selectedTower=null;clearSpell();if(!win)waveStats.push({w:wave,l:lives,g:gold,m:mana});message(win?'Victory! All waves completed.':'Base lost. Try again!',!win);ui();
+ // Finish immediately, but leave the battlefield visible for half a real-world second.
+ $('gameShell').inert=true;
+ resultTimeout=setTimeout(()=>{resultTimeout=null;$('gameShell').inert=false;if(ended&&!inCampaign)showModal('end');},500);
+}
+function circle(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke();}}
+function line(x,y,xx,yy,color,width){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineCap='round';ctx.stroke();}
+function draw(){ctx.clearRect(0,0,SIZE,SIZE);
+ ctx.drawImage(terrainArt(),0,0,SIZE,SIZE);
+ // Entry and exit gates
+ function gate(p,color,label){const x=Math.max(4,Math.min(356,p[0])),y=Math.max(4,Math.min(356,p[1])),vertical=p[0]<0||p[0]>SIZE;ctx.fillStyle='#172a35';ctx.fillRect(x-(vertical?4:20),y-(vertical?20:4),vertical?8:40,vertical?40:8);ctx.fillStyle=color;ctx.fillRect(x-(vertical?1.5:17),y-(vertical?17:1.5),vertical?3:34,vertical?34:3);ctx.font='bold 9px system-ui';ctx.textAlign=x>300?'right':'left';ctx.fillStyle='#d0e4d9';ctx.fillText(L(label),x>300?x-3:x+4,y<20?y+22:y-25);}
+ if(gameMode==='siege'){gate(nodes[0],'#ffbc92','PORTAL A');gate(nodes[nodes.length-1],'#91dafa','PORTAL B');}else{gate(nodes[0],'#ff9a79','PORTAL');gate(nodes[nodes.length-1],'#77e2b1','OUTPOST');}
+ // Clearly marked construction platforms; normal grass is not buildable.
+
+ // Persistent meteor zones underneath enemies and towers.
+ for(const z of zones){const alpha=Math.min(1,z.life/.5);ctx.save();ctx.globalAlpha=alpha;circle(z.x,z.y,z.r,'#ad72de35','#ffb577',1.5);circle(z.x,z.y,z.r*.65,'#aa74e82b');for(let i=0;i<7;i++){const a=i*Math.PI*2/7+z.life*.7,rr=z.r*(.4+.25*Math.sin(i*2+z.life*3));circle(z.x+Math.cos(a)*rr,z.y+Math.sin(a)*rr,2.5,'#ffbd65');}ctx.restore();}
+ for(const [c,r] of pads){const key=c+','+r;drawSite(c*CELL+20,r*CELL+20,locks.get(key)||0,towers.some(t=>t.c===c&&t.r===r));}
+ if(selectedTower){const t=selectedTower;if(t.type!=='mine')circle(t.x,t.y,t.range,'#9ce8ba14','#c9f6cd85',1.2);ctx.strokeStyle='#f4fff4';ctx.lineWidth=1.8;ctx.strokeRect(t.c*CELL+2,t.r*CELL+2,36,36);}
+ for(const t of towers){const p=types[t.type];circle(t.x,t.y+2,16,'#111b26aa');drawSprite('t:'+t.type+':'+t.level,t.x,t.y,35);if(t.type!=='mine')drawSprite('barrel:'+t.type+':'+t.level,t.x,t.y,35,t.angle);if(t.type==='mine'){ctx.beginPath();ctx.arc(t.x,t.y,17,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,Math.min(1,1-t.produceIn/t.rate)));ctx.strokeStyle=p.color;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.stroke();}for(let i=0;i<t.level;i++)circle(t.x+(i-(t.level-1)/2)*5,t.y+15,1.8,p.color);}
+ for(const e of enemies){if(e.dead)continue;const p=enemyTypes[e.type];circle(e.x,e.y+2,p.r,'#10182280');drawSprite('e:'+e.type,e.x,e.y,enemySpriteSize(e.type),0,e.flash>0);if(e.healFlash>0){circle(e.x,e.y,p.r+3,null,'#75f0cb',1.5);}if(e.fearTimer>0){circle(e.x,e.y,p.r+4,null,'#c6abff',2);ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#e0ccff';ctx.fillText('↶',e.x,e.y+p.r+13);}const w=p.r*2+4,y=e.y-p.r-6;ctx.fillStyle='#23313a';ctx.fillRect(e.x-w/2,y,w,3);ctx.fillStyle=e.hp/e.maxHp>.45?'#91e7ae':'#ff8b83';ctx.fillRect(e.x-w/2,y,w*Math.max(0,e.hp/e.maxHp),3);if(e.tier>1){const n=e.tier-1,cy=y-4;for(let i=0;i<n;i++){const cx=e.x+(i-(n-1)/2)*7;line(cx-3,cy+1,cx,cy-2,'#17212a',3.6);line(cx,cy-2,cx+3,cy+1,'#17212a',3.6);line(cx-3,cy+1,cx,cy-2,tierColors[e.tier],1.9);line(cx,cy-2,cx+3,cy+1,tierColors[e.tier],1.9);}}}
+ for(const f of effects){const t=1-f.life/f.max;ctx.save();ctx.globalAlpha=Math.min(1,f.life/f.max*1.7);circle(f.x,f.y,f.r*(.35+.65*t),f.meteor?'#e1b4ff44':f.heal?'#75f0cb12':'#c6abff22',f.color,3);if(f.meteor){line(f.x-35*(1-t),f.y-100*(1-t),f.x,f.y,'#e8b8ff',5);circle(f.x,f.y,10*(1-t)+4,'#fff3b4');circle(f.x,f.y,f.critRadius,null,'#ffe5a3',1.5);}ctx.restore();}
+ if(selectedSpell&&aim){const p=selectedSpell==='meteor'?meteorStats():spellDefs[selectedSpell];if(p.radius){circle(aim.x,aim.y,p.radius,p.color+'22',p.color,1.8);if(p.critRadius)circle(aim.x,aim.y,p.critRadius,'#ffdc762f','#ffe5a3',2);line(aim.x-6,aim.y,aim.x+6,aim.y,p.color,1.4);line(aim.x,aim.y-6,aim.x,aim.y+6,p.color,1.4);}}
+ for(const s of shots){ctx.globalAlpha=Math.min(1,s.life/.14);line(s.x,s.y,s.tx,s.ty,s.color,s.splash?3:1.8);if(s.splash)circle(s.tx,s.ty,s.splash*(1-s.life/.16),null,s.color,2);ctx.globalAlpha=1;}
+ for(const p of particles){ctx.globalAlpha=Math.min(1,p.life*4);circle(p.x,p.y,2,p.color);}ctx.globalAlpha=1;
+ for(const f of floatTexts){ctx.globalAlpha=Math.min(1,f.life*2);ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#26352d';const y=Math.max(12,f.y);if(f.ore!==undefined){const left='+'+f.ore,right='+'+f.aether,w1=ctx.measureText(left).width,w2=ctx.measureText(right).width,total=w1+w2+32,x=f.x-total/2;ctx.textAlign='left';ctx.fillStyle='#ffe39b';ctx.strokeText(left,x,y);ctx.fillText(left,x,y);drawSprite('res:ore',x+w1+7,y-5,13);ctx.fillStyle='#d7c8ff';ctx.strokeText(right,x+w1+17,y);ctx.fillText(right,x+w1+17,y);drawSprite('res:aether',x+w1+17+w2+7,y-5,13);}else{ctx.strokeText(L(f.text),f.x,y);ctx.fillStyle='#ffe39b';ctx.fillText(L(f.text),f.x,y);}}ctx.globalAlpha=1;
+}
+// Sharp canvas on high-DPI mobile screens, logical coordinates remain 360×360.
+function resize(){const dpr=Math.min(3,window.devicePixelRatio||1);const width=Math.round(canvas.getBoundingClientRect().width*dpr)||360;if(canvas.width!==width){canvas.width=width;canvas.height=width;ctx.setTransform(width/SIZE,0,0,width/SIZE,0,0);}draw();}
+let last=performance.now();function frame(now){let dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!inCampaign&&!paused&&!ended&&!modalPauses()&&!document.hidden){const scaled=dt*speed;const steps=Math.max(1,Math.ceil(scaled/.035));for(let i=0;i<steps;i++){if(ended||modalPauses())break;update(scaled/steps);}}if(!inCampaign&&ended&&resultTimeout!==null)advanceVisualTimers(dt*speed);if(!inCampaign)draw();requestAnimationFrame(frame);}
+prepareArt();document.querySelector('.stat:first-child>span').innerHTML=resIcon('ore')+'Ore';document.querySelector('.stat:nth-child(2)>span').innerHTML=resIcon('aether')+'Aether';for(const b of document.querySelectorAll('.card')){b.querySelector('.price').innerHTML=resAmount(types[b.dataset.type].cost,'ore');if(b.dataset.type==='mine')b.querySelector('small').innerHTML='+'+resAmount(mineIncome[1],'ore')+' / +'+resAmount(mineMana[1],'aether');}for(const b of document.querySelectorAll('.card')){b.querySelector('strong>span').insertAdjacentHTML('afterbegin','<span class="card-art">'+towerPortrait(b.dataset.type)+'</span>');}for(const b of document.querySelectorAll('.spell')){b.querySelector('strong').insertAdjacentHTML('afterbegin','<span class="card-art">'+spellPortrait(b.dataset.spell)+'</span>');}captureLanguageLabels();applyStaticLanguage();for(const b of document.querySelectorAll('[data-language]'))b.onclick=()=>setLanguage(b.dataset.language);configureStage(1);reset();showCampaign();window.addEventListener('resize',()=>{if(!inCampaign)resize();});requestAnimationFrame(frame);
+</script></body></html>
