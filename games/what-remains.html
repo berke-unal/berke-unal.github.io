@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151916">
+<meta name="color-scheme" content="dark">
+<title>What Remains — A game of exchanges</title>
+<style>
+:root{--bg:#151916;--panel:#1c211d;--panel2:#232922;--line:#374138;--ink:#efece1;--muted:#b3b9a9;--dim:#909a8c;--gold:#e5c58a;--goldink:#252015;--red:#f0b0a1;--green:#bdd7b2;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%}body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;background:radial-gradient(ellipse at 50% 0%,#283127 0%,var(--bg) 56%);min-height:100vh;min-height:100dvh}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button:disabled{cursor:default}button,summary{user-select:none}button:active{transform:translateY(1px)}.shell{max-width:600px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--line)}.brand{font-size:11px;font-weight:800;letter-spacing:.19em;color:var(--gold);white-space:nowrap}.tools{display:flex;gap:6px;align-items:center}.quiet{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#1d241e;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}.quiet:hover{border-color:var(--gold);color:var(--ink)}.archive-count{color:var(--gold);font-variant-numeric:tabular-nums}.main{padding-top:20px;outline:none}.eyebrow,.smallcap{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--gold)}.smallcap{color:var(--dim);letter-spacing:.12em}.hero{padding:15px 0 20px}.title{font-family:var(--serif);font-weight:400;font-size:clamp(48px,13vw,76px);line-height:.94;letter-spacing:-.065em;margin:18px 0 16px}.title span{display:block;color:var(--gold);font-style:italic}.lead{font-family:var(--serif);font-size:22px;line-height:1.42;color:var(--ink);max-width:26ch;margin:0 0 18px}.bodycopy{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}.ruleline{margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}.ruleline:last-child{margin:0}.ruleline b{color:var(--gold);font-weight:600;font-size:13px;flex:0 0 22px}.ruleline span{color:var(--muted);font-size:14px;line-height:1.5}.primary{display:block;width:100%;min-height:54px;padding:13px 16px;border:1px solid var(--gold);border-radius:11px;background:var(--gold);color:var(--goldink);font-weight:800;font-size:15px;letter-spacing:.025em;text-align:center;margin:16px 0 0}.primary:hover{background:#f0d7a4}.secondary{display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font-weight:650;margin:10px 0 0}.secondary:hover{border-color:var(--gold)}.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px}.step{border-top:2px solid var(--line);padding-top:7px;min-width:0;color:var(--dim);font-size:10px;line-height:1.3}.step b{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:2px}.step.done{border-color:#718268;color:var(--green)}.step.now{border-color:var(--gold);color:var(--gold)}.step.fail{border-color:var(--red);color:var(--red)}.entity-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}.sigil{width:50px;height:50px;flex:0 0 50px;border-radius:50%;display:grid;place-items:center;border:1px solid #6a7159;background:#252e24;color:var(--gold);font-family:var(--serif);font-size:28px;line-height:1}.entity-head h1,.ending-title{font-family:var(--serif);font-weight:400;line-height:1.09;font-size:clamp(31px,8vw,43px);margin:3px 0 0;letter-spacing:-.035em}.scene{color:var(--muted);font-size:14px;margin:0 0 14px}.speech{font-family:var(--serif);font-size:21px;line-height:1.5;margin:0;padding:4px 0 4px 14px;border-left:2px solid #a9966f;color:var(--ink)}.inv{margin:20px 0 16px}.inv-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}.inv-head .count{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot{display:flex;min-height:65px;align-items:center;gap:9px;padding:10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);min-width:0}.slot .dot{font-size:16px;color:var(--gold);flex:none}.slot .item-name{font-size:14px;font-weight:750;overflow-wrap:anywhere;line-height:1.25}.slot .id{font-size:10px;color:var(--dim);display:block;font-weight:500;margin-top:3px;letter-spacing:.05em}.slot.empty{border-style:dashed;color:var(--dim);background:transparent;font-size:12px}.slot.empty .dot{color:var(--dim)}.prompt{font-size:14px;font-weight:700;color:var(--ink);margin:18px 0 8px}.choices{display:grid;gap:9px}.choice{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;min-height:66px;border:1px solid #5e6858;border-radius:11px;background:var(--panel2);color:var(--ink)}.choice:hover{border-color:var(--gold);background:#2c3529}.choice-name{font-size:16px;font-weight:750;display:block;line-height:1.3}.choice-desc{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:3px}.arrow{font-size:22px;color:var(--gold);flex:none}.note{font-size:12px;color:var(--dim);margin:10px 0 0}.reaction{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}.trade{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.pill{border:1px solid var(--line);padding:5px 9px;border-radius:7px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.pill.gain{border-color:#627858;color:var(--green);background:#253026}.pill.loss{color:#e3c0a7;border-color:#66594a}.pill.reject{color:var(--red);border-color:#77534d}.reaction .speech{font-size:20px}.ending-card{margin:18px 0;padding:22px 16px;border:1px solid #6a7159;border-radius:14px;background:linear-gradient(150deg,#293226,#1c211d 75%)}.ending-card.fail{border-color:#704f47;background:linear-gradient(150deg,#312521,#1c211d 75%)}.ending-card.fail .eyebrow{color:var(--red)}.ending-title{margin:8px 0 15px}.ending-text{font-family:var(--serif);font-size:20px;line-height:1.55;margin:0 0 15px;color:var(--ink)}.ending-text:last-child{margin:0}.end-label{color:var(--muted);font-size:13px;margin:0 0 5px}.unlocked{color:var(--gold);font-size:12px;margin:12px 0}.details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0}.details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;list-style:none}.details summary::-webkit-details-marker{display:none}.details summary::after{content:'+';color:var(--gold);font-size:18px}.details[open] summary::after{content:'−'}.log-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:10px 0;font-size:13px;color:var(--muted)}.log-row b{color:var(--gold);font-size:12px}.log-row .id{display:block;font-size:11px;color:var(--dim);margin-top:3px}.archive-grid{display:grid;gap:8px;margin:15px 0}.archive-entry{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px 13px;color:var(--ink);background:var(--panel);min-height:60px}.archive-entry:disabled{color:var(--dim);background:transparent}.archive-entry:not(:disabled):hover{border-color:var(--gold)}.archive-entry b{display:block;font-family:var(--serif);font-size:18px;font-weight:400}.archive-entry span{display:block;font-size:11px;color:var(--dim)}.archive-entry .found{color:var(--gold)}.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:11px}.modalback{position:fixed;inset:0;z-index:5;display:grid;align-items:center;justify-items:center;padding:18px;background:#101411cc}.modal{max-width:390px;width:100%;padding:20px;border-radius:14px;border:1px solid #6a7159;background:var(--panel);box-shadow:0 16px 60px #0007}.modal h2{font-family:var(--serif);font-weight:400;font-size:27px;margin:0 0 8px}.modal p{color:var(--muted);font-size:14px}.modalback[hidden]{display:none}.main>section{animation:appear .22s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(min-width:700px){.shell{padding-top:24px;padding-left:26px;padding-right:26px}.main{padding-top:28px}.hero{padding-top:25px}}@media(max-width:350px){.shell{padding-left:12px;padding-right:12px}.quiet{padding:7px}.brand{font-size:10px;letter-spacing:.09em}.slot{padding:8px;gap:5px}.step{font-size:9px}}
+
+/* The inventory itself is the choice interface. */
+.main>section{animation:none}.hero{padding-top:8px}.entity-head{gap:10px}.entity-head>div:nth-child(2){min-width:0}.entity-head .skip{margin-left:auto;flex:none;align-self:center;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font-size:12px}.skip[hidden]{display:none}.skip:hover{color:var(--gold);border-color:var(--gold)}
+.dialogue-area{margin:0;position:relative}.speech{font-size:21px;line-height:1.48;min-height:0;overflow-wrap:normal}.speech .pending{visibility:hidden}.speech .word-token{white-space:nowrap;color:var(--gold);font-weight:600}.speech .word-token.echo{color:#b6a88a;font-weight:600}.speech .word-token.echo.refused{color:var(--red)}.speech .in-flight,.slot .in-flight{visibility:hidden!important}.speech .typing-text{white-space:normal}.speech[data-typing="true"]{cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.inv{margin:20px 0 16px}.inv-head .smallcap{font-size:12px;color:var(--gold);letter-spacing:.12em}.slots{align-items:stretch;gap:9px}.slot{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:5px;min-height:104px;padding:12px;background:var(--panel);color:var(--ink);width:100%;overflow:visible}.slot .item-name{display:inline-block;align-self:flex-start;font-family:var(--serif);font-size:19px;line-height:1.15;font-weight:400;color:var(--gold);overflow-wrap:normal;max-width:100%}.slot .item-desc{display:block;color:var(--muted);font-size:12px;line-height:1.4;max-width:100%;font-weight:400}.slot.empty{justify-content:center;align-items:center;gap:4px;text-align:center;min-height:104px}.slot.empty .dot{font-size:20px;line-height:1.15}.slot.empty .empty-text{font-size:12px}.slot.choice-slot{border-color:#65705d;background:var(--panel2);transition:border-color .18s,background .18s,box-shadow .18s;min-height:108px}.slot.choice-slot:hover,.slot.choice-slot:focus-visible{background:#30392d;border-color:var(--gold);box-shadow:inset 0 0 0 1px #e5c58a25}.slot.choice-slot:active{transform:translateY(1px)}.slot.inbound .item-name{visibility:hidden}.slot.inbound .item-desc{opacity:0}.slot.inbound{border-style:dashed;border-color:#7b795d}.slot.arrived{animation:receive .75s ease-out}@keyframes receive{0%{border-color:var(--gold);background:#394235;box-shadow:0 0 20px #e5c58a35}100%{border-color:var(--line);background:var(--panel);box-shadow:none}}
+.flight-word{position:fixed;z-index:20;display:block;pointer-events:none;white-space:nowrap;color:var(--gold);text-shadow:0 0 16px #e5c58a66,0 1px 5px #151916;transform-origin:0 0;will-change:transform;line-height:1.2}.advance[disabled]{visibility:hidden}.log-row{grid-template-columns:1fr;gap:2px}.log-row b{font-size:11px;text-transform:uppercase;letter-spacing:.09em}.log-row .log-content{color:var(--muted)}
+@media(max-width:370px){.shell{padding-left:14px;padding-right:14px}.entity-head h1{font-size:30px}.slot{padding:10px}.slot .item-name{font-size:17px}.slot .item-desc{font-size:11.5px}.speech{font-size:20px}.journey{margin-bottom:16px}.scene{font-size:13px}.brand{letter-spacing:.13em}}
+@media(max-height:650px) and (max-width:600px){.main{padding-top:15px}.journey{margin-bottom:13px}.entity-head{margin-bottom:8px}.scene{margin-bottom:10px}.inv{margin-top:14px}.slot,.slot.empty,.slot.choice-slot{min-height:92px}.speech{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.slot.arrived{animation:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">WHAT REMAINS</div><div class="tools"><button class="quiet" id="archive" type="button"></button><button class="quiet" id="restart" type="button"></button></div></header>
+<main id="main" class="main" tabindex="-1"></main>
+</div>
+<div class="modalback" id="modalback" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText"><h2 id="modalTitle"></h2><p id="modalText"></p><button id="confirm" class="primary" type="button"></button><button id="cancel" class="secondary" type="button"></button></div></div>
+<script>
+'use strict';
+// IDs are private implementation details. Every visible word is a concept.
+const ITEMS={
+ "P1": {
+  "name": "Freedom",
+  "desc": "The right to choose your own way."
+ },
+ "P2": {
+  "name": "Happiness",
+  "desc": "The joy of being alive."
+ },
+ "A1": {
+  "name": "Fame",
+  "desc": "To be seen and spoken of."
+ },
+ "A2": {
+  "name": "Belonging",
+  "desc": "A place among others."
+ },
+ "B1": {
+  "name": "Power",
+  "desc": "The ability to make things happen."
+ },
+ "B2": {
+  "name": "Comfort",
+  "desc": "The shelter of familiar things."
+ },
+ "BA1": {
+  "name": "Influence",
+  "desc": "The weight your words carry."
+ },
+ "CA1": {
+  "name": "Identity",
+  "desc": "Knowing who you are."
+ },
+ "CB1": {
+  "name": "Responsibility",
+  "desc": "Owning the consequences of your choices."
+ },
+ "CBA1": {
+  "name": "Purpose",
+  "desc": "A reason to go on."
+ },
+ "DA2": {
+  "name": "Memory",
+  "desc": "What remains of those you knew."
+ },
+ "DB2": {
+  "name": "Peace",
+  "desc": "Being at rest without guarantees."
+ },
+ "DCBA1": {
+  "name": "Legacy",
+  "desc": "Something that outlasts you."
+ },
+ "D0": {
+  "name": "Hope",
+  "desc": "A future not yet written."
+ }
+};
+const ENTITIES=[
+ {
+  "id": "A",
+  "symbol": "◉",
+  "name": "The Crowd",
+  "short": "Crowd",
+  "theme": "The world outside",
+  "scene": "Faces gather around you. You cannot tell where one voice ends and another begins.",
+  "speech": "You may live entirely on your own terms, or you may live in the eyes of others. But being seen has a price. What will you offer us?",
+  "rules": {
+   "P1": {
+    "out": "A1",
+    "speech": "Give us {offer}, and we will give you {gain}. Doors will open because they know your name, but some of your choices will belong to us."
+   },
+   "P2": {
+    "out": "A2",
+    "speech": "Give us {offer}. In its place, take {gain}. You will not stand alone, but the smile that keeps you among us may not be your own."
+   }
+  }
+ },
+ {
+  "id": "B",
+  "symbol": "◇",
+  "name": "The Merchant",
+  "short": "Merchant",
+  "theme": "The price of things",
+  "scene": "Beyond the crowd sits a figure behind a bare counter. A pair of scales waits in the dust.",
+  "speech": "I turn what you have into what you can use. Not every treasure has a price I can pay. Place something on the scale.",
+  "rules": {
+   "P1": {
+    "out": "B1",
+    "speech": "Put your {offer} on the scale. Take {gain} instead: the ability to decide where others go, even when you cannot walk away."
+   },
+   "P2": {
+    "out": "B2",
+    "speech": "Your {offer} is unpredictable. I offer you {gain}, a life arranged to keep discomfort outside the door."
+   },
+   "A1": {
+    "out": "BA1",
+    "speech": "Your {offer} makes people look at you. Take {gain}, and their attention may become action."
+   },
+   "A2": {
+    "out": null,
+    "speech": "I can take your {offer}, but a place in someone else’s heart has no price on my scale. You may pass with nothing in return."
+   }
+  }
+ },
+ {
+  "id": "C",
+  "symbol": "◐",
+  "name": "The Mirror",
+  "short": "Mirror",
+  "theme": "The world within",
+  "scene": "There is no reflection of the road behind you. Only your own face, waiting for you to look at it.",
+  "speech": "I do not measure what you possess. I reveal what it has made of you. Do not bring me a shelter from the truth. What will you face?",
+  "rules": {
+   "P1": {
+    "out": null,
+    "speech": "Leave your {offer} here. You could have chosen differently, but you cannot choose the past again. Go on."
+   },
+   "P2": {
+    "out": null,
+    "speech": "Leave your {offer} here. Not everything true will make you happy, and I cannot promise another joy in its place."
+   },
+   "A1": {
+    "out": "CA1",
+    "speech": "Leave your {offer}. Beneath the name they gave you, there is someone only you can know. Take your {gain}."
+   },
+   "A2": {
+    "out": null,
+    "speech": "Leave your {offer}. Stand before yourself without asking anyone to confirm that you exist. I have no gift for you."
+   },
+   "B1": {
+    "out": "CB1",
+    "speech": "You offer me {offer}. Look at what you have done with it. What remains for you to carry is {gain}."
+   },
+   "B2": {
+    "out": "X",
+    "speech": "You offer me {offer}, the very thing that keeps the truth out. I will not turn an honest question into a comfortable answer. The glass goes dark."
+   },
+   "BA1": {
+    "out": "CBA1",
+    "speech": "Give me your {offer}. You learned how to move other people. Where did you want them to go? If you still believe in that direction, take {gain}."
+   }
+  }
+ },
+ {
+  "id": "D",
+  "symbol": "⌛",
+  "name": "Time",
+  "short": "Time",
+  "theme": "What cannot be kept",
+  "scene": "The road ends at a quiet threshold. An hourglass stands upright, but no grain can be heard falling.",
+  "speech": "Everything changes in my hands. Some things I can take from you; some are not yours to surrender. If you have something to give, choose what to leave behind.",
+  "rules": {
+   "P2": {
+    "out": null,
+    "speech": "Your {offer} was never something you could preserve by holding it tightly. It was a moment. Let it pass."
+   },
+   "A2": {
+    "out": "DA2",
+    "speech": "Leave your {offer} with me. The places and people that made you feel at home will change. Take their {gain} into the years ahead."
+   },
+   "B1": {
+    "out": "X",
+    "speech": "You offer me {offer}. It commands people, not the passing of years. The threshold remains closed."
+   },
+   "B2": {
+    "out": "DB2",
+    "speech": "Your {offer} asks the world to be gentle. Take {gain}, which asks for nothing of the world."
+   },
+   "BA1": {
+    "out": null,
+    "speech": "I will take your {offer}. There will be a time when your words no longer change the room. I owe you nothing for their echo."
+   },
+   "CA1": {
+    "out": "X",
+    "speech": "You offer me your {offer}. I cannot take the person who made this journey and still let that person cross."
+   },
+   "CB1": {
+    "out": "X",
+    "speech": "You offer me {offer}. I can wear away the evidence, but I cannot undo what you chose. That debt is not mine to carry."
+   },
+   "CBA1": {
+    "out": "DCBA1",
+    "speech": "Leave your {offer} with me. What you set in motion may guide another life after yours. Take the possibility of a {gain}."
+   },
+   "EMPTY": {
+    "out": "D0",
+    "speech": "You have come with nothing to bargain with. For once, let something happen to you without a price. Take {gain}, and go on."
+   }
+  }
+ }
+];
+const ENDINGS=[
+ {
+  "id": 1,
+  "items": [
+   "P2",
+   "DCBA1"
+  ],
+  "title": "A Life Remembered",
+  "lines": [
+   "You carried happiness through every exchange, while the things you gave away took on new forms.",
+   "Something you set in motion may remain when your own voice falls silent. Whether anyone remembers your name is no longer the point.",
+   "You were here. And, in some small way, you may still be."
+  ]
+ },
+ {
+  "id": 2,
+  "items": [
+   "CBA1"
+  ],
+  "title": "A Reason to Exist",
+  "lines": [
+   "You gave away your happiness at the final threshold and kept the reason you had found for going on.",
+   "A purpose can carry you through days that offer no joy. It can also make you forget why the days mattered in the first place.",
+   "You found something to live for. Did you leave room to live?"
+  ]
+ },
+ {
+  "id": 3,
+  "items": [
+   "CB1",
+   "DA2"
+  ],
+  "title": "The Weight of Yesterday",
+  "lines": [
+   "The power you once held has become responsibility. The place you once belonged to has become memory.",
+   "You cannot return to those people as they were, or undo the things you did. But you can carry both with care.",
+   "The past is gone. It is not finished with you."
+  ]
+ },
+ {
+  "id": 4,
+  "items": [
+   "CA1",
+   "DB2"
+  ],
+  "title": "The Quiet Self",
+  "lines": [
+   "The name others knew has given way to a self you recognize. The comfort you once sought has become a quieter kind of peace.",
+   "You do not need the world to agree with your existence. Nor do you need it to be kind before you can be still.",
+   "Silence is no longer an audience that has left. It is a place you can inhabit."
+  ]
+ },
+ {
+  "id": 5,
+  "items": [],
+  "title": "Nothing Remains",
+  "lines": [
+   "You entered with two things. You exchanged, surrendered, and crossed every threshold. At the last one, you made your final trade.",
+   "Now your hands are empty. The road you walked is not erased, but none of it can be held.",
+   "Was arriving enough?"
+  ]
+ },
+ {
+  "id": 6,
+  "items": [
+   "D0"
+  ],
+  "title": "A New Beginning",
+  "lines": [
+   "You came to Time with nothing left to offer. It was the first exchange that asked nothing of you.",
+   "Hope is not a replacement for what you lost. It does not promise that the next road will be easier.",
+   "It is simply the possibility that an empty hand can hold something again."
+  ]
+ }
+];
+const UI={
+ "archive": "Endings",
+ "restart": "Restart",
+ "heroTag": "Four encounters. Two things to carry.",
+ "hero1": "What",
+ "hero2": "Remains?",
+ "heroLead": "Everything you gain costs you something. What will be left of you?",
+ "heroBody": "You begin with two things. Four figures stand between you and the end of the road. You may offer only what you carry. You will not know the value of a trade until you make it.",
+ "rule1": "Offer one of the things you carry. The figure may return something, take it without giving, or refuse it.",
+ "rule2": "A refusal ends the journey. If you arrive empty-handed, you may not be able to pass.",
+ "rule3": "Six endings exist. None is labelled right or wrong.",
+ "begin": "Begin the journey",
+ "inventory": "What you have",
+ "empty": "Empty",
+ "offer": "What will you give?",
+ "noReturn": "Nothing in return",
+ "continue": "Continue the journey",
+ "readEnding": "See what remains",
+ "seeFailure": "See your fate",
+ "ending": "Ending",
+ "unlocked": "Discovered",
+ "newEnding": "A new ending has been discovered.",
+ "knownEnding": "You have seen this ending before.",
+ "remaining": "What remains",
+ "nothing": "Nothing remains in your hands.",
+ "interrupted": "Game over · the journey interrupted",
+ "failTitle": "The Uncrossed Threshold",
+ "failRefused": "Your offering was refused. You cannot pass this figure, and the road ends here.",
+ "failEmpty": "You have nothing left to offer. The figure waits, but the road cannot open for you.",
+ "failNote": "No ending is unlocked by an interrupted journey.",
+ "replay": "Begin again",
+ "openArchive": "Explore discovered endings",
+ "path": "The path you took",
+ "auto": "No offering",
+ "logRefused": "Refused",
+ "logBlocked": "Blocked: empty inventory",
+ "archiveTitle": "The things that remain",
+ "archiveDesc": "Your endings are revealed as you discover them. An unfinished journey does not unlock an ending.",
+ "unknown": "Undiscovered",
+ "backGame": "Back to journey",
+ "backArchive": "Back to endings",
+ "confirmTitle": "Start over?",
+ "confirmText": "Your current journey will be lost. Discovered endings will be kept.",
+ "cancel": "Keep playing"
+};
+const INITIAL=['P1','P2'];
+const keyOf=items=>[...items].sort().join('|');
+const END_BY_INV=new Map(ENDINGS.map(e=>[keyOf(e.items),e]));
+const STORAGE='what-remains-v1';
+const $=id=>document.getElementById(id);
+const html=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const u=k=>UI[k];
+const name=id=>ITEMS[id].name;
+const desc=id=>ITEMS[id].desc;
+const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let unlocked=[],game=null,view='intro',archiveDetail=null,archiveFrom='intro';
+let active=null;
+function fresh(){return {stage:0,inv:[...INITIAL],phase:'choice',history:[],last:null,ending:null,isNew:false};}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify({lang:'en',unlocked,game}));}catch(e){/* Some local-file browsers disallow storage. */}}
+function validGame(g){return Number.isInteger(g.stage)&&g.stage>=0&&g.stage<4&&Array.isArray(g.inv)&&g.inv.length<=2&&new Set(g.inv).size===g.inv.length&&g.inv.every(x=>Object.hasOwn(ITEMS,x))&&['choice','reaction','ending','failure'].includes(g.phase)&&Array.isArray(g.history)&&((g.phase==='reaction'||g.phase==='failure')?!!g.last:true)&&(g.phase!=='ending'||ENDINGS.some(e=>e.id===g.ending));}
+function load(){try{const raw=localStorage.getItem(STORAGE);if(!raw)return;const p=JSON.parse(raw);if(Array.isArray(p.unlocked))unlocked=[...new Set(p.unlocked.filter(x=>ENDINGS.some(e=>e.id===x)))];if(p.game&&validGame(p.game)){game=p.game;view='game';}}catch(e){/* Ignore invalid or inaccessible saves. */}}
+// The rules remain deterministic. A refusal never consumes an item.
+function transition(stage,inventory,offered){
+ const entity=ENTITIES[stage];
+ if(inventory.length===0&&stage!==3)return {stage,offered:null,out:null,status:'blocked',inv:[]};
+ const auto=inventory.length===0&&stage===3;
+ if(!auto&&!inventory.includes(offered))throw Error('Item not held');
+ const rule=entity.rules[auto?'EMPTY':offered];
+ if(!rule)throw Error('Missing rule: '+entity.id+' / '+offered);
+ if(rule.out==='X')return {stage,offered,out:null,status:'refused',inv:[...inventory]};
+ const next=auto?[]:inventory.filter(x=>x!==offered);
+ if(rule.out!==null)next.push(rule.out);
+ return {stage,offered:auto?null:offered,out:rule.out,status:auto?'gift':'accepted',inv:next};
+}
+function enumerate(){const routes=[];function walk(stage,inv,path){for(const item of inv.length?inv:[null]){const event=transition(stage,inv,item);const steps=[...path,event];if(event.status==='refused'||event.status==='blocked'){routes.push({steps,result:'failure',final:event.inv});}else if(stage===3){const e=END_BY_INV.get(keyOf(event.inv));if(!e)throw Error('Missing ending');routes.push({steps,result:e.id,final:event.inv});}else walk(stage+1,event.inv,steps);}}walk(0,[...INITIAL],[]);return routes;}
+function verify(){const routes=enumerate(),success=routes.filter(r=>r.result!=='failure');if(routes.length!==10||success.length!==6||new Set(success.map(r=>r.result)).size!==6||new Set(success.map(r=>keyOf(r.final))).size!==6)throw Error('Route invariants failed');const used=new Set(routes.flatMap(r=>r.steps.filter(s=>s.status!=='blocked').map(s=>ENTITIES[s.stage].id+':'+(s.offered??'EMPTY'))));if(used.size!==ENTITIES.reduce((n,e)=>n+Object.keys(e.rules).length,0))throw Error('Unreachable rule');for(const e of ENTITIES){for(const [input,rule] of Object.entries(e.rules)){const gain=rule.out&&rule.out!=='X';if(gain){const expected=input==='EMPTY'?'D0':e.id+input.replace(/^P/,'');if(rule.out!==expected||!ITEMS[rule.out])throw Error('Ancestry mismatch');}if((rule.speech.match(/\{offer\}/g)||[]).length!==(input==='EMPTY'?0:1)||(rule.speech.match(/\{gain\}/g)||[]).length!==(gain?1:0))throw Error('Dialogue markers do not match the trade');}}return routes;}
+window.WhatRemains={items:ITEMS,entities:ENTITIES,endings:ENDINGS,enumerate,verify};
+verify();
+// Fixed visual slots preserve the position of any untraded item between scenes.
+function layoutFrom(history){const slots=[...INITIAL];for(const ev of history){if(ev.status==='gift'){slots[0]=ev.out;}else if(ev.status==='accepted'){const pos=slots.indexOf(ev.offered);if(pos<0)throw Error('Invalid slot history');slots[pos]=ev.out;}}return slots;}
+function eventTemplate(event){return event.status==='blocked'?u('failEmpty'):ENTITIES[event.stage].rules[event.offered??'EMPTY'].speech;}
+function eventSpeech(event){return eventTemplate(event).replace(/\{offer\}/g,()=>name(event.offered)).replace(/\{gain\}/g,()=>name(event.out));}
+function apply(offered){if(!game||game.phase!=='choice')return;const event=transition(game.stage,game.inv,offered);game.inv=event.inv;game.last=event;game.history.push(event);game.phase='reaction';save();}
+function enter(){if(game.phase==='choice'&&game.inv.length===0){apply(null);return 'exchange';}return 'intro';}
+function begin(){game=fresh();view='game';archiveDetail=null;save();render({scroll:true,motion:'intro'});}
+function choose(item){if(view!=='game'||!game||game.phase!=='choice'||!game.inv.includes(item))return;apply(item);render({motion:'exchange'});}
+function advance(){if(!game||game.phase!=='reaction'||active)return;const e=game.last;let motion=null;if(e.status==='refused'||e.status==='blocked'){game.phase='failure';}else if(game.stage===3){const ending=END_BY_INV.get(keyOf(game.inv));if(!ending)throw Error('Unmapped ending');game.ending=ending.id;game.isNew=!unlocked.includes(ending.id);if(game.isNew)unlocked.push(ending.id);game.phase='ending';}else{game.stage++;game.phase='choice';game.last=null;motion=enter();}save();render({scroll:true,motion});}
+function progress(){let out='<div class="journey" aria-label="Journey progress">';for(let i=0;i<ENTITIES.length;i++){const e=ENTITIES[i];const ending=game.phase==='ending',fail=game.phase==='failure'||(game.phase==='reaction'&&['refused','blocked'].includes(game.last.status));let cls=i<game.stage||ending?'done':i===game.stage?(fail?'fail':'now'):'';out+=`<div class="step ${cls}" ${i===game.stage&&!ending?'aria-current="step"':''}><b>${String(i+1).padStart(2,'0')}</b>${html(e.short)}</div>`;}return out+'</div>';}
+function slotMarkup(id,interactive=false,extra=''){if(!id)return `<div class="slot empty ${extra}"><span class="dot" aria-hidden="true">◇</span><span class="empty-text">${html(u('empty'))}</span></div>`;const tag=interactive?'button':'div';return `<${tag} class="slot ${interactive?'choice-slot':''} ${extra}" ${interactive?`type="button" data-action="choose" data-item="${id}" aria-label="Give ${html(name(id))}: ${html(desc(id))}"`:''}><span class="item-name">${html(name(id))}</span><span class="item-desc">${html(desc(id))}</span></${tag}>`;}
+function inventory(slots,title=u('inventory'),interactive=false){const fixed=[slots[0]??null,slots[1]??null];return `<div class="inv" id="inventory"><div class="inv-head"><span class="smallcap">${html(title)}</span><span class="count" id="inventory-count">${fixed.filter(Boolean).length} / 2</span></div><div class="slots" id="slots">${fixed.map(id=>slotMarkup(id,interactive)).join('')}</div></div>`;}
+function setSlot(pos,id,extra=''){const t=document.createElement('template');t.innerHTML=slotMarkup(id,false,extra);const card=t.content.firstElementChild;$('slots').children[pos].replaceWith(card);return card;}
+function updateCount(n){$('inventory-count').textContent=n+' / 2';}
+function intro(){return `<section><div class="hero"><div class="eyebrow">${html(u('heroTag'))}</div><h1 class="title">${html(u('hero1'))}<span>${html(u('hero2'))}</span></h1><p class="lead">${html(u('heroLead'))}</p><p class="bodycopy">${html(u('heroBody'))}</p></div>${inventory(INITIAL)}<div class="card"><div class="ruleline"><b>01</b><span>${html(u('rule1'))}</span></div><div class="ruleline"><b>02</b><span>${html(u('rule2'))}</span></div><div class="ruleline"><b>03</b><span>${html(u('rule3'))}</span></div></div><button class="primary" data-action="begin">${html(u('begin'))} →</button></section>`;}
+function scene(motion){const e=ENTITIES[game.stage];const choice=game.phase==='choice';const animated=!!motion&&!reduced();const slots=layoutFrom(animated&&!choice?game.history.slice(0,-1):game.history);return `<section>${progress()}<div class="entity-head"><div class="sigil" aria-hidden="true">${e.symbol}</div><div><div class="eyebrow">${html(e.theme)}</div><h1>${html(e.name)}</h1></div><button class="skip" id="skip" data-action="skip" aria-label="Skip dialogue animation" ${animated?'':'hidden'}>Skip</button></div><p class="scene">${html(e.scene)}</p><div class="dialogue-area"><p class="speech" id="dialogue"></p></div>${inventory(slots,choice?u('offer'):u('inventory'),choice)}${choice?'':`<button type="button" class="primary advance" id="advance" data-action="advance" ${animated?'disabled':''}>${html(u(['refused','blocked'].includes(game.last.status)?'seeFailure':game.stage===3?'readEnding':'continue'))} →</button>`}</section>`;}
+function log(history){let out=`<details class="details"><summary>${html(u('path'))}</summary>`;for(const ev of history){const e=ENTITIES[ev.stage];let text;if(ev.status==='blocked')text='Nothing to offer. The threshold remained closed.';else if(ev.status==='refused')text=name(ev.offered)+' → Refused';else if(ev.status==='gift')text='Nothing offered → '+name(ev.out);else text=name(ev.offered)+' → '+(ev.out?name(ev.out):u('noReturn'));out+=`<div class="log-row"><b>${html(e.name)}</b><div class="log-content">${html(text)}</div></div>`;}return out+'</details>';}
+function endingCard(ending,slots=ending.items){return `<div class="ending-card"><div class="eyebrow">${html(u('ending'))} ${String(ending.id).padStart(2,'0')} / 06</div><h1 class="ending-title">${html(ending.title)}</h1>${ending.lines.map(line=>`<p class="ending-text">${html(line)}</p>`).join('')}</div>${inventory(slots,u('remaining'))}${ending.items.length===0?`<p class="note">${html(u('nothing'))}</p>`:''}`;}
+function endScreen(){const e=ENDINGS.find(x=>x.id===game.ending);return `<section>${progress()}${endingCard(e,layoutFrom(game.history))}<p class="unlocked">${html(game.isNew?u('newEnding'):u('knownEnding'))} · ${unlocked.length}/6</p>${log(game.history)}<button class="primary" data-action="begin">${html(u('replay'))} →</button><button class="secondary" data-action="archive">${html(u('openArchive'))}</button></section>`;}
+function failure(){const ev=game.last;return `<section>${progress()}<div class="ending-card fail"><div class="eyebrow">${html(u('interrupted'))}</div><h1 class="ending-title">${html(u('failTitle'))}</h1><p class="ending-text">${html(eventSpeech(ev))}</p><p class="bodycopy">${html(u(ev.status==='blocked'?'failEmpty':'failRefused'))}</p><p class="note">${html(u('failNote'))}</p></div>${inventory(layoutFrom(game.history))}${log(game.history)}<button class="primary" data-action="begin">${html(u('replay'))} →</button><button class="secondary" data-action="archive">${html(u('openArchive'))}</button></section>`;}
+function archiveScreen(){if(archiveDetail!==null){const e=ENDINGS.find(x=>x.id===archiveDetail);return `<section>${endingCard(e)}<button class="secondary" data-action="archiveBack">← ${html(u('backArchive'))}</button><button class="secondary" data-action="back">${html(u('backGame'))}</button></section>`;}let out=`<section><div class="eyebrow">${html(u('archive'))} · ${unlocked.length}/6</div><h1 class="ending-title">${html(u('archiveTitle'))}</h1><p class="bodycopy">${html(u('archiveDesc'))}</p><div class="archive-grid">`;for(const e of ENDINGS){const found=unlocked.includes(e.id);out+=`<button class="archive-entry" data-action="detail" data-id="${e.id}" ${found?'':'disabled'}><span class="${found?'found':''}">${html(u('ending'))} ${String(e.id).padStart(2,'0')} · ${html(found?u('unlocked'):u('unknown'))}</span><b>${found?html(e.title):'— — —'}</b></button>`;}return out+`</div><button class="primary" data-action="back">← ${html(u('backGame'))}</button></section>`;}
+// Dialogue layout is reserved from the start. Letters are revealed without pushing the cards around.
+function buildDialogue(template,event,animated){
+ const p=$('dialogue');p.replaceChildren();p.dataset.typing=String(animated);
+ const full='“'+(event?eventSpeech(event):template)+'”';
+ const accessible=document.createElement('span');accessible.className='sr-only';accessible.textContent=full;p.append(accessible);
+ const visible=document.createElement('span');visible.className='typing-text';visible.setAttribute('aria-hidden','true');p.append(visible);
+ const parts=[];
+ function letters(text,parent){const arr=[];for(const char of Array.from(text)){const s=document.createElement('span');s.textContent=char;if(animated)s.className='pending';parent.append(s);arr.push(s);}return arr;}
+ for(const chunk of ('“'+template+'”').split(/(\{offer\}|\{gain\})/g)){
+  if(!chunk)continue;
+  if(chunk==='{offer}'||chunk==='{gain}'){
+   const kind=chunk==='{offer}'?'offer':'gain';const word=name(kind==='offer'?event.offered:event.out);
+   const token=document.createElement('span');token.className='word-token '+kind;token.dataset.word=kind;
+   visible.append(token);
+   if(kind==='offer'){token.textContent=word;if(animated)token.classList.add('pending');else if(event.status==='refused')token.classList.add('echo','refused');parts.push({kind,el:token});}
+   else{const chars=letters(word,token);if(!animated)token.classList.add('echo');parts.push({kind,el:token,letters:chars});}
+  }else{parts.push({kind:'text',letters:letters(chunk,visible)});}
+ }
+ return parts;
+}
+function currentRun(run){return active===run&&!run.cancelled;}
+function pause(ms,run){return new Promise(resolve=>{if(!currentRun(run)){resolve();return;}let done=false;const end=()=>{if(done)return;done=true;clearTimeout(timer);if(run.wake===end)run.wake=null;resolve();};const timer=setTimeout(end,ms);run.wake=end;});}
+function cancelMotion(){if(!active)return;const run=active;active=null;run.cancelled=true;if(run.animation)run.animation.cancel();if(run.ghost)run.ghost.remove();if(run.wake)run.wake();}
+function finishMotion(run){if(!currentRun(run))return;active=null;finalizeScene();}
+function skipMotion(){if(!active)return;cancelMotion();finalizeScene();}
+function finalizeScene(){if(view!=='game'||!game||!$('dialogue'))return;const choice=game.phase==='choice';const ev=choice?null:game.last;buildDialogue(choice?ENTITIES[game.stage].speech:eventTemplate(ev),ev,false);if(!choice){const final=layoutFrom(game.history);const gainPos=ev.out?final.indexOf(ev.out):-1;$('slots').innerHTML=final.map((id,i)=>slotMarkup(id,false,i===gainPos?'arrived':'')).join('');updateCount(final.filter(Boolean).length);$('advance').disabled=false;}$('skip').hidden=true;}
+async function typeLetters(letters,run){for(const letter of letters){if(!currentRun(run))return false;letter.classList.remove('pending');const c=letter.textContent;const delay=c===' '?8:/[.!?]/.test(c)?100:/[,;:]/.test(c)?48:19;await pause(delay,run);}return currentRun(run);}
+// Keep both the sentence and the inventory in the viewport whenever possible.
+function fitExchange(){const dialogue=$('dialogue'),slots=$('slots');if(!dialogue||!slots)return;const a=dialogue.getBoundingClientRect(),b=slots.getBoundingClientRect();const top=Math.min(a.top,b.top),bottom=Math.max(a.bottom,b.bottom);if(bottom-top>window.innerHeight-20)return;let delta=0;if(top<10)delta=top-10;else if(bottom>window.innerHeight-10)delta=bottom-window.innerHeight+10;if(Math.abs(delta)>1)window.scrollTo(0,Math.max(0,window.scrollY+delta));}
+async function fly(from,to,run){if(!currentRun(run)||!from||!to)return false;fitExchange();const f=from.getBoundingClientRect(),t=to.getBoundingClientRect();if(f.width<1||t.width<1)return currentRun(run);const fs=getComputedStyle(from);const ghost=document.createElement('span');ghost.className='flight-word';ghost.setAttribute('aria-hidden','true');ghost.textContent=from.textContent;Object.assign(ghost.style,{left:f.left+'px',top:f.top+'px',fontFamily:fs.fontFamily,fontSize:fs.fontSize,fontWeight:fs.fontWeight,lineHeight:fs.lineHeight});document.body.append(ghost);run.ghost=ghost;from.classList.add('in-flight');const g=ghost.getBoundingClientRect();const dx=t.left-f.left,dy=t.top-f.top,sx=t.width/g.width,sy=t.height/g.height;const midX=dx*.52+(dx>=0?18:-18);const midY=dy*.52-12;
+ try{const anim=ghost.animate([{transform:'translate3d(0,0,0) scale(1,1)',opacity:1},{transform:`translate3d(${midX}px,${midY}px,0) scale(${(1+sx)/2*1.05},${(1+sy)/2*1.05})`,opacity:1,offset:.55},{transform:`translate3d(${dx}px,${dy}px,0) scale(${sx},${sy})`,opacity:1}],{duration:640,easing:'cubic-bezier(.25,.7,.25,1)',fill:'forwards'});run.animation=anim;await anim.finished;}catch(e){/* Cancellation is intentional when skipped or navigated away. */}
+ ghost.remove();run.ghost=null;run.animation=null;return currentRun(run);
+}
+async function playMotion(run,parts){
+ const ev=run.event;const before=ev?layoutFrom(game.history.slice(0,-1)):null;const pos=ev?(ev.offered?before.indexOf(ev.offered):0):-1;let offerToken=null;
+ if(ev)fitExchange();
+ for(const part of parts){
+  if(!currentRun(run))return;
+  if(part.kind==='text'){if(!await typeLetters(part.letters,run))return;}
+  else if(part.kind==='offer'){
+   offerToken=part.el;const source=$('slots').children[pos].querySelector('.item-name');
+   if(!await fly(source,part.el,run))return;
+   part.el.classList.remove('pending');
+   if(ev.status==='accepted'){setSlot(pos,null);updateCount(before.filter(Boolean).length-1);}
+   await pause(160,run);
+  }else if(part.kind==='gain'){
+   if(!await typeLetters(part.letters,run))return;
+   await pause(260,run);if(!currentRun(run))return;
+   const dest=setSlot(pos,ev.out,'inbound');
+   if(!await fly(part.el,dest.querySelector('.item-name'),run))return;
+   part.el.classList.remove('in-flight');part.el.classList.add('echo');dest.classList.remove('inbound');dest.classList.add('arrived');updateCount(game.inv.length);
+   await pause(140,run);
+  }
+ }
+ if(!currentRun(run))return;
+ // Rejected offerings visibly return to the player's original slot.
+ if(ev?.status==='refused'&&offerToken){await pause(180,run);if(!currentRun(run))return;const source=$('slots').children[pos].querySelector('.item-name');if(!await fly(offerToken,source,run))return;source.classList.remove('in-flight');offerToken.classList.remove('in-flight');offerToken.classList.add('echo','refused');}
+ finishMotion(run);
+}
+function mountScene(motion){const choice=game.phase==='choice';const ev=choice?null:game.last;const template=choice?ENTITIES[game.stage].speech:eventTemplate(ev);const animated=!!motion&&!reduced();const parts=buildDialogue(template,ev,animated);if(!animated)return;const run={event:ev,cancelled:false,animation:null,ghost:null,wake:null};active=run;playMotion(run,parts).catch(err=>{console.error(err);if(currentRun(run)){cancelMotion();finalizeScene();}});}
+function render({scroll=false,motion=null}={}){cancelMotion();$('archive').innerHTML=`${html(u('archive'))} <span class="archive-count">${unlocked.length}/6</span>`;$('restart').textContent=u('restart');$('restart').hidden=!game;let markup;let isScene=false;if(view==='archive')markup=archiveScreen();else if(view==='intro'||!game)markup=intro();else if(game.phase==='ending')markup=endScreen();else if(game.phase==='failure')markup=failure();else{markup=scene(motion);isScene=true;}$('main').innerHTML=markup;if(scroll){window.scrollTo(0,0);$('main').focus({preventScroll:true});}if(isScene)mountScene(motion);}
+function showArchive(){if(view==='archive'){view=archiveFrom;archiveDetail=null;}else{archiveFrom=view;view='archive';archiveDetail=null;}render({scroll:true});}
+let modalFocus=null;
+function closeModal(){if($('modalback').hidden)return;$('modalback').hidden=true;if(modalFocus)modalFocus.focus();modalFocus=null;}
+function requestRestart(){if(!game||game.phase==='ending'||game.phase==='failure'){begin();return;}skipMotion();modalFocus=document.activeElement;$('modalTitle').textContent=u('confirmTitle');$('modalText').textContent=u('confirmText');$('confirm').textContent=u('replay');$('cancel').textContent=u('cancel');$('modalback').hidden=false;$('cancel').focus();}
+$('archive').addEventListener('click',showArchive);$('restart').addEventListener('click',requestRestart);$('confirm').addEventListener('click',()=>{closeModal();begin();});$('cancel').addEventListener('click',closeModal);$('modalback').addEventListener('click',e=>{if(e.target===$('modalback'))closeModal();});document.addEventListener('keydown',e=>{if($('modalback').hidden)return;if(e.key==='Escape')closeModal();if(e.key==='Tab'){const first=$('confirm'),last=$('cancel');if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+$('main').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b){if(e.target.closest('#dialogue'))skipMotion();return;}if(b.disabled)return;switch(b.dataset.action){case 'begin':begin();break;case 'choose':choose(b.dataset.item);break;case 'advance':advance();break;case 'skip':skipMotion();break;case 'archive':showArchive();break;case 'back':view=archiveFrom;archiveDetail=null;render({scroll:true});break;case 'detail':if(unlocked.includes(Number(b.dataset.id))){archiveDetail=Number(b.dataset.id);render({scroll:true});}break;case 'archiveBack':archiveDetail=null;render({scroll:true});break;}});
+// A rotation, OS reduced-motion change, or a scroll during a flight should not strand an animated word.
+window.addEventListener('resize',()=>{if(active?.ghost)skipMotion();});
+window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches)skipMotion();});
+load();if(game)enter();render();
+
+</script>
+</body>
+</html>
