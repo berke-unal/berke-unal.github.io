@@ -19,5 +19,13 @@ const GAMES = [
     color: "#a8d4cc",
     icon: "crystal"
   },
-  // Example: { title: "New Game", file: "new-game.html" },
+  {
+    title: "Secret Hitler",
+    file: "secret-hitler.html",
+    genre: "Social deduction · Multiplayer",
+    description: "Trust no one. Deceive everyone.",
+    color: "#c8a46e",
+    icon: "game"
+  },
+
 ];
