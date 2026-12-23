@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex, nofollow">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Babel Rising v2.2</title>
+    <title>Babel Rising v2.3</title>
     <style>
         * {
             box-sizing: border-box
@@ -152,17 +152,17 @@
             min-height: 76px;
             padding: 7px 2px 5px;
             background: #292720;
-            --fill: 100%;
             --power: #77603c;
             --emp: 0%
         }
 
-            .power::before {
-                content: "";
+            .power .cooldown-fill {
                 position: absolute;
                 z-index: -1;
-                inset: auto 0 0;
-                height: var(--fill);
+                inset: 0;
+                transform: scaleY(1);
+                transform-origin: center bottom;
+                will-change: transform;
                 background: linear-gradient(0deg,#17150e44,var(--power));
                 opacity: .9;
                 border-top: 1px solid #ead8ae55;
@@ -478,7 +478,7 @@
             color: #f5d58f
         }
 
-        .power.locked::before {
+        .power.locked .cooldown-fill {
             display: none
         }
 
@@ -659,7 +659,7 @@
         .node.base-node {
             flex: 0 0 auto;
             max-height: none;
-            min-height: 78px;
+            min-height: 70px;
             gap: 3px;
             padding: 3px 0 1px;
             border: 0;
@@ -741,13 +741,6 @@
                 white-space: nowrap
             }
 
-            .node.base-node .base-caption {
-                font-size: 9px;
-                letter-spacing: .7px;
-                text-transform: uppercase;
-                color: #ad9a7d
-            }
-
             .node.upgrade-node.affordable, .node.base-node.affordable .icon {
                 border-color: #e3c38d;
                 box-shadow: 0 0 7px #c8a16645
@@ -757,7 +750,7 @@
             filter: saturate(.67)
         }
 
-        .power:nth-child(3) .damage {
+        .power:nth-child(3) .damage, .power:nth-child(4) .damage {
             white-space: pre-line;
             line-height: 1.15
         }
@@ -838,7 +831,7 @@
             }
 
             .node.base-node {
-                min-height: 64px;
+                min-height: 56px;
                 gap: 2px
             }
 
@@ -916,10 +909,6 @@
                 font-size: 8px
             }
 
-            .node.base-node .base-caption {
-                font-size: 8px
-            }
-
             .power .damage {
                 font-size: 8px
             }
@@ -969,9 +958,12 @@
         #bosslabel { font: 11px/18px Georgia,serif; letter-spacing: .6px; color: #fae4ba; text-shadow: 0 1px 2px #211a16; }
         #timevalue small { display: block; font: 9px Georgia,serif; letter-spacing: .8px; color: #bbaa8e; }
         @media(max-height:660px) { #tree {gap:4px} .tree-page{min-height:225px} #treegrid .branch,#treegrid2 .branch{gap:4px} #treegrid .node.upgrade-node,#treegrid2 .node.upgrade-node{min-height:32px} #detail{min-height:87px} .chapter{min-height:34px} #tree-nav button{min-height:22px} }
-        /* V2.2 — no extra layout rows for navigation or in-game information. */
-        #settings { width: 34px; height: 34px; min-height: 0; padding: 0; justify-content: center; }
-        #settings svg { width: 19px; height: 19px; }
+        /* V2.3 — no extra layout rows for navigation or in-game information. */
+        .top-actions { justify-self:end; display:flex; align-items:center; gap:4px; }
+        #settings, #almanac { display:grid; place-items:center; flex-shrink:0; width:34px; height:34px; min-height:0; padding:0; }
+        #settings svg, #almanac svg { width:19px; height:19px; }
+        #almanac svg { stroke:currentColor; fill:none; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+        @media(max-width:350px) { #topbar h2 { font-size:14px; letter-spacing:.6px; } #settings,#almanac { width:30px; height:30px; } }
         #tree-scroll { scrollbar-width: none; -ms-overflow-style: none; }
         #tree-scroll::-webkit-scrollbar { display:none; width:0; height:0; }
         #chapters { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,.83fr); gap:5px; }
@@ -990,10 +982,16 @@
         #pause svg { width:17px; height:17px; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; fill:none; }
         #bossbar { position:absolute; left:8%; right:8%; bottom:7px; height:19px; }
         #bosslabel { font-size:10px; line-height:17px; }
-        .almanac-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-        #modal .almanac-tabs button { min-height:33px; font-size:11px; }
+        .almanac-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+        #modal .almanac-tabs button { min-height:33px; font-size:10px; padding:4px 2px; }
         .almanac-tabs button.active { border-color:#dfc38c; color:#f5dba4; background:#55452f; }
-        @media(max-height:660px) { #chapters .chapter,#play{min-height:37px} #settings{height:30px;width:30px} }
+        .almanac-tabs, .almanac-list { flex-shrink:0; }
+        .almanac-skill-portrait { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:3px; color:#f0d7a1; background:linear-gradient(150deg,var(--skill-color),#28231c); }
+        .almanac-skill-portrait svg { width:30px; height:30px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+        .almanac-skill-portrait small { font-size:9px; letter-spacing:.5px; }
+        .almanac-skill-portrait.empowered { box-shadow:inset 0 0 0 1px #dfc38c88; }
+
+        @media(max-height:660px) { #chapters .chapter,#play{min-height:37px} #settings,#almanac{height:30px;width:30px} }
     </style>
 </head>
 <body>
@@ -1003,10 +1001,15 @@
                 <span class="bloodmark" role="img" aria-label="Blood" title="Blood"><svg viewBox="0 0 16 20" aria-hidden="true" focusable="false"><path d="M8 1C6.5 4.3 1.3 9.3 1.3 12.7a6.7 6.7 0 1 0 13.4 0C14.7 9.3 9.5 4.3 8 1Z" fill="#a94a43" stroke="#e0a098" stroke-width=".9" /><path d="M4.2 10.9c-1.4 2.5-.7 4.3 1.4 5.4" fill="none" stroke="#edb8aa" stroke-width="1.2" stroke-linecap="round" opacity=".8" /></svg></span>
                 <strong id="balance">0</strong>
             </div>
-            <h2>BABEL RISING <span class="ver">V2.2</span></h2>
-            <button id="settings" type="button" aria-label="Settings">
+            <h2>BABEL RISING <span class="ver">V2.3</span></h2>
+            <div class="top-actions">
+            <button id="almanac" type="button" aria-label="Almanac" title="Almanac">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C9 3.3 5.5 3.4 2.5 4.7v14c3-1.3 6.5-1.4 9.5.8 3-2.2 6.5-2.1 9.5-.8v-14C18.5 3.4 15 3.3 12 5.5v14"/><path d="M5.5 8.5c1.3-.3 2.6-.2 3.8.2m-3.8 3.8c1.3-.3 2.6-.2 3.8.2m5.4-4c1.2-.4 2.5-.5 3.8-.2m-3.8 4.2c1.2-.4 2.5-.5 3.8-.2"/></svg>
+            </button>
+            <button id="settings" type="button" aria-label="Settings" title="Settings">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
             </button>
+            </div>
         </header>
         <section id="tree" aria-label="Permanent upgrades">
             <div id="tree-scroll">
@@ -1035,7 +1038,7 @@
             // the final-height label of the tallest tower.
             const ZOOM = 1.25, VIEW_W = W / ZOOM, VIEW_LEFT = CX - VIEW_W / 2, VIEW_RIGHT = CX + VIEW_W / 2, VIEW_TOP_LIMIT = 190;
             const MIN_RATIO = (H - VIEW_TOP_LIMIT) / VIEW_W, MAX_RATIO = H / VIEW_W;
-            let viewScale = 1, viewH = H - VIEW_TOP_LIMIT, viewTop = VIEW_TOP_LIMIT;
+            let viewScale = 1, viewH = H - VIEW_TOP_LIMIT, viewTop = VIEW_TOP_LIMIT, crowdedArt = false;
             const worldView = ctx => ctx.setTransform(viewScale, 0, 0, viewScale, -VIEW_LEFT * viewScale, -viewTop * viewScale);
             const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
             const formatDuration = s => `${Math.floor(s / 60)}m ${Math.floor(s % 60)}s`;
@@ -1050,10 +1053,24 @@
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2c-1 7 3 10 1 16m6-16c-2 7 3 12 0 20m7-20c-1 7 2 10 0 16M3 15l3 4 3-4m0 4 3 4 3-4m1-4 3 4 3-4"/></svg>',
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10c5-8 10-8 15-4-5-1-7 3-3 5 3 2 5 1 8-1M2 15c3-3 5-3 8 0s5 3 8 0l4-1M2 20c3-3 5-3 8 0s5 3 8 0l4-1"/></svg>'
             ];
+            // Two burn intensities; each source has its own independently tunable duration (seconds).
+            const BURNING_DPS = 5, BLAZING_DPS = 15, TRAP_WET_DURATION = 3;
+            const FIRE_BURN = {
+                fireball:     { dps: BURNING_DPS, duration: 3 },
+                intensify:    { dps: BLAZING_DPS, duration: 3 },
+                meteor:       { dps: BLAZING_DPS, duration: 4 },
+                fragment:     { dps: BURNING_DPS, duration: 3 },
+                volcanicShard:{ dps: BLAZING_DPS, duration: 3 },
+                fallingSkies: { dps: BLAZING_DPS, duration: 6 },
+                spike:        { dps: BURNING_DPS, duration: 3 }
+            };
+            const burnTotal = b => b.dps * b.duration;
+            const burnName = b => b.dps === BLAZING_DPS ? 'Blazing' : 'Burning';
+            const burnText = b => `${burnName(b)} for ${b.duration}s (${burnTotal(b)} damage)`;
             const powers = [
                 { name: 'Thunderbolt', empName: 'Thunderstorm', cd: 1.1, damage: 20, r: 36, maxTargets: 1, chain: 0, chainRange: 40, every: 7, color: '#81714b', boostLabel: '20+10 × 3 DMG' },
-                { name: 'Fireball', empName: 'Meteor', cd: 7, damage: 10, burnDamage: 15, r: 57 * 1.2, maxTargets: 5, every: 6, color: '#82543a', boostLabel: '15+60 · 10×' },
-                { name: 'Squall', empName: 'Hurricane', cd: 14, width: 180, height: 240, maxTargets: 8, every: 5, color: '#59645a', boostLabel: '16 over 1.6s\nFall damage' },
+                { name: 'Fireball', empName: 'Meteor', cd: 7, damage: 10, burn: FIRE_BURN.fireball, meteorBurn: FIRE_BURN.meteor, r: 57 * 1.2, maxTargets: 5, every: 6, color: '#82543a', boostLabel: '15+60 · 10×' },
+                { name: 'Squall', empName: 'Hurricane', cd: 14, width: 180, height: 240, maxTargets: 7, every: 5, color: '#59645a', boostLabel: '16 over 1.6s\nFall + 10 DMG' },
                 { name: 'Flood', empName: 'Tsunami', cd: 35, damage: 30, maxTargets: Infinity, maxDamageTargets: 15, every: 4, color: '#4e6566', boostLabel: '30 DMG · 30×' }
             ];
             const towerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20v-5H2zM5 16h14v-5H5zM8 11h8V6H8zM11 6V3h2v3M7 16v5m10-5v5M12 11v5"/></svg>';
@@ -1061,88 +1078,109 @@
             const branches = [
                 {
                     key: 'lightning', name: 'Thunderbolt', icon: powerIcons[0], cost: [0, 21, 37, 67, 120],
-                    nodes: ['Thunderbolt', 'Cooldown', 'Stun', 'Chain', 'Thunderstorm'],
+                    nodes: ['Thunderbolt', 'Cooldown', 'Shock', 'Chain', 'Thunderstorm'],
                     desc: [
-                        'Strikes 1 worker for 20 damage, with a 1.1s cooldown.',
+                        'Strikes 1 enemy for 20 damage. Cooldown: 1.1s.',
                         'Reduces Thunderbolt\'s cooldown from 1.1s to 0.8s.',
-                        'Thunderbolt stuns surviving workers for 0.5s.',
-                        'Chains lightning to 1 nearby worker within 40 range, dealing 10 damage and stunning for 0.5s.',
-                        'Every 7th cast, calls down 3 lightning strikes that each deal 20 damage, stun for 0.5s, and chain to 1 nearby worker for 10 damage and a 0.5s stun.'
+                        'Thunderbolt shocks enemies for 0.5s.',
+                        'Lightning jumps to 1 nearby enemy within 40 range, dealing 10 damage and shocking it for 0.5s.',
+                        'Every 7th cast, calls down 3 lightning strikes. Each deals 20 damage and chains to 1 nearby enemy for 10 damage. Both hits shock enemies for 0.5s.'
                     ]
                 },
                 {
                     key: 'fire', name: 'Fireball', icon: powerIcons[1], cost: [21, 31, 56, 99, 180],
-                    nodes: ['Fireball', 'Pierce', 'Burn Damage', 'Cooldown', 'Meteor'],
+                    nodes: ['Fireball', 'Pierce', 'Intensify', 'Cooldown', 'Meteor'],
                     desc: [
-                        'Launches a fireball that hits up to 5 workers for 10 impact damage and burns them for 15 damage over 3s, with a 7s cooldown.',
-                        'Increases the number of workers hit from 5 to 7.',
-                        'Increases burn damage from 15 to 45 over 3s.',
+                        `Hits up to 5 enemies for 10 impact damage and applies ${burnText(FIRE_BURN.fireball)}. Burning deals ${BURNING_DPS} damage per second. Cooldown: 7s.`,
+                        'Increases the target limit from 5 to 7 enemies.',
+                        `Fireball applies ${burnText(FIRE_BURN.intensify)} instead of Burning. Blazing deals ${BLAZING_DPS} damage per second.`,
                         'Reduces Fireball\'s cooldown from 7s to 5s.',
-                        'Every 6th cast, drops a meteor over a 20% wider area that hits up to 10 workers for 15 impact damage, burns them for 60 damage over 3s, and destroys 1 exposed block.'
+                        `Every 6th cast, drops a meteor with 20% greater radius. Hits up to 10 enemies for 15 impact damage, applies ${burnText(FIRE_BURN.meteor)}, and destroys 1 exposed block.`
                     ]
                 },
                 {
                     key: 'wind', name: 'Squall', icon: powerIcons[2], cost: [47, 55, 100, 175, 315],
                     nodes: ['Squall', 'Knockdown', 'Cooldown', 'Duration', 'Hurricane'],
                     desc: [
-                        'Summons a gust that slows workers inside by 20% and knocks up to 8 workers down 1 floor over 0.8s, dealing 10 fall damage per floor, with a 14s cooldown.',
+                        'Knocks up to 7 enemies down 1 floor over 0.8s. Fall damage: 10 per floor. Cooldown: 14s.',
                         'Increases knockdown distance from 1 to 2 floors.',
                         'Reduces Squall\'s cooldown from 14s to 10s.',
-                        'Extends duration from 0.8s to 1.2s, knocking down up to 12 workers instead of 8.',
-                        'Every 5th cast, summons a hurricane that slows workers inside by 30% and knocks up to 16 workers down 3 floors over 1.6s, dealing 10 fall damage per floor.'
+                        'Extends duration from 0.8s to 1.2s, knocking down up to 11 enemies instead of 7.',
+                        'Every 5th cast, slams up to 16 enemies down 3 floors over 1.6s. Deals 10 extra damage on landing, plus 10 per floor fallen.'
                     ]
                 },
                 {
                     key: 'water', name: 'Flood', icon: powerIcons[3], cost: [74, 83, 150, 265, 475],
                     nodes: ['Flood', 'Cooldown', 'Slow', 'Pierce', 'Tsunami'],
                     desc: [
-                        'Raises a surge of water across the first 2 floors, dealing 30 damage over 0.5s to up to 15 workers, with a 35s cooldown.',
+                        'Floods the first 2 floors for 1.5s. After 0.5s, deals 30 damage per second to up to 15 enemies. Cooldown: 35s.',
                         'Reduces Flood\'s cooldown from 35s to 25s.',
-                        'Applies Wet for 3s, slowing affected workers by 50%.',
-                        'Increases the number of workers damaged from 15 to 20.',
-                        'Every 4th cast, raises a wave across the first 3 floors, dealing 30 damage over 0.5s to up to 30 workers and slowing all workers inside by 50% for 3s.'
+                        'Applies Wet for 3s, slowing enemies by 40%.',
+                        'Increases the damage target limit from 15 to 20 enemies.',
+                        'Every 4th cast, floods the first 3 floors for 1.5s. After 0.5s, deals up to 30 damage per enemy to a maximum of 30 enemies. Applies Wet for 3s (40% slow).'
                     ]
                 },
                 {
                     key: 'tower', name: 'Tower', icon: towerIcon, cost: [0, 44, 80, 150, 280],
                     nodes: ['Tower', 'Expansion', 'Thick Walls', 'Reinforced Top', 'Widening'],
                     desc: [
-                        'Workers need to build a tower 6 blocks wide and 3 floors tall, requiring 1 stone piece per block.',
-                        'Increases the required tower size from 6 to 7 blocks wide and from 3 to 4 floors tall.',
-                        'Increases the stone pieces required per block from 1 to 2.',
-                        'Adds a required 5th floor where each block takes 4 stone pieces instead of 2.',
-                        'Increases the required tower width from 7 to 8 blocks across all floors.'
+                        'The tower is 6 blocks wide at the base and 3 floors tall. Each block requires 1 stone.',
+                        'Increases base width from 6 to 7 blocks and height from 3 to 4 floors.',
+                        'Each block requires 2 stones instead of 1.',
+                        'Adds a 5th floor. Each block on that floor requires 4 stones instead of 2.',
+                        'Widens every floor by 1 block. Base width increases from 7 to 8 blocks.'
                     ]
                 }
             ];
-            // Chapter II nodes extend each original branch; all prices are provisional.
+            // Chapter II nodes extend each original branch.
             const upperNodes = {
                 lightning: {cost:[500,800,1100,1500], nodes:['Relentless Storm','Forked Lightning','Divine Wrath','Stormcalling'], desc:[
-                    'Thunderstorm calls down 6 strikes in three pulses (2, 2, 2). Each pair chooses different primary targets.', 'Each strike chains to up to 2 nearby enemies, measured from the previous target.', 'Thunderbolt and Thunderstorm deal 30 damage per strike instead of 20. Chain damage stays at 10.', 'Thunderstorm triggers every 6 casts instead of 7. Shared cooldown falls from 0.8s to 0.7s.']},
+                    'Increases Thunderstorm from 3 to 5 lightning strikes, in waves of 1, 2 and 2.',
+                    'Each lightning strike chains to up to 2 nearby enemies instead of 1.',
+                    'Increases Thunderbolt and Thunderstorm strike damage from 20 to 30.',
+                    'Thunderstorm triggers every 6th cast. Reduces cooldown from 0.8s to 0.7s.']},
                 fire: {cost:[550,900,1250,1700], nodes:['Fragmentation','Quickened Flames','Volcanic Shards','Falling Skies'], desc:[
-                    'Meteor throws 4 burning fragments towards nearby enemies. Each hits up to 2 enemies for 5 impact and 15 burn damage over 3s.', 'Fireball and Meteor cooldown falls from 5s to 4s.', 'Meteor throws 6 fragments instead of 4. Each deals 10 impact and 30 burn damage over 3s.', 'Meteor triggers every 5 casts instead of 6. Main impact burn duration rises from 3s to 5s, with unchanged burn DPS.']},
+                    `Meteor scatters 4 fragments. Each hits up to 2 enemies for 5 impact damage and applies ${burnText(FIRE_BURN.fragment)}.`,
+                    'Reduces Fireball and Meteor cooldown from 5s to 4s.',
+                    `Meteor scatters 5 fragments instead of 4. Each hits up to 2 enemies for 5 impact damage and applies ${burnText(FIRE_BURN.volcanicShard)}.`,
+                    `Meteor triggers every 5th cast. Its main impact applies ${burnText(FIRE_BURN.fallingSkies)} instead of ${FIRE_BURN.meteor.duration}s (${burnTotal(FIRE_BURN.meteor)} damage).`]},
                 wind: {cost:[650,1050,1450,2000], nodes:['Fanning the Flames','Scattering Embers','Greater Hurricane','Tempest'], desc:[
-                    'Squall and Hurricane refresh active burns on landing. Shared cooldown falls from 10s to 9s.', 'Burning enemies knocked down by Squall or Hurricane spread their flames to 1 nearby enemy on landing.', 'Squall targets increase from 12 to 15 and Hurricane from 16 to 20. Both areas grow by 25% in width and height.', 'Hurricane triggers every 4 casts instead of 5. Shared cooldown falls from 9s to 8s.']},
+                    'Wind refreshes Burning and Blazing on landing, or on contact if an enemy cannot be knocked down. Reduces cooldown from 10s to 9s.',
+                    'Enemies with Burning or Blazing spread their flames to 1 nearby enemy on landing after a wind knockdown.',
+                    'Widens Squall and Hurricane by 25%. Squall affects up to 14 enemies over 1.6s, Hurricane up to 20 over 2s.',
+                    'Hurricane triggers every 4th cast. Reduces cooldown from 9s to 8s.']},
                 water: {cost:[700,1100,1500,2100], nodes:['Conductive Waters','Prolonged Submersion','Overwhelming Waters','Tidal Wrath'], desc:[
-                    'Lightning hitting a Wet enemy chains to up to 2 additional Wet enemies for 10 damage each. Wet duration increases from 3s to 4s.', 'Tsunami holds water for 3s instead of 2s. After the first second, suffocation deals 30 damage per second (60 total).', 'Flood damage capacity increases from 20 to 25 enemies and Tsunami from 30 to 40.', 'Tsunami triggers every 3 casts instead of 4. Shared cooldown falls from 25s to 22s.']},
+                    'Lightning hitting a Wet enemy chains to up to 2 more Wet enemies for 10 damage each. Flood and Tsunami apply Wet for 4s instead of 3s.',
+                    'Tsunami lasts 1s longer, dealing up to 60 damage per enemy instead of 30.',
+                    'Flood damages up to 25 enemies instead of 20, and Tsunami up to 40 instead of 30.',
+                    'Tsunami triggers every 3rd cast and brings rain, applying Wet to all enemies while the rain lasts.']},
                 tower: {cost:[600,950,1300,1800], nodes:['Spikes','Dense Masonry','Repulsion Trap','Trap Mastery'], desc:[
-                    'Completed upper walking surfaces, except the highest floor, gain automatic spear traps. Each spear hits up to 1 enemy for 30 damage. Shared floor cooldown: 5s.', 'Normal blocks require 3 stone pieces instead of 2; the final floor requires 6 instead of 4.', 'Automatic traps on upper floors knock up to 3 nearby enemies down one floor. Cooldown: 7s.', 'Spikes cooldown falls from 5s to 4s and repulsion cooldown from 7s to 5.5s.']}
+                    'Adds spear traps to upper floors below the top floor. Each spear hits 1 enemy for 30 damage. Cooldown: 5s.',
+                    'Blocks require 3 stones instead of 2. Top-floor blocks still require twice as many stones.',
+                    'Adds traps to upper floors that knock up to 3 enemies down 1 floor. Cooldown: 7s.',
+                    `Spikes apply ${burnText(FIRE_BURN.spike)}. Repulsion traps apply Wet for ${TRAP_WET_DURATION}s.`]}
             };
             for (const b of branches) { const u = upperNodes[b.key]; b.cost.push(...u.cost); b.nodes.push(...u.nodes); b.desc.push(...u.desc); }
-            branches.find(b=>b.key==='water').desc[0] = 'Raises water across the first 2 floors for 2s. After 1s, suffocation deals 30 damage per second (30 total) to up to 15 workers. Cooldown: 35s.';
-            branches.find(b=>b.key==='water').desc[4] = 'Every 4th cast, raises water across the first 3 floors for 2s. After 1s, suffocates up to 30 workers for 30 damage per second and applies Wet for 3s (50% slow).';
             const almanacEntries = [
-                { key: 'normal', title: 'Laborer', hp: 20, carry: 1, reward: 1, speed: 'Normal', desc: 'Steadily hauls a single stone up the tower and lays masonry on open slots.' },
-                { key: 'heavy', title: 'Stonebearer', hp: 80, carry: 2, reward: 2, speed: 'Slow', desc: 'Sturdy mason carrying two stones at once. Absorbs heavy punishment before falling.' },
-                { key: 'runner', title: 'Strider', hp: 40, carry: 1, reward: 2, speed: 'Fast', desc: 'Agile builder that bursts into a brief sprint every 4 seconds of movement.' },
-                { key:'architect', title:'The Architect', hp:1200, carry:'∞', reward:10, speed:'70%', desc:'Infinite stone supply. Crowd Control Resistant: 50% stun duration and slow strength; reduced knockback.' }
+                { key: 'normal', title: 'Laborer', carry: 1, desc: 'Steadily hauls a single stone up the tower and lays masonry on open slots.' },
+                { key: 'heavy', title: 'Stonebearer', carry: 2, desc: 'Sturdy mason carrying two stones at once. Absorbs heavy punishment before falling.' },
+                { key: 'runner', title: 'Strider', carry: 1, desc: 'Sprints at 150% speed for 2 seconds every 4 seconds of horizontal movement.' },
+                { key:'architect', title:'The Architect', carry:'∞', desc:'Infinite stone supply. Crowd Control Resistant: Shock duration and Slow strength reduced by 50%; reduced knockback.' }
             ];
             const chapter2Entries = [
-                { key:'builder', title:'Builder', hp:30, carry:1, reward:2, speed:'Normal', desc:'A temple builder carrying a single stone.' },
-                { key:'ashbearer', title:'Ashbearer', hp:70, carry:1, reward:4, speed:'Normal', desc:'Burn duration is reduced by 50%. Direct impact damage and other damage remain unchanged.' },
-                { key:'climber', title:'Climber', hp:50, carry:1, reward:4, speed:'Fast', desc:'Climbs the temple walls directly, bypassing stair routes.' },
-                { key:'sentinel', title:'Sentinel', hp:90, carry:1, reward:5, speed:'Slow', desc:'Immune to stun, slow and knockback.' },
-                { key:'highPriest', title:'The High Priest', hp:1800, carry:'∞', reward:10, speed:'70%', desc:'Infinite stone supply. Crowd Control Resistant: 50% stun duration and slow strength; reduced knockback.' }
+                { key:'builder', title:'Builder', carry:1, desc:'A temple builder carrying a single stone.' },
+                { key:'ashbearer', title:'Ashbearer', carry:1, desc:'Burn duration is reduced by 50%. Direct impact damage and other damage remain unchanged.' },
+                { key:'climber', title:'Climber', carry:1, desc:'Climbs the temple walls directly, bypassing stair routes.' },
+                { key:'sentinel', title:'Sentinel', carry:1, desc:'Immune to Shock, Slow and knockback.' },
+                { key:'highPriest', title:'The High Priest', carry:'∞', desc:'Infinite stone supply. Crowd Control Resistant: Shock duration and Slow strength reduced by 50%; reduced knockback.' }
+            ];
+            const statusEntries = [
+                { key:'burning', title:'Burning', stats:`${BURNING_DPS} damage / second`, desc:'Can be replaced by Blazing.', portrait:{burn:3,burnRate:BURNING_DPS} },
+                { key:'blazing', title:'Blazing', stats:`${BLAZING_DPS} damage / second`, desc:'Cannot be replaced by Burning.', portrait:{burn:3,burnRate:BLAZING_DPS} },
+                { key:'wet', title:'Wet', get stats(){return `${Math.round((1-SLOW_FACTOR)*100)}% movement slow`;}, desc:'', portrait:{wet:4,slow:4} },
+                { key:'suffocating', title:'Suffocating', get stats(){return `${SUFFOCATION_DPS} damage / second`;}, desc:'Affects enemies submerged in water.', portrait:{suffocating:true} },
+                { key:'stun', title:'Shocked', stats:'Movement and building disabled', desc:'', portrait:{stun:.5} },
+                { key:'knockdown', title:'Knockdown', get stats(){return `${FALL_DAMAGE_PER_FLOOR} damage per floor · Minimum ${FALL_DAMAGE_PER_FLOOR/2}`;}, desc:'Damage is dealt on landing.', portrait:{phase:'fall',fallElapsed:.5,fallDuration:1,fallDir:1,x:-12,y:-26} }
             ];
             const skillKeys = ['lightning', 'fire', 'wind', 'water'];
             const SAVE_KEY = 'babel-rising-v10-progress';
@@ -1174,24 +1212,31 @@
                 }
                 localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
             } catch (e) { saveOK = false; }
-            function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); saveOK = true; } catch (e) { saveOK = false; } }
+            let earningsDirty = false;
+            function persist() { earningsDirty = false; try { localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); saveOK = true; } catch (e) { saveOK = false; } }
+            function flushEarnings() { if (earningsDirty) { persist(); syncBalance(); } }
             function syncBalance() { const el = $('#balance'); if (el && el.textContent !== String(progress.blood)) el.textContent = progress.blood; }
             function unlocked(i) { return progress.levels[skillKeys[i]] >= 0; }
             function empUnlocked(i) { return progress.levels[skillKeys[i]] >= 4; }
             function isEmpoweredNext(i) { return empUnlocked(i) && castCounts[i] % powers[i].every === powers[i].every - 1; }
             let activeChapter = progress.selectedChapter, treePage = 1;
             const tiers = ['', 'I','II','III','IV','V','VI','VII','VIII'];
+            function powerSettings(l) {
+                const lightningDamage = l.lightning >= 7 ? 30 : 20;
+                return [
+                    { cd: l.lightning >= 8 ? .7 : l.lightning >= 1 ? .8 : 1.1, damage:lightningDamage, stun: l.lightning >= 2 ? .5 : 0, chain: l.lightning >= 3 ? 10 : 0, chainCount:l.lightning >= 6 ? 2 : 1, chainRange: 40, strikes:l.lightning >= 5 ? 5 : 3, every:l.lightning >= 8 ? 6 : 7 },
+                    { cd: l.fire >= 6 ? 4 : l.fire >= 3 ? 5 : 7, burn: l.fire >= 2 ? FIRE_BURN.intensify : FIRE_BURN.fireball, maxTargets: l.fire >= 1 ? 7 : 5, every:l.fire >= 8 ? 5 : 6, meteorBurn:l.fire >= 8 ? FIRE_BURN.fallingSkies : FIRE_BURN.meteor, fragments:l.fire >= 7 ? 5 : l.fire >= 5 ? 4 : 0, fragmentImpact:5, fragmentBurn:l.fire >= 7 ? FIRE_BURN.volcanicShard : FIRE_BURN.fragment },
+                    { cd: l.wind >= 8 ? 8 : l.wind >= 5 ? 9 : l.wind >= 2 ? 10 : 14, levels: l.wind >= 1 ? 2 : 1, maxTargets: l.wind >= 7 ? 14 : l.wind >= 3 ? 11 : 7, boostTargets:l.wind >= 7 ? 20 : 16, boostArea:l.wind >= 7 ? 1.25 : 1, every:l.wind >= 8 ? 4 : 5 },
+                    { cd: l.water >= 1 ? 25 : 35, rain: l.water >= 8, slow: l.water >= 5 ? 4 : l.water >= 2 ? 3 : 0, maxDamageTargets: l.water >= 7 ? 25 : l.water >= 3 ? 20 : 15, boostTargets:l.water >= 7 ? 40 : 30, duration:FLOOD_HOLD, boostDuration:FLOOD_HOLD+(l.water >= 6 ? 1 : 0), boostDps:SUFFOCATION_DPS, every:l.water >= 8 ? 3 : 4 }
+                ];
+            }
             function configure() {
                 const l = progress.levels;
-                const lightningDamage = l.lightning >= 7 ? 30 : 20;
-                Object.assign(powers[0], { cd: l.lightning >= 8 ? .7 : l.lightning >= 1 ? .8 : 1.1, damage:lightningDamage, stun: l.lightning >= 2 ? .5 : 0, chain: l.lightning >= 3 ? 10 : 0, chainCount:l.lightning >= 6 ? 2 : 1, chainRange: 40, strikes:l.lightning >= 5 ? 6 : 3, every:l.lightning >= 8 ? 6 : 7 });
+                powerSettings(l).forEach((settings, i) => Object.assign(powers[i], settings));
                 const a=powers[0]; a.label = l.lightning >= 3 ? `${a.damage}+${a.chain} DMG · ${1+a.chainCount}×` : `${a.damage} DMG · 1×`; a.boostLabel=`${a.damage}+${a.chain} · ${a.strikes} strikes`;
-                Object.assign(powers[1], { cd: l.fire >= 6 ? 4 : l.fire >= 3 ? 5 : 7, burnDamage: l.fire >= 2 ? 45 : 15, maxTargets: l.fire >= 1 ? 7 : 5, every:l.fire >= 8 ? 5 : 6, meteorBurnTime:l.fire >= 8 ? 5 : 3, fragments:l.fire >= 7 ? 6 : l.fire >= 5 ? 4 : 0, fragmentImpact:l.fire >= 7 ? 10 : 5, fragmentDps:l.fire >= 7 ? 10 : 5 });
-                const b=powers[1]; b.label = `${b.damage}+${b.burnDamage} DMG · ${b.maxTargets}×`; b.boostLabel=`15+${20*b.meteorBurnTime} · 10×${b.fragments?' + '+(b.fragments*2)+'×':''}`;
-                Object.assign(powers[2], { cd: l.wind >= 8 ? 8 : l.wind >= 5 ? 9 : l.wind >= 2 ? 10 : 14, levels: l.wind >= 1 ? 2 : 1, maxTargets: l.wind >= 7 ? 15 : l.wind >= 3 ? 12 : 8, boostTargets:l.wind >= 7 ? 20 : 16, boostArea:l.wind >= 7 ? 1.25 : 1, every:l.wind >= 8 ? 4 : 5 });
-                const d=powers[2]; d.label = `${d.maxTargets} over ${(Math.ceil(d.maxTargets/2)*.2).toFixed(1)}s\nFall damage`; d.boostLabel=`${d.boostTargets} over ${(d.boostTargets*.1).toFixed(1)}s\nFall damage`;
-                Object.assign(powers[3], { cd: l.water >= 8 ? 22 : l.water >= 1 ? 25 : 35, slow: l.water >= 5 ? 4 : l.water >= 2 ? 3 : 0, maxDamageTargets: l.water >= 7 ? 25 : l.water >= 3 ? 20 : 15, boostTargets:l.water >= 7 ? 40 : 30, boostDuration:l.water >= 6 ? 3 : 2, every:l.water >= 8 ? 3 : 4 });
-                const e=powers[3]; e.label = `30 DMG · ${e.maxDamageTargets}×`; e.boostLabel=`${30*(e.boostDuration-1)} DMG · ${e.boostTargets}×`;
+                const b=powers[1]; b.label = `${b.damage}+${burnTotal(b.burn)} DMG · ${b.maxTargets}×`; b.boostLabel=`15+${burnTotal(b.meteorBurn)} · 10×${b.fragments?' + '+(b.fragments*2)+'×':''}`;
+                const d=powers[2]; d.label = `${d.maxTargets} over ${windDuration(d.maxTargets).toFixed(1)}s\nFall damage`; d.boostLabel=`${d.boostTargets} over ${windDuration(d.boostTargets,true).toFixed(1)}s\nFall + ${HURRICANE_IMPACT_DAMAGE} DMG`;
+                const e=powers[3]; e.label = `${SUFFOCATION_DPS*(e.duration-FLOOD_DAMAGE_DELAY)} DMG · ${e.maxDamageTargets}×`; e.boostLabel=`${e.boostDps*(e.boostDuration-FLOOD_DAMAGE_DELAY)} DMG · ${e.boostTargets}×${e.rain?'\nRain · Wet':''}`;
                 const width = [6, 7, 7, 7, 8][Math.min(4,l.tower)], height = [3, 4, 4, 5, 5][Math.min(4,l.tower)];
                 rows = Array.from({ length: height }, (_, i) => width - i); MAX_LEVEL = height;
                 const base = l.tower >= 6 ? 3 : l.tower >= 2 ? 2 : 1;
@@ -1216,7 +1261,7 @@
                         const col = document.createElement('div'); col.className = 'branch';
                         for (let lev = upper?8:4; lev >= (upper?5:0); lev--) {
                             const own = progress.levels[b.key], locked=lev>4&&!progress.chapter2, node = document.createElement('button'); node.type = 'button'; node.className = 'node ' + (lev === 0 ? 'base-node' : 'upgrade-node') + ' ' + (lev <= own ? 'owned' : lev === own + 1&&!locked ? 'available' : 'future'); if(locked)node.classList.add('chapter-locked'); if (!locked&&lev === own + 1 && progress.blood >= b.cost[lev]) node.classList.add('affordable'); if (choice.key === b.key && choice.level === lev) node.classList.add('chosen');
-                            node.innerHTML = lev === 0 ? `<span class="base-caption">${own >= 0 ? 'Base' : 'Unlock'}</span><span class="icon">${b.icon}</span><span class="node-name">${b.name}</span>` : `<span class="tier">${tiers[lev]}</span><span class="node-name">${b.nodes[lev]}</span>`;
+                            node.innerHTML = lev === 0 ? `<span class="icon">${b.icon}</span><span class="node-name">${b.name}</span>` : `<span class="tier">${tiers[lev]}</span><span class="node-name">${b.nodes[lev]}</span>`;
                             const cost = document.createElement('span'); cost.className = 'cost'; if (lev <= own) cost.textContent = lev === 0 ? 'Unlocked' : 'Owned'; else if(locked)cost.textContent='Locked'; else cost.innerHTML = money(b.cost[lev]); node.append(cost); node.setAttribute('aria-label', `${b.name} ${lev === 0 ? 'base' : tiers[lev]}: ${b.desc[lev]} ${locked?'Chapter II locked':lev <= own ? 'Owned' : b.cost[lev] + ' Blood'}`);
                             node.onclick = () => { choice = { key: b.key, level: lev }; renderTree(); }; col.append(node);
                         }
@@ -1260,7 +1305,6 @@
             function renderSettingsModal() {
                 $('#overlay').hidden = false;
                 $('#modal').innerHTML = `<h3>SETTINGS</h3>${topScoresCard()}`;
-                modalButton('ALMANAC', () => openAlmanac('settings'));
                 modalButton('SAVE BACKUP', openBackupModal);
                 modalButton('CLOSE', closeSettings, true);
             }
@@ -1273,8 +1317,9 @@
                 renderSettingsModal();
             }
             $('#settings').onclick = openSettings;
+            $('#almanac').onclick = () => openAlmanac('tree');
 
-            function renderAlmanacPortrait(canvas, typeKey, idx) {
+            function renderAlmanacPortrait(canvas, typeKey, idx, status = null) {
                 const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
                 const cw = 60, ch = 68;
                 canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
@@ -1288,7 +1333,7 @@
                 const mock = {
                     id: idx, type: typeKey, side: -1, x: 0, y: -14, floor: 0, phase: 'walk',
                     facing: 1, carry: typeKey === 'heavy' ? 2 : 1, hp: t.hp, maxHp: t.hp,
-                    burn: 0, stun: 0, slow: 0, moving: false, sprinting: false, stride: 0, target: null
+                    burn: 0, burnRate: 0, wet: 0, stun: 0, slow: 0, moving: false, sprinting: false, stride: 0, target: null, ...status
                 };
                 const prev = g;
                 try {
@@ -1296,35 +1341,106 @@
                     g.save();
                     g.translate(cw * .54, ch - 10);
                     g.scale(types[typeKey].boss?.82:1.15, types[typeKey].boss?.82:1.15);
-                    drawWorker(mock, true);
+                    drawWorker(mock, !status);
+                    // Clarify the tiny static preview of wetness without changing the live effect.
+                    if(status?.wet){
+                        for(const [x,y] of [[-12,-31],[8,-37],[12,-15]]){
+                            ctx.strokeStyle='#a9d2d4b8';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x+1,y-4);ctx.lineTo(x,y);ctx.stroke();
+                        }
+                    }
                     g.restore();
+                    if(status?.suffocating){
+                        // Static water and bubbles, only in the Almanac portrait.
+                        ctx.fillStyle='#477e8899';ctx.fillRect(1,14,cw-2,ch-15);
+                        ctx.strokeStyle='#b1d7d8cc';ctx.lineWidth=1;
+                        ctx.beginPath();ctx.moveTo(1,14);ctx.quadraticCurveTo(8,11,15,14);ctx.quadraticCurveTo(22,17,30,14);ctx.quadraticCurveTo(37,11,45,14);ctx.quadraticCurveTo(52,17,59,14);ctx.stroke();
+                        ctx.strokeStyle='#d4eeeecc';ctx.lineWidth=.85;
+                        for(const [x,y,r] of [[43,29,2.3],[47,22,1.5],[40,18,1.1]]){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();}
+                    }
                 } finally { g = prev; }
             }
-            function openAlmanac(from = 'settings', page = from==='pause'?activeChapter:progress.selectedChapter) {
+            // Only purchased skills and upgrades are shown; use the same settings as live powers.
+            function almanacSkills() {
+                const l = progress.levels;
+                const settings = powerSettings(l);
+                const entries = [];
+                const statusText = b => `${burnName(b)} for ${b.duration}s`;
+                for(let i=0;i<powers.length;i++) for(const boost of [false,true]) {
+                    const key = skillKeys[i], unlockLevel = boost?4:0;
+                    if(l[key]<unlockLevel)continue;
+                    const p = {...powers[i],...settings[i]};
+                    const parts = [], stats = [`${p.cd}s cooldown`];
+                    if(boost)stats.push(`Every ${p.every}${p.every===3?'rd':'th'} cast`);
+                    if(i===0) {
+                        stats.unshift(`${p.damage} damage / strike`);
+                        parts.push(boost?`Calls down ${p.strikes} lightning strikes.`:'Strikes one enemy.');
+                        if(p.chain>0)parts.push(`Each strike chains to up to ${p.chainCount} additional ${p.chainCount===1?'enemy':'enemies'} for ${p.chain} damage each.`);
+                        if(p.stun>0)parts.push(`Applies Shocked for ${p.stun}s.`);
+                    } else if(i===1) {
+                        const burn=boost?p.meteorBurn:p.burn, impact=boost?BOOST_FIRE_IMPACT:p.damage;
+                        const limit=boost?BOOST_FIRE_TARGETS:p.maxTargets;
+                        stats.unshift(`${impact} impact damage`, `Up to ${limit} targets`);
+                        parts.push(`Applies ${statusText(burn)}.`);
+                        if(boost){
+                            parts.push('Has a 20% larger radius than Fireball and destroys 1 exposed tower block.');
+                            if(p.fragments)parts.push(`Scatters ${p.fragments} fragments, each hitting up to 2 enemies for ${p.fragmentImpact} impact damage and applying ${statusText(p.fragmentBurn)}.`);
+                        }
+                    } else if(i===2) {
+                        const limit=boost?p.boostTargets:p.maxTargets, duration=windDuration(limit,boost), levels=boost?3:p.levels;
+                        stats.unshift(`Up to ${limit} targets / ${duration.toFixed(1)}s`);
+                        parts.push(`${boost?'Slams':'Knocks'} enemies down up to ${levels} ${levels===1?'floor':'floors'}.${boost?` Deals ${HURRICANE_IMPACT_DAMAGE} additional impact damage on landing.`:''}`);
+                        parts.push(`Area: ${p.width*p.boostArea} × ${p.height}.`);
+                        if(l.wind>=5)parts.push('Refreshes active flames.');
+                        if(l.wind>=6)parts.push('Spreads flames to 1 nearby enemy on landing.');
+                    } else {
+                        const duration=boost?p.boostDuration:p.duration;
+                        const limit=boost?p.boostTargets:p.maxDamageTargets;
+                        stats.unshift(`Up to ${limit} damage targets`, `${duration}s flood`);
+                        parts.push(`Floods the bottom ${boost?3:2} floors. Applies Suffocating after ${FLOOD_DAMAGE_DELAY}s for up to ${duration-FLOOD_DAMAGE_DELAY}s.`);
+                        if(p.slow>0)parts.push(`Applies Wet to ${boost&&p.rain?'all enemies on screen through rain':'submerged enemies'} for ${p.slow}s after exposure.`);
+                    }
+                    entries.push({title:boost?p.empName:p.name,icon:powerIcons[i],color:p.color,boost,stats:stats.join(' · '),desc:parts.join(' ')});
+                }
+                return entries;
+            }
+            function openAlmanac(from = 'tree', page = from==='pause'?activeChapter:progress.selectedChapter) {
                 $('#overlay').hidden = false;
-                $('#modal').innerHTML = '<h3>ALMANAC</h3><div class="almanac-tabs"><button id="almanac1">CHAPTER I</button><button id="almanac2">CHAPTER II</button></div><div class="almanac-list"></div>';
-                if(!progress.chapter2)page=1;
-                for(const ch of [1,2]){const button=$('#almanac'+ch);button.classList.toggle('active',page===ch);button.disabled=ch===2&&!progress.chapter2;button.onclick=()=>openAlmanac(from,ch);}
+                $('#modal').innerHTML = '<h3>ALMANAC</h3><div class="almanac-tabs"><button id="almanac1">CHAPTER I</button><button id="almanac2">CHAPTER II</button><button id="almanacstatus">STATUS EFFECTS</button><button id="almanacskills">SKILLS</button></div><div class="almanac-list"></div>';
+                $('#modal').scrollTop=0;
+                if(!progress.chapter2&&page===2)page=1;
+                for(const ch of [1,2,'status','skills']){const button=$('#almanac'+ch);button.classList.toggle('active',page===ch);button.setAttribute('aria-pressed',String(page===ch));button.disabled=ch===2&&!progress.chapter2;button.onclick=()=>openAlmanac(from,ch);}
                 const list = $('#modal .almanac-list');
-                const entries=page===2?chapter2Entries:almanacEntries;
-                entries.forEach((e, idx) => {
-                    const card = document.createElement('div'); card.className = 'almanac-entry';
-                    const portrait = document.createElement('canvas'); portrait.className = 'almanac-portrait';
-                    portrait.setAttribute('aria-label', e.title);
-                    const body = document.createElement('div'); body.className = 'almanac-body';
-                    body.innerHTML = `<div class="almanac-head"><strong>${e.title}</strong></div><div class="almanac-stats"><span>HP: <strong>${e.hp}</strong></span><span>Reward: ${money(e.reward)}</span><span>Speed: <strong>${e.speed}</strong></span></div><div class="almanac-desc">${e.desc}</div>`;
-                    card.append(portrait, body);
-                    list.append(card);
-                    renderAlmanacPortrait(portrait, e.key, idx);
-                });
-                const row = document.createElement('div'); row.className = 'modal-row';
-                const back = document.createElement('button'); back.type = 'button'; back.textContent = 'BACK';
-                back.onclick = from === 'pause' ? () => openPause(true) : renderSettingsModal;
-                const close = document.createElement('button'); close.type = 'button'; close.className = 'primary';
-                close.textContent = from === 'pause' ? 'RESUME' : 'CLOSE';
-                close.onclick = from === 'pause' ? () => { paused = false; $('#overlay').hidden = true; } : closeSettings;
-                row.append(back, close);
-                $('#modal').append(row);
+                if(page==='skills') {
+                    for(const e of almanacSkills()){
+                        const card=document.createElement('div');card.className='almanac-entry';
+                        card.innerHTML=`<div class="almanac-portrait almanac-skill-portrait${e.boost?' empowered':''}" style="--skill-color:${e.color}" aria-hidden="true">${e.icon}${e.boost?'<small>✦</small>':''}</div><div class="almanac-body"><div class="almanac-head"><strong>${e.title}</strong></div><div class="almanac-stats"><strong>${e.stats}</strong></div><div class="almanac-desc">${e.desc}</div></div>`;
+                        list.append(card);
+                    }
+                } else {
+                    const entries=page==='status'?statusEntries:page===2?chapter2Entries:almanacEntries;
+                    entries.forEach((e, idx) => {
+                        const card = document.createElement('div'); card.className = 'almanac-entry';
+                        const portrait = document.createElement('canvas'); portrait.className = 'almanac-portrait';
+                        portrait.setAttribute('aria-label', e.title);
+                        const body = document.createElement('div'); body.className = 'almanac-body';
+                        const stats = types[e.key];
+                        const statText = page==='status' ? `<strong>${e.stats}</strong>` : `<span>HP: <strong>${stats.hp}</strong></span><span>Reward: ${money(stats.reward)}</span><span>Speed: <strong>${Math.round(stats.speed * 100)}%</strong></span>`;
+                        let desc=e.desc;
+                        if(page==='status'&&e.key==='wet'&&progress.levels.water>=5)desc='Conductive Waters: lightning can chain to up to 2 additional Wet enemies for 10 damage each.';
+                        body.innerHTML = `<div class="almanac-head"><strong>${e.title}</strong></div><div class="almanac-stats">${statText}</div>${desc?`<div class="almanac-desc">${desc}</div>`:''}`;
+                        card.append(portrait, body);
+                        list.append(card);
+                        renderAlmanacPortrait(portrait, page==='status'?'normal':e.key, idx, e.portrait);
+                    });
+                }
+                if(from==='pause'){
+                    const row = document.createElement('div'); row.className = 'modal-row';
+                    const back = document.createElement('button'); back.type = 'button'; back.textContent = 'BACK';
+                    back.onclick = () => openPause(true);
+                    const close = document.createElement('button'); close.type = 'button'; close.className = 'primary'; close.textContent = 'RESUME';
+                    close.onclick = () => { paused = false; $('#overlay').hidden = true; };
+                    row.append(back, close); $('#modal').append(row);
+                } else modalButton('CLOSE', () => { $('#overlay').hidden = true; }, true);
             }
 
             // Text backup works even in mobile file viewers that deny local storage.
@@ -1405,10 +1521,10 @@
                 renderResultModal();
             }
 
-            const BURN_SECONDS = 3, METEOR_SECONDS = .45, STUN_SECONDS = .5, SLOW_SECONDS = 3, SLOW_FACTOR = .5, BUILD_SECONDS = .75, BOSS_BUILD_SECONDS = 1.25, DIFFICULTY_OFFSET = 30, FLOOD_DELAY = .4, FLOOD_DRAIN = .55, SUFFOCATION_DPS = 30, floorY = n => G - n * STEP, workerY = n => floorY(n) - 14;
+            const METEOR_SECONDS = .45, STUN_SECONDS = .5, SLOW_SECONDS = 3, SLOW_FACTOR = .6, BUILD_SECONDS = .75, BOSS_BUILD_SECONDS = 1.25, DIFFICULTY_OFFSET = 30, FLOOD_DELAY = .4, FLOOD_HOLD = 1.5, FLOOD_DAMAGE_DELAY = .5, FLOOD_DRAIN = .55, SUFFOCATION_DPS = 30, floorY = n => G - n * STEP, workerY = n => floorY(n) - 14;
             // Row-dependent requirements: 1, 2, or 4 pieces. Meteor damage can reopen a row.
-            let masonry, available;
-            const fullRow = n => masonry[n].every(v => v === required(n));
+            let masonry, available, completedRows, walkingSpans;
+            const fullRow = n => completedRows[n];
             const ladder = (n, b) => n >= 0 && n < MAX_LEVEL - 1 && (b === 0 || b === rows[n] - 1) && masonry[n][b] === required(n) && masonry[n][b === 0 ? 1 : b - 1] === required(n);
             function supported(n, b) { return n === 0 || (masonry[n - 1][b] === required(n - 1) && masonry[n - 1][b + 1] === required(n - 1)); }
             function candidates(n) {
@@ -1422,7 +1538,12 @@
                 ];
                 return opts.filter(b => b >= 0 && b < row.length && row[b] < need && supported(n, b));
             }
-            function refreshSlots() { available = rows.map((_, n) => candidates(n)); towerRevision = -1; }
+            function refreshSlots() {
+                // Geometry only changes on a placement or destruction, not as workers move.
+                completedRows = rows.map((_, n) => masonry[n].every(v => v === required(n)));
+                walkingSpans = rows.map((_, n) => computeSpans(n));
+                available = rows.map((_, n) => candidates(n)); towerRevision = -1;
+            }
             const entrySide = (w, n) => n % 2 === 0 ? w.side : -w.side;
             const entrance = (w, n) => edgeX(n, entrySide(w, n));
             // Stone flights are built into the two end blocks. Walk from their outer
@@ -1436,7 +1557,7 @@
             const exit = (w, n) => stairStart(n, -entrySide(w, n));
             const exitSlot = (w, n) => entrySide(w, n) < 0 ? rows[n] - 1 : 0;
             // Walking surfaces can split when an exposed block is destroyed.
-            function spans(n) {
+            function computeSpans(n) {
                 if (n === 0) return [[-24, W + 24]];
                 if (n < 0 || n >= MAX_LEVEL) return [];
                 const row = masonry[n - 1], need = required(n - 1), out = [];
@@ -1446,9 +1567,14 @@
                 }
                 return out;
             }
+            const spans = n => walkingSpans[n] || [];
             const within = (span, x) => x >= span[0] - 1e-6 && x <= span[1] + 1e-6;
             const gapTo = (span, x) => Math.max(span[0] - x, 0, x - span[1]);
-            function bounds(n, x = CX) { return spans(n).sort((a, b) => gapTo(a, x) - gapTo(b, x))[0] || null; }
+            function bounds(n, x = CX) {
+                let best = null, gap = Infinity;
+                for (const span of spans(n)) { const d = gapTo(span, x); if (d < gap) { best = span; gap = d; } }
+                return best;
+            }
             function reachable(n, x, from = x) { return spans(n).some(b => within(b, x) && within(b, from)); }
             function atEntry(w, n, x) { return (x - entrance(w, n)) * entrySide(w, n) >= -1e-6; }
             function plan(w) {
@@ -1477,17 +1603,17 @@
             const types = {
                 normal: { hp: 20, reward:1, speed: 1, size: 1, cloth: '#c7b18c', band: '#8b7353' },
                 heavy: { hp: 80, reward:2, speed: .8, size: 1.30, cloth: '#a58b6b', band: '#6e4838' },
-                runner: { hp: 40, reward:2, speed: 1.05, size: .96, cloth: '#9dada1', band: '#596f66' },
+                runner: { hp: 40, reward:2, speed: 1, size: .96, cloth: '#9dada1', band: '#596f66' },
                 architect:{hp:1200,speed:.7,size:1.85,cloth:'#bfa16d',band:'#d6b676',carry:1,reward:10,ccResistance:.5,boss:true,title:'The Architect'},
-                builder:{hp:30,speed:1,size:1,cloth:'#d5c8a7',band:'#387d72',carry:1,reward:2},
-                ashbearer:{hp:70,speed:.95,size:1.08,cloth:'#a45d44',band:'#d9a058',carry:1,reward:4,burnFactor:.5},
-                sentinel:{hp:90,speed:.82,size:1.24,cloth:'#376b5e',band:'#c1ad69',carry:1,reward:5,ccImmune:true},
+                builder:{hp:30,speed:1.1,size:1,cloth:'#d5c8a7',band:'#387d72',carry:1,reward:2},
+                ashbearer:{hp:70,speed:1,size:1.08,cloth:'#a45d44',band:'#d9a058',carry:1,reward:4,burnFactor:.5},
+                sentinel:{hp:100,speed:.8,size:1.24,cloth:'#376b5e',band:'#c1ad69',carry:1,reward:5,ccImmune:true},
                 climber:{hp:50,speed:1.15,size:.97,cloth:'#b5a579',band:'#526d46',carry:1,reward:4,climber:true},
-                highPriest:{hp:1800,speed:.7,size:1.9,cloth:'#3d8071',band:'#d4b76f',carry:1,reward:10,ccResistance:.5,boss:true,title:'The High Priest'}
+                highPriest:{hp:1800,speed:.7,size:1.9,cloth:'#3d8071',band:'#d4b76f',carry:1,reward:20,ccResistance:.5,boss:true,title:'The High Priest'}
             };
             // Strider: a short burst every four seconds of actual movement, not a permanent speed multiplier.
-            const SPRINT_PERIOD = 4, SPRINT_SECONDS = 2, SPRINT_MULT = 1.4 / 1.05;
-            const BOOST_FIRE_RADIUS = 1.20, BOOST_FIRE_TARGETS = 10, BOOST_FIRE_IMPACT = 15, BOOST_FIRE_BURN = 60, BOOST_WIND_TARGETS = 16, BOOST_WATER_TARGETS = 30;
+            const SPRINT_PERIOD = 4, SPRINT_SECONDS = 2, SPRINT_MULT = 1.5;
+            const BOOST_FIRE_RADIUS = 1.20, BOOST_FIRE_TARGETS = 10, BOOST_FIRE_IMPACT = 15, BOOST_WIND_TARGETS = 16, BOOST_WATER_TARGETS = 30;
             const floodTop = boost => G - (boost ? 2 : 1) * STEP - 25;
             const floodTotal = f => FLOOD_DELAY+f.duration+FLOOD_DRAIN;
             function waterRise(elapsed,duration){ if(elapsed<FLOOD_DELAY)return 1-Math.pow(1-clamp01(elapsed/FLOOD_DELAY),3); if(elapsed<FLOOD_DELAY+duration)return 1; return Math.pow(clamp01(1-(elapsed-FLOOD_DELAY-duration)/FLOOD_DRAIN),.85); }
@@ -1496,42 +1622,101 @@
             const ccImmune=w=>!!types[w.type].ccImmune;
             const ccFactor=w=>ccImmune(w)?0:1-(types[w.type].ccResistance||0);
             function stunWorker(w,d){if(!w.done)w.stun=Math.max(w.stun,d*ccFactor(w));}
-            function applyWet(w,d){if(w.done||d<=0)return;w.wet=Math.max(w.wet||0,d);if(!ccImmune(w)){w.slow=Math.max(w.slow,d);w.slowFactor=1-(1-SLOW_FACTOR)*ccFactor(w);}}
+            function applySlow(w,d){if(w.done||d<=0||ccImmune(w))return;w.slow=Math.max(w.slow||0,d);w.slowFactor=1-(1-SLOW_FACTOR)*ccFactor(w);}
+            function applyWet(w,d){if(w.done||d<=0)return;w.wet=Math.max(w.wet||0,d);applySlow(w,d);}
             function applyBurn(w,dps,duration){
                 if(w.done)return; const effective=duration*(types[w.type].burnFactor||1);
+                // Only the stronger intensity can replace a different active burn; equal tiers never shorten it.
                 if(w.burn>0&&w.burnRate>dps+1e-9)return;
                 if(w.burn>0&&Math.abs(w.burnRate-dps)<1e-9){w.burn=Math.max(w.burn,effective);w.burnDuration=Math.max(w.burnDuration||0,effective);w.burnRawDuration=Math.max(w.burnRawDuration||0,duration);return;}
                 w.burn=effective;w.burnRate=dps;w.burnDuration=effective;w.burnRawDuration=duration;
             }
-            const WIND_STEP = .2, WIND_BATCH = 2, WIND_SLOW = .8, HURRICANE_SLOW = .7;
-            const windArea = (boost=false) => ({ width: powers[2].width*powers[2].boostArea, height: powers[2].height*powers[2].boostArea });
-            const windDuration = limit => Math.ceil(limit / WIND_BATCH) * WIND_STEP;
+            const WIND_STEP = .2, WIND_BATCH = 2;
+            const windArea = (boost=false) => ({ width: powers[2].width*powers[2].boostArea, height: powers[2].height });
+            // Keep the old cast durations after reducing Squall pierce by one.
+            const windDuration = (limit, boost=false) => Math.ceil((limit + (boost ? 0 : 1)) / WIND_BATCH) * WIND_STEP;
             function inWind(w, x, y, boost=false) { const area = windArea(boost); return Math.abs(w.x - x) <= area.width / 2 && Math.abs(w.y - y) <= area.height / 2; }
             let workers, fx, meteors, bolts, gusts, floods, fragments, trapState, blocks, score, time, over, selected, cd, last, castCounts, nextId, notice, bossSpawned, outcome, victoryFx;
+            const MAX_BLOOD_FLIGHTS = 32, BLOOD_FLIGHT_SECONDS = .65;
+            const bloodFlights = [], bloodHudIcon = $('#score .bloodmark');
+            let bloodTargetX = .035, bloodTargetY = .035;
+            const bloodSprite = document.createElement('canvas');
+            bloodSprite.width = 32; bloodSprite.height = 40;
+            {
+                const q = bloodSprite.getContext('2d'); q.scale(2,2);
+                const dropPath = new Path2D('M8 1C6.5 4.3 1.3 9.3 1.3 12.7a6.7 6.7 0 1 0 13.4 0C14.7 9.3 9.5 4.3 8 1Z');
+                q.fillStyle='#a94a43'; q.strokeStyle='#e0a098'; q.lineWidth=.9; q.fill(dropPath); q.stroke(dropPath);
+                q.strokeStyle='#edb8aa'; q.lineWidth=1.2; q.lineCap='round'; q.globalAlpha=.8;
+                q.stroke(new Path2D('M4.2 10.9c-1.4 2.5-.7 4.3 1.4 5.4'));
+            }
+            function cacheBloodTarget() {
+                const scene = c.getBoundingClientRect(), icon = bloodHudIcon.getBoundingClientRect();
+                if(scene.width>0 && scene.height>0 && icon.width>0 && icon.height>0) {
+                    bloodTargetX = (icon.left+icon.width/2-scene.left)/scene.width;
+                    bloodTargetY = (icon.top+icon.height/2-scene.top)/scene.height;
+                }
+            }
+            function addBloodFlight(w) {
+                // Never create DOM nodes or use simulation randomness for decorative effects.
+                if(bloodFlights.length>=MAX_BLOOD_FLIGHTS) bloodFlights.shift();
+                bloodFlights.push({x:w.x,y:w.y,age:0});
+            }
+            function advanceBloodFlights(dt) {
+                let kept=0;
+                for(const f of bloodFlights) {
+                    f.age+=dt;
+                    if(f.age<BLOOD_FLIGHT_SECONDS) bloodFlights[kept++]=f;
+                }
+                bloodFlights.length=kept;
+            }
+            function drawBloodFlights() {
+                if(!bloodFlights.length)return;
+                const tx=bloodTargetX*VIEW_W, ty=bloodTargetY*viewH;
+                for(const f of bloodFlights) {
+                    const p=clamp01(f.age/BLOOD_FLIGHT_SECONDS), t=p*p*(3-2*p);
+                    const sx=f.x-VIEW_LEFT, sy=f.y-viewTop;
+                    const x=sx+(tx-sx)*t, y=sy+(ty-sy)*t-16*Math.sin(Math.PI*p);
+                    const width=10+3*Math.sin(Math.PI*p)-3*t, height=width*1.25;
+                    g.drawImage(bloodSprite,x-width/2,y-height/2,width,height);
+                }
+            }
             const buttons = powers.map((p, i) => {
                 const b = document.createElement('button'); b.type = 'button'; b.className = 'power'; b.style.setProperty('--power', p.color);
                 const dots = '<span class="dot"></span>'.repeat(p.every - 1);
-                b.innerHTML = `<span class="icon">${powerIcons[i]}</span><span class="name">${p.name}</span><span class="damage"></span><span class="status">Ready</span><span class="emp-dots" hidden>${dots}</span>`;
+                b.innerHTML = `<span class="cooldown-fill" aria-hidden="true"></span><span class="icon">${powerIcons[i]}</span><span class="name">${p.name}</span><span class="damage"></span><span class="status">Ready</span><span class="emp-dots" hidden>${dots}</span>`;
                 b.onclick = () => select(i); $('#powers').append(b); return b;
             });
-            function fit() {
+            const cooldownFills = buttons.map(b => b.querySelector('.cooldown-fill'));
+            const lastCooldownFills = buttons.map(() => -1);
+            function updateCooldownBars() {
+                for (let i=0;i<powers.length;i++) {
+                    const fill = unlocked(i) ? clamp01(1 - cd[i]/powers[i].cd) : 0;
+                    if (lastCooldownFills[i] !== fill) {
+                        cooldownFills[i].style.transform = `scaleY(${fill})`;
+                        lastCooldownFills[i] = fill;
+                    }
+                }
+            }
+            function fit(redraw = true) {
                 const s = $('.stage'), sw = s.clientWidth, sh = s.clientHeight; if (!(sw > 0 && sh > 0)) return;
                 // Full width when the screen is tall enough; otherwise the scene, HUD and powers narrow together.
                 const ratio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, sh / sw));
                 let cw = sw, ch = sw * ratio; if (ch > sh) { ch = sh; cw = sh / ratio; }
                 c.style.width = cw + 'px'; c.style.height = ch + 'px'; $('#game').style.setProperty('--col', cw + 'px'); $('#game').style.setProperty('--scene-h', ch + 'px');
+                // HUD position is stable until the scene is resized; no per-frame layout reads.
+                cacheBloodTarget();
                 // The drawing surface matches the device's pixel density (capped at 2x).
-                const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), pw = Math.max(1, Math.round(cw * dpr)), ph = Math.max(1, Math.round(ch * dpr));
+                const dpr = Math.min(crowdedArt ? 1.25 : 2, Math.max(1, window.devicePixelRatio || 1)), pw = Math.max(1, Math.round(cw * dpr)), ph = Math.max(1, Math.round(ch * dpr));
                 if (landscapeArt && c.width === pw && c.height === ph) return;
                 c.width = towerArt.width = pw; c.height = towerArt.height = ph;
                 viewScale = pw / VIEW_W; viewH = ph / viewScale; viewTop = H - viewH;
                 landscapeArt = makeLandscape(); towerRevision = -1;
-                if (screen !== 'tree' && workers) draw();
+                if (redraw !== false && screen !== 'tree' && workers) draw();
             }
             function isReady(i) { return cd[i] <= 1e-9; }
             function warnCD(i) { notice = { i, until: time + 1 }; }
             function select(i) { if (over || paused || screen !== 'game') return; if (!unlocked(i)) { selected = i; notice = { i, locked: true, until: time + 1.3 }; updateHUD(); return; } selected = i; notice = null; if (!isReady(i)) warnCD(i); updateHUD(); }
-            function reset() { towerRevision = -1; workers = []; fx = []; meteors = []; bolts = []; gusts = []; floods = []; fragments=[]; trapState=Array.from({length:MAX_LEVEL},()=>({spike:0,repulsion:0})); bossSpawned=false; outcome=null; victoryFx=0; castCounts = [0, 0, 0, 0]; nextId = 0; blocks = score = time = 0; resetSpawner(); over = false; selected = 0; masonry = rows.map(n => Array(n).fill(0)); refreshSlots(); cd = powers.map(() => 0); notice = null; last = performance.now(); updateHUD(); }
+            function reset() { crowdedArt = false; towerRevision = -1; workers = []; fx = []; bloodFlights.length = 0; meteors = []; bolts = []; gusts = []; floods = []; fragments=[]; trapState=Array.from({length:MAX_LEVEL},()=>({spike:0,repulsion:0})); bossSpawned=false; outcome=null; victoryFx=0; castCounts = [0, 0, 0, 0]; nextId = 0; blocks = score = time = 0; resetSpawner(); over = false; selected = 0; masonry = rows.map(n => Array(n).fill(0)); refreshSlots(); cd = powers.map(() => 0); notice = null; last = performance.now(); updateHUD(); }
             const clamp01 = x => Math.max(0, Math.min(1, x));
             const difficultyTime = () => time + DIFFICULTY_OFFSET;
 
@@ -1571,7 +1756,9 @@
             }
             function add(type) {
                 const side = Math.random() < .5 ? -1 : 1, t = types[type];
-                const pace = (68 + Math.random() * 6) * (1 + .22 * clamp01(difficultyTime() / 180));
+                // Bosses use the fixed average late-game pace; ordinary workers retain their variation.
+                // Both bosses spawn after the difficulty speed bonus reaches its maximum.
+                const pace = t.boss ? 71 * 1.22 : (68 + Math.random() * 6) * (1 + .22 * clamp01(difficultyTime() / 180));
                 // Workers enter from just outside the visible edge of the camera.
                 workers.push({ id: nextId++, type, side, x: side < 0 ? VIEW_LEFT - 18 : VIEW_RIGHT + 18, y: workerY(0), floor: 0, phase: 'approach', entered: false, v: pace * t.speed * .75, hp: t.hp, maxHp: t.hp, burn: 0, burnRate: 0, wet: 0, stun: 0, slow: 0, slowFactor: SLOW_FACTOR, done: false, carry: t.carry || (type === 'heavy' ? 2 : 1), buildTime: 0, target: null, stride: 0, climbProgress: 0, sprintClock: type === 'runner' ? Math.random() * SPRINT_PERIOD : 0, moving: false, sprinting: false });
             }
@@ -1587,24 +1774,25 @@
             function kill(w, cause) {
                 if(w.done)return; vanish(w,'death',cause); w.done=true;
                 const earned=types[w.type].reward; score+=earned;progress.blood+=earned;
+                addBloodFlight(w);
                 if(types[w.type].boss){
                     if(w.type==='architect'){progress.chapter2=true;progress.selectedChapter=2;} outcome='victory'; over=true; victoryFx=.85;
                     for(const other of workers)if(!other.done){vanish(other,'death','');other.done=true;}
                     meteors=[];bolts=[];gusts=[];floods=[];fragments=[];
                 }
-                persist(); syncBalance();
+                earningsDirty = true;
             }
             function damage(w, amount, cause = '') { if (w.done||over) return; w.hp = Math.max(0, w.hp - amount); if (w.hp <= 1e-7) { w.hp = 0; kill(w, cause); } }
             // Fall damage is measured from the original departure height to the actual landing.
-            const FALL_DAMAGE_PER_FLOOR = 10;
+            const FALL_DAMAGE_PER_FLOOR = 10, HURRICANE_IMPACT_DAMAGE = 10;
             function fallDamage(fromY, toY) { return FALL_DAMAGE_PER_FLOOR * Math.max(.5, Math.round(Math.max(0, toY - fromY) / STEP * 2) / 2); }
             function beginFall(w, target, landingX, dir, fromApproach = false, originY = w.y) {
                 const toY = workerY(target);
-                w.hurricaneFall=false; w.fallResume=null; w.fallFrom = w.y; w.fallOriginY = originY; w.fallX = w.x; w.fallDir = dir; w.fallToX = landingX;
+                w.hurricaneFall=false; w.slamFall=false; w.fallResume=null; w.fallFrom = w.y; w.fallOriginY = originY; w.fallX = w.x; w.fallDir = dir; w.fallToX = landingX;
                 w.fallElapsed = 0; w.fallDuration = Math.max(.30, Math.sqrt(Math.max(0, toY - w.y) * 2 / 650)); w.fallApproach = fromApproach;
                 w.floor = target; w.phase = 'fall'; w.entered = false; w.target = null; w.buildTime = 0; w.moving = false; w.sprinting = false;
             }
-            function drop(w, levels = 2, origin = CX, windHit=false) {
+            function drop(w, levels = 2, origin = CX, windHit=false, slam=false) {
                 if(ccImmune(w)||w.done||w.phase==='fall')return;
                 if(types[w.type].boss)levels=Math.min(1,levels);
                 let target=Math.max(0,w.floor-levels);
@@ -1612,11 +1800,11 @@
                 // A grounded hit is a stumble in place, not a fresh navigation entry.
                 if(target===w.floor&&Math.abs(w.y-workerY(w.floor))<.001&&['approach','walk','build'].includes(w.phase)){
                     const resume={phase:w.phase,entered:w.entered,target:w.target,buildTime:w.buildTime,facing:w.facing};
-                    beginFall(w,target,w.x,dir,fromApproach);w.fallResume=resume;w.hurricaneFall=windHit;return;
+                    beginFall(w,target,w.x,dir,fromApproach);w.fallResume=resume;w.hurricaneFall=windHit;w.slamFall=slam;return;
                 }
                 const intended=w.x+dir*9;
                 let limits=bounds(target,intended);while(!limits&&target>0)limits=bounds(--target,intended);
-                beginFall(w,target,Math.max(limits[0],Math.min(limits[1],intended)),dir,fromApproach);w.hurricaneFall=windHit;
+                beginFall(w,target,Math.max(limits[0],Math.min(limits[1],intended)),dir,fromApproach);w.hurricaneFall=windHit;w.slamFall=slam;
             }
             function surfaceBelow(n, x) { while (n > 0 && !reachable(n, x)) n--; return n; }
             function reconcileWorkers() {
@@ -1626,7 +1814,7 @@
                     if (w.phase === 'fall') {
                         if (!reachable(w.floor, w.fallToX)) {
                             const target = surfaceBelow(w.floor, w.fallToX);
-                            const windHit=w.hurricaneFall;beginFall(w, target, w.fallToX, w.fallDir, w.fallApproach, w.fallOriginY);w.hurricaneFall=windHit;
+                            const windHit=w.hurricaneFall, slam=w.slamFall;beginFall(w, target, w.fallToX, w.fallDir, w.fallApproach, w.fallOriginY);w.hurricaneFall=windHit;w.slamFall=slam;
                         }
                         continue;
                     }
@@ -1682,8 +1870,9 @@
             }
             function meteorImpact(m) {
                 const p=powers[1], mainHits=targets(1,m.x,m.y,{radius:m.radius,limit:m.boost?BOOST_FIRE_TARGETS:p.maxTargets});
+                const burn = m.boost ? p.meteorBurn : p.burn;
                 for(const w of mainHits){
-                    if(over)break;damage(w,m.boost?BOOST_FIRE_IMPACT:p.damage,'fire');applyBurn(w,m.boost?20:p.burnDamage/3,m.boost?p.meteorBurnTime:BURN_SECONDS);
+                    if(over)break;damage(w,m.boost?BOOST_FIRE_IMPACT:p.damage,'fire');applyBurn(w,burn.dps,burn.duration);
                 }
                 if(over)return;
                 if(m.boost){
@@ -1694,18 +1883,22 @@
                         const aim=candidates.find(w=>!assigned.has(w.id));if(aim)assigned.add(aim.id);
                         const angle=(j+.3)*Math.PI*2/p.fragments, dist=m.radius*(.82+.26*Math.random());
                         const x=aim?aim.x:Math.max(VIEW_LEFT+6,Math.min(VIEW_RIGHT-6,m.x+Math.cos(angle)*dist)), y=aim?aim.y:Math.max(viewTop+8,Math.min(G-6,m.y+Math.sin(angle)*dist*.68));
-                        fragments.push({x0:m.x,y0:m.y,x,y,aimId:aim?.id,reach,mainIds,hitIds,elapsed:0,duration:.32+j*.025,impact:p.fragmentImpact,dps:p.fragmentDps});
+                        fragments.push({x0:m.x,y0:m.y,x,y,aimId:aim?.id,reach,mainIds,hitIds,elapsed:0,duration:.32+j*.025,impact:p.fragmentImpact,burn:p.fragmentBurn});
                     }
                 }
                 effect('fire',m.x,m.y,m.boost?1.12:.94,{radius:m.radius,boost:m.boost,seed:Math.random()*1000});
             }
             function trackFragment(f,dt){const w=workers.find(w=>w.id===f.aimId&&!w.done);if(!w||Math.hypot(w.x-f.x0,w.y-f.y0)>f.reach+15)return;const d=Math.hypot(w.x-f.x,w.y-f.y),step=Math.min(d,180*dt);if(d>1e-6){f.x+=(w.x-f.x)*step/d;f.y+=(w.y-f.y)*step/d;}}
-            function fragmentImpact(f){const hits=targets(1,f.x,f.y,{radius:25,limit:Infinity}).sort((a,b)=>Number(f.hitIds.has(a.id))-Number(f.hitIds.has(b.id))||Number(f.mainIds.has(a.id))-Number(f.mainIds.has(b.id))||Math.hypot(a.x-f.x,a.y-f.y)-Math.hypot(b.x-f.x,b.y-f.y)||a.id-b.id).slice(0,2);for(const w of hits){if(over)break;f.hitIds.add(w.id);damage(w,f.impact,'fire');applyBurn(w,f.dps,3);}effect('fire',f.x,f.y,.55,{radius:24,boost:false,seed:Math.random()*1000});}
-            function onWindLanding(w){
-                if(!w.hurricaneFall)return;w.hurricaneFall=false;
-                if(w.burn<=0||progress.levels.wind<5)return;
+            function fragmentImpact(f){const hits=targets(1,f.x,f.y,{radius:25,limit:Infinity}).sort((a,b)=>Number(f.hitIds.has(a.id))-Number(f.hitIds.has(b.id))||Number(f.mainIds.has(a.id))-Number(f.mainIds.has(b.id))||Math.hypot(a.x-f.x,a.y-f.y)-Math.hypot(b.x-f.x,b.y-f.y)||a.id-b.id).slice(0,2);for(const w of hits){if(over)break;f.hitIds.add(w.id);damage(w,f.impact,'fire');applyBurn(w,f.burn.dps,f.burn.duration);}effect('fire',f.x,f.y,.55,{radius:24,boost:false,seed:Math.random()*1000});}
+            function refreshWindBurn(w){
+                if(w.done||w.burn<=0||progress.levels.wind<5)return false;
                 w.burn=w.burnDuration||w.burn;
                 effect('ember',w.x,w.y,.48,{x2:w.x,y2:w.y});
+                return true;
+            }
+            function onWindLanding(w){
+                if(!w.hurricaneFall)return;w.hurricaneFall=false;
+                if(!refreshWindBurn(w))return;
                 if(progress.levels.wind>=6){
                     const n=workers.filter(v=>v!==w&&!v.done&&Math.hypot(v.x-w.x,v.y-w.y)<=52).sort((a,b)=>(a.burn>0)-(b.burn>0)||Math.hypot(a.x-w.x,a.y-w.y)-Math.hypot(b.x-w.x,b.y-w.y)||a.id-b.id)[0];
                     if(n){applyBurn(n,w.burnRate,w.burnRawDuration||w.burnDuration||3);effect('ember',w.x,w.y,.55,{x2:n.x,y2:n.y});}
@@ -1721,19 +1914,21 @@
                 if (i === 1) {
                     meteors.push({ x, y, elapsed: 0, fromX: x < CX ? x + 52 : x - 52, fromY: -34, radius: p.r * (boost ? BOOST_FIRE_RADIUS : 1), boost });
                 } else if (i === 0) {
-                    const count=boost&&p.strikes===6?2:1, excluded=new Set();
-                    for(let k=0;k<count&&!over;k++)strike(x+(k?5:0),y,boost,excluded);
-                    if(boost&&!over)bolts.push({x,y,due:time+.2,count},{x,y,due:time+.4,count});
+                    strike(x,y,boost);
+                    if(boost&&!over){const count=(p.strikes-1)/2;bolts.push({x,y,due:time+.2,count},{x,y,due:time+.4,count});}
                 } else if (i === 2) {
                     const area = windArea(boost), limit = boost ? p.boostTargets : p.maxTargets;
-                    gusts.push({ x, y, boost, limit, duration: windDuration(limit), levels: boost ? 3 : p.levels, elapsed: 0, tick: 0, hit: new Set() });
-                    effect('wind', x, y, windDuration(limit), { ...area, boost, seed: Math.random() * 1000 });
+                    const duration = windDuration(limit,boost), batches = Math.ceil(limit / WIND_BATCH);
+                    gusts.push({ x, y, boost, limit, duration, batches, tickStep: duration / batches, levels: boost ? 3 : p.levels, elapsed: 0, tick: 0, hit: new Set(), burnRefreshed: new Set() });
+                    effect('wind', x, y, duration, { ...area, boost, seed: Math.random() * 1000 });
                 } else {
-                    const duration=boost?p.boostDuration:2;
-                    floods.push({ x, y, elapsed: 0, boost, duration, slow: p.slow, limit: boost ? p.boostTargets : p.maxDamageTargets, damaged: new Set() });
+                    const duration=boost?p.boostDuration:p.duration;
+                    const rain=boost&&p.rain;
+                    floods.push({ x, y, elapsed: 0, boost, duration, rain, dps: boost ? p.boostDps : SUFFOCATION_DPS, slow: p.slow, limit: boost ? p.boostTargets : p.maxDamageTargets, damaged: new Set() });
+                    if(rain)for(const w of workers)applyWet(w,p.slow);
                     effect('water', x, y, FLOOD_DELAY+duration+FLOOD_DRAIN, { boost, top: floodTop(boost)-15, hold:duration });
                 }
-                workers = workers.filter(w => !w.done); selected=0; updateHUD();
+                workers = workers.filter(w => !w.done); flushEarnings(); selected=0; updateHUD();
             }
             c.addEventListener('pointerdown', e => {
                 if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -1804,7 +1999,13 @@
                         if(resume){w.phase=resume.phase;w.entered=resume.entered;w.target=resume.target;w.buildTime=resume.buildTime;w.facing=resume.facing;
                             if(w.phase==='build'&&(!w.target||!validBuild(w,w.target.n,w.target.b))){w.phase='walk';w.target=null;w.buildTime=0;}}
                         else {w.phase=w.fallApproach&&!atEntry(w,0,w.x)?'approach':'walk';w.entered=w.phase==='walk';}
-                        effect('dust',w.x,floorY(w.floor),.3);const dmg=fallDamage(w.fallOriginY,target);onWindLanding(w);damage(w,dmg,'wind');
+                        // Hurricane adds one flat impact bonus at the actual landing.
+                        const impact=w.slamFall ? HURRICANE_IMPACT_DAMAGE : 0;
+                        if(w.slamFall){effect('slam',w.x,floorY(w.floor),.28);w.slamFall=false;}
+                        else effect('dust',w.x,floorY(w.floor),.3);
+                        const dmg=fallDamage(w.fallOriginY,target)+impact;onWindLanding(w);damage(w,dmg,'wind');
+                        // Repulsion applies Wet after gravity has finished the fall.
+                        if(w.trapWetOnLand){w.trapWetOnLand=false;if(!over)applyWet(w,TRAP_WET_DURATION);}
                     }
                 }
                 const moved = Math.abs(w.x - oldX); if (horizontal && moved > 1e-6) { w.moving = true; w.sprinting = sprint; w.stride = (w.stride || 0) + moved * (sprint ? .34 : .28); if (w.type === 'runner') w.sprintClock = ((w.sprintClock || 0) + dt) % SPRINT_PERIOD; }
@@ -1815,12 +2016,12 @@
                 if(progress.levels.tower<5)return;
                 const mastery=progress.levels.tower>=8;
                 for(let n=1;n<MAX_LEVEL&&!over;n++){
-                    const state=trapState[n];state.spike=Math.max(0,state.spike-dt);state.repulsion=Math.max(0,state.repulsion-dt);const xs=trapPositions(n);if(!xs.length)continue;
+                    const state=trapState[n];state.spike=Math.max(0,state.spike-dt);state.repulsion=Math.max(0,state.repulsion-dt);if ((n>=MAX_LEVEL-1||state.spike>0)&&(progress.levels.tower<7||state.repulsion>0)) continue; const xs=trapPositions(n);if(!xs.length)continue;
                     const onFloor=workers.filter(w=>!w.done&&w.floor===n&&Math.abs(w.y-workerY(n))<9&&w.phase!=='fall'&&w.phase!=='climb'&&w.phase!=='wallclimb');
                     if(n<MAX_LEVEL-1&&state.spike<=0){const used=new Set(), hits=[];for(const x of xs){const w=onFloor.filter(w=>!used.has(w.id)&&Math.abs(w.x-x)<=20).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x)||a.id-b.id)[0];if(w){used.add(w.id);hits.push(w);}}
-                        if(hits.length){state.spike=mastery?4:5;for(const x of xs)effect('spike',x,floorY(n),.42);for(const w of hits)damage(w,30,'trap');}}
+                        if(hits.length){state.spike=5;for(const x of xs)effect('spike',x,floorY(n),.42);for(const w of hits){damage(w,30,'trap');if(mastery&&!over)applyBurn(w,FIRE_BURN.spike.dps,FIRE_BURN.spike.duration);}}}
                     if(over)break;
-                    if(progress.levels.tower>=7&&state.repulsion<=0){const hits=onFloor.filter(w=>!w.done&&!ccImmune(w)&&Math.abs(w.x-CX)<=23).sort((a,b)=>Math.abs(a.x-CX)-Math.abs(b.x-CX)||a.id-b.id).slice(0,3);if(hits.length){state.repulsion=mastery?5.5:7;effect('repulsion',CX,floorY(n),.5);for(const w of hits){if(types[w.type].boss)stunWorker(w,.5);else drop(w,1,CX);}}}
+                    if(progress.levels.tower>=7&&state.repulsion<=0){const hits=onFloor.filter(w=>!w.done&&!ccImmune(w)&&Math.abs(w.x-CX)<=23).sort((a,b)=>Math.abs(a.x-CX)-Math.abs(b.x-CX)||a.id-b.id).slice(0,3);if(hits.length){state.repulsion=7;effect('repulsion',CX,floorY(n),.5);for(const w of hits){if(types[w.type].boss){stunWorker(w,.5);if(mastery)applyWet(w,TRAP_WET_DURATION);}else{drop(w,1,CX);if(mastery&&w.phase==='fall')w.trapWetOnLand=true;}}}}
                 }
             }
             function update(dt) {
@@ -1838,18 +2039,15 @@
                     const stunned = Math.min(dt, w.stun), slowed = Math.min(dt, w.slow);
                     w.stun = Math.max(0, w.stun - dt); w.slow = Math.max(0, w.slow - dt);
                     if (w.phase === 'fall') moveWorker(w, dt); // Gravity is not stopped by either status.
-                    else {
-                        // Water and the active wind field each reduce movement, not build timers.
-                        // Split the frame at status expirations to avoid an extra slow frame.
-                        const squallSlowed = ccImmune(w)?0:gusts.reduce((d, a) => !a.boost && inWind(w, a.x, a.y, false) ? Math.max(d, Math.min(dt, Math.max(0, a.duration - a.elapsed))) : d, 0);
-                        const hurricaneSlowed = ccImmune(w)?0:gusts.reduce((d, a) => a.boost && inWind(w, a.x, a.y, true) ? Math.max(d, Math.min(dt, Math.max(0, a.duration - a.elapsed))) : d, 0);
-                        const ends = [...new Set([stunned, Math.max(stunned, slowed), Math.max(stunned, squallSlowed), Math.max(stunned, hurricaneSlowed), dt])].sort((a, b) => a - b);
-                        for (let j = 0; j < ends.length - 1 && !over && !w.done; j++) {
-                            const a = ends[j], b = ends[j + 1]; if (b <= a) continue;
-                            const windRate = 1-ccFactor(w)*(1-(a < hurricaneSlowed ? HURRICANE_SLOW : a < squallSlowed ? WIND_SLOW : 1));
-                            const rate = (a < slowed ? (w.slowFactor || SLOW_FACTOR) : 1) * windRate;
-                            moveWorker(w, b - a, rate);
-                        }
+                    else if (stunned === 0 && slowed === 0) {
+                        // Common case: no status expires this frame, so no split/sort is needed.
+                        if (dt > 0) moveWorker(w, dt);
+                    } else {
+                        // Wet still slows movement; wind only knocks enemies down.
+                        // Split at status expirations without allocating or sorting arrays.
+                        const slowEnd = Math.max(stunned, slowed);
+                        if (slowEnd > stunned) moveWorker(w, slowEnd - stunned, w.slowFactor || SLOW_FACTOR);
+                        if (!over && !w.done && dt > slowEnd) moveWorker(w, dt - slowEnd);
                     }
                     if (over) break;
                 }
@@ -1857,29 +2055,38 @@
                 fx = fx.filter(f => (f.t -= dt) > 0);
                 if (!over) {
                     for (const gust of gusts) {
-                        gust.elapsed += dt; while (gust.tick < Math.ceil(gust.limit / WIND_BATCH) && gust.elapsed + 1e-9 >= (gust.tick + 1) * WIND_STEP) {
+                        gust.elapsed += dt; while (gust.tick < gust.batches && gust.elapsed + 1e-9 >= (gust.tick + 1) * gust.tickStep) {
                             gust.tick++;
-                            const hits = targets(2, gust.x, gust.y, { limit: Infinity,boost:gust.boost }).filter(w => !gust.hit.has(w.id) && w.phase !== 'fall'&&!ccImmune(w)).slice(0, Math.min(WIND_BATCH,gust.limit-(gust.tick-1)*WIND_BATCH));
-                            for (const hit of hits) { gust.hit.add(hit.id); drop(hit, gust.levels, gust.x, true); }
+                            const inArea = targets(2, gust.x, gust.y, { limit: Infinity,boost:gust.boost });
+                            // Enemies that cannot be knocked down can still benefit from the
+                            // fire synergy, once per gust, without spending a knockdown slot.
+                            if(progress.levels.wind>=5)for(const w of inArea){
+                                if(!gust.hit.has(w.id)&&!gust.burnRefreshed.has(w.id)&&(ccImmune(w)||w.phase==='fall')&&refreshWindBurn(w))gust.burnRefreshed.add(w.id);
+                            }
+                            const hits = inArea.filter(w => !gust.hit.has(w.id) && w.phase !== 'fall'&&!ccImmune(w)).slice(0, Math.min(WIND_BATCH,gust.limit-(gust.tick-1)*WIND_BATCH));
+                            for (const hit of hits) { gust.hit.add(hit.id); drop(hit, gust.levels, gust.x, true, gust.boost); }
                         }
                     }
                     gusts = gusts.filter(a => a.elapsed + 1e-9 < a.duration);
                     for(const f of floods){
                         if(over)break;const prev=f.elapsed;f.elapsed+=dt;
-                        const activeDt=Math.max(0,Math.min(f.elapsed,FLOOD_DELAY+f.duration)-Math.max(prev,FLOOD_DELAY+1));
+                        const activeDt=Math.max(0,Math.min(f.elapsed,FLOOD_DELAY+f.duration)-Math.max(prev,FLOOD_DELAY+FLOOD_DAMAGE_DELAY));
                         const wetDt=Math.max(0,Math.min(f.elapsed,FLOOD_DELAY+f.duration)-Math.max(prev,FLOOD_DELAY));
                         if(wetDt>0){
                             const hit=workers.filter(w=>!w.done&&w.y>=floodTop(f.boost)).sort((a,b)=>Math.hypot(a.x-f.x,a.y-f.y)-Math.hypot(b.x-f.x,b.y-f.y)||a.id-b.id);
-                            for(const w of hit){if(over)break;if(activeDt>0&&(f.damaged.has(w.id)||f.damaged.size<f.limit)){f.damaged.add(w.id);damage(w,SUFFOCATION_DPS*activeDt,'water');}
-                                applyWet(w,f.slow);}
+                            for(const w of hit){if(over)break;if(activeDt>0&&(f.damaged.has(w.id)||f.damaged.size<f.limit)){f.damaged.add(w.id);damage(w,f.dps*activeDt,'water');}
+                                if(!f.rain)applyWet(w,f.slow);}
                         }
+                        // Rain is global Wet, not global suffocation. It has no damage target cap.
+                        // Refresh until the tsunami has finished draining, including new arrivals.
+                        if(f.rain&&prev<floodTotal(f)&&!over)for(const w of workers)applyWet(w,f.slow);
                     }
                     floods=floods.filter(f=>f.elapsed<floodTotal(f));
                     for(const b of bolts){if(over)break;if(time+1e-9>=b.due){const excluded=new Set();for(let k=0;k<b.count&&!over;k++)strike(b.x+(k?5:0),b.y,true,excluded);}}bolts=bolts.filter(b=>time+1e-9<b.due);
                     for(const m of meteors){if(over)break;m.elapsed+=dt;if(m.elapsed+1e-9>=METEOR_SECONDS)meteorImpact(m);}meteors=meteors.filter(m=>m.elapsed+1e-9<METEOR_SECONDS);
                     for(const f of fragments){if(over)break;trackFragment(f,dt);f.elapsed+=dt;if(f.elapsed>=f.duration)fragmentImpact(f);}fragments=fragments.filter(f=>f.elapsed<f.duration);
                 }
-                workers = workers.filter(w => !w.done);
+                workers = workers.filter(w => !w.done); flushEarnings();
             }
             function rect(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
             function line(x1, y1, x2, y2, col, width = 1) { g.strokeStyle = col; g.lineWidth = width; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
@@ -1888,6 +2095,26 @@
             // Restrained, painted Mesopotamian palette. All decorative noise is stable in
             // world space; it is not randomised frame by frame or used by the simulation.
             const grain = (n) => { const f = Math.sin(n * 127.1 + 31.7) * 43758.5453; return f - Math.floor(f); };
+            // Fixed, reusable rain streaks; two batched strokes, no per-drop objects or gradients.
+            const rainStreaks = Array.from({length:80},(_,j)=>({x:grain(j+801),y:grain(j+931),speed:160+grain(j+1031)*145,length:8+grain(j+1117)*12}));
+            function drawRain(f){
+                const a=Math.min(1,f.elapsed/.18,Math.max(0,(floodTotal(f)-f.elapsed)/.30));
+                if(a<=0)return;
+                g.save();
+                g.fillStyle=`rgba(60,78,84,${a*.095})`;g.fillRect(0,0,VIEW_W,viewH);
+                const count=crowdedArt?48:80, margin=26, spanX=VIEW_W+2*margin, spanY=viewH+2*margin;
+                g.lineCap='round';
+                for(let group=0;group<2;group++){
+                    g.beginPath();
+                    for(let j=group;j<count;j+=2){
+                        const r=rainStreaks[j], x=((r.x*spanX+f.elapsed*r.speed*.22)%spanX)-margin, y=((r.y*spanY+f.elapsed*r.speed)%spanY)-margin;
+                        g.moveTo(x-r.length*.22,y-r.length);g.lineTo(x,y);
+                    }
+                    g.lineWidth=group?.85:.55;
+                    g.strokeStyle=`rgba(206,224,219,${a*(group?.60:.34)})`;g.stroke();
+                }
+                g.restore();
+            }
             function glow(ctx, x, y, rx, ry, inner, outer) {
                 ctx.save(); ctx.translate(x, y); ctx.scale(rx, ry); const r = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, inner); r.addColorStop(1, outer); ctx.fillStyle = r; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
             }
@@ -2087,6 +2314,12 @@
                 const feet = y + 14, body = heavy ? 5.2 : runner ? 3.3 : 3.9, packX = -body - 10.5, packBottom = -11, packH = 8.5, packW = 11;
                 if (!ghost && !climbing && !falling) ellipse(x, feet + .3, 8.4 * scale, 1.7, '#3d342b4d');
                 if (!ghost && walking && w.sprinting) { for (let j = 0; j < 3; j++) { const p = (time * 2 + j / 3) % 1; ellipse(x - dir * (5 + 12 * p), feet - 1 - p * 2, 1.5 + p * 2, .6 + p * .5, 'rgba(186,164,127,' + ((1 - p) * .42) + ')'); } }
+                if (!ghost && falling && w.slamFall && w.fallElapsed > w.fallDuration*.25) {
+                    const p = w.fallElapsed / w.fallDuration;
+                    const len = (8 + p * 19) * scale, alpha = Math.min(.55,p*.65);
+                    line(x-5*scale,y-3*scale,x-5*scale,y-3*scale-len,'rgba(244,239,218,'+alpha+')',1.15*scale);
+                    line(x+6*scale,y,x+6*scale,y-len*.72,'rgba(244,239,218,'+alpha*.68+')',.85*scale);
+                }
                 g.save(); g.translate(x + (w.stun > 0 ? Math.sin(time * 96 + w.id) * .32 : 0), feet); g.rotate(v.angle + (w.stun > 0 ? Math.sin(time * 85 + w.id) * .018 : walking && w.sprinting ? dir * .15 : walking ? dir * .055 : 0)); g.scale(dir * scale, scale); g.lineCap = 'round'; g.lineJoin = 'round';
                 // All stones are secured to a single wooden/leather back carrier. The
                 // head is hair and cloth, and hands never display a duplicate stone.
@@ -2130,24 +2363,25 @@
                 if (ghost && w.burn <= 0 && w.stun <= 0) return;
                 if (w.wet > 0) { for (let j = 0; j < 3; j++) { const p = (time * 2 + j / 3) % 1; ellipse(x + (j - 1) * 5 * scale, feet - 14 * scale + p * 14 * scale, .7, 1.5, 'rgba(174,207,203,' + ((1 - p) * .72) + ')'); } }
                 if (w.burn > 0) {
-                    const f = clamp01(w.burn / .25);
+                    const f = clamp01(w.burn / .25), blazing = w.burnRate === BLAZING_DPS;
+                    const flameSize = blazing ? 1 : .62;
                     g.save(); g.globalAlpha *= f;
                     // Soot and embers rise from the actual burning worker, not a status icon.
-                    for (let j = 0; j < 5; j++) {
-                        const p = (time * 1.25 + j * .2 + grain(w.id) * .7) % 1;
-                        const xx = x + Math.sin(j * 2 + p * 4) * 5 * scale + p * 3, yy = feet - (22 + p * 23) * scale;
-                        glow(g, xx, yy, (2 + p * 5) * scale, (3 + p * 7) * scale, 'rgba(66,54,44,' + ((1 - p) * .37) + ')', 'rgba(66,54,44,0)');
+                    for (let j = 0, count = blazing ? (crowdedArt ? 2 : 5) : (crowdedArt ? 1 : 2); j < count; j++) {
+                        const p = (time * 1.25 + j / count + grain(w.id) * .7) % 1;
+                        const xx = x + Math.sin(j * 2 + p * 4) * 5 * scale + p * 3, yy = feet - (15 + p * 23 * flameSize + 7 * flameSize) * scale;
+                        glow(g, xx, yy, (2 + p * 5) * scale * flameSize, (3 + p * 7) * scale * flameSize, 'rgba(66,54,44,' + ((1 - p) * .37) + ')', 'rgba(66,54,44,0)');
                     }
-                    glow(g, x, feet - 13 * scale, 10 * scale, 15 * scale, '#ff9c3966', '#ff9c3900');
-                    for (let j = 0; j < 5; j++) {
-                        const q = (time * 4.7 + j * .21 + grain(w.id)) % 1, xx = x + (j - 2) * 2.6 * scale, base = feet - (5 + grain(j + w.id) * 9) * scale;
-                        const h = (10 + q * 11) * scale, bend = Math.sin(time * 17 + j * 2 + w.id) * 3 * scale, width = (2.1 + grain(j + 6) * 1.3) * scale;
+                    glow(g, x, feet - 13 * scale * flameSize, 10 * scale * flameSize, 15 * scale * flameSize, blazing ? '#ff9c3966' : '#ff9c3944', '#ff9c3900');
+                    for (let j = 0, count = blazing ? (crowdedArt ? 3 : 5) : (crowdedArt ? 2 : 3); j < count; j++) {
+                        const q = (time * 4.7 + j * .21 + grain(w.id)) % 1, xx = x + (j / (count - 1) - .5) * 10.4 * scale * (blazing ? 1 : .75), base = feet - (5 + grain(j + w.id) * 9) * scale * (blazing ? 1 : .8);
+                        const h = (10 + q * 11) * scale * flameSize, bend = Math.sin(time * 17 + j * 2 + w.id) * 3 * scale * flameSize, width = (2.1 + grain(j + 6) * 1.3) * scale * flameSize;
                         g.fillStyle = 'rgba(221,83,25,.82)'; g.beginPath(); g.moveTo(xx - width, base); g.quadraticCurveTo(xx - width * 1.45, base - h * .42, xx + bend, base - h); g.quadraticCurveTo(xx + bend * .3 + width, base - h * .5, xx + width, base); g.closePath(); g.fill();
                         g.fillStyle = 'rgba(255,183,66,.91)'; g.beginPath(); g.moveTo(xx - width * .62, base); g.quadraticCurveTo(xx - width * .5, base - h * .42, xx + bend * .58, base - h * .72); g.quadraticCurveTo(xx + width * .9, base - h * .24, xx + width * .7, base); g.closePath(); g.fill();
-                        g.fillStyle = '#ffe4a1dc'; g.beginPath(); g.moveTo(xx - width * .32, base); g.quadraticCurveTo(xx - width * .5, base - h * .26, xx + bend * .25, base - h * .43); g.lineTo(xx + width * .36, base); g.closePath(); g.fill();
+                        if (blazing) { g.fillStyle = '#ffe4a1dc'; g.beginPath(); g.moveTo(xx - width * .32, base); g.quadraticCurveTo(xx - width * .5, base - h * .26, xx + bend * .25, base - h * .43); g.lineTo(xx + width * .36, base); g.closePath(); g.fill(); }
                     }
-                    for (let j = 0; j < 7; j++) {
-                        const p = (time * 2.2 + j / 7) % 1, xx = x + (grain(w.id + j * 7) - .5) * (8 + p * 12) * scale, yy = feet - (10 + p * 30) * scale;
+                    for (let j = 0, count = blazing ? (crowdedArt ? 4 : 7) : (crowdedArt ? 2 : 3); j < count; j++) {
+                        const p = (time * 2.2 + j / count) % 1, xx = x + (grain(w.id + j * 7) - .5) * (8 + p * 12) * scale, yy = feet - (10 + p * 30) * scale * flameSize;
                         rect(xx, yy, .7 + 1.1 * (1 - p), .7 + 1.1 * (1 - p), 'rgba(255,198,97,' + ((1 - p) * .9) + ')');
                     }
                     g.restore();
@@ -2163,7 +2397,7 @@
                     g.restore();
                 }
                 if (ghost) return;
-                if (w.hp < w.maxHp && !boss) { const bw = (heavy ? 22 : 17) * WORKER_SCALE, by = feet - 31.5 * scale; rect(x - bw / 2 - 1, by - 1, bw + 2, 4, '#322c24'); rect(x - bw / 2, by, bw, 2, '#73574a'); rect(x - bw / 2, by, bw * w.hp / w.maxHp, 2, w.burn > 0 ? '#db9b59' : '#adb782'); }
+                if (w.hp < w.maxHp && !boss) { const bw = (heavy ? 22 : 17) * WORKER_SCALE, by = feet - 31.5 * scale; rect(x - bw / 2 - 1, by - 1, bw + 2, 4, '#322c24'); rect(x - bw / 2, by, bw, 2, '#73574a'); rect(x - bw / 2, by, bw * w.hp / w.maxHp, 2, w.burn > 0 ? (w.burnRate === BLAZING_DPS ? '#f5a64f' : '#db9b59') : '#adb782'); }
                 if (w.phase === 'build') { const bw = 13 * scale, by = feet + 3; rect(x - bw / 2, by, bw, 2.5, '#514736bb'); rect(x - bw / 2, by, bw * clamp01(w.buildTime / (types[w.type].boss?BOSS_BUILD_SECONDS:BUILD_SECONDS)), 2.5, '#d3bc8a'); }
             }
             function drawEffect(f) {
@@ -2174,7 +2408,17 @@
                     else { g.translate(facingOf(w) * p * 12, -p * 3); }
                     g.translate(-x, -y - 13); drawWorker(w, true);
                 } else if (f.kind === 'dust') {
-                    for (let j = 0; j < 6; j++) { const th = j * 2.4; glow(g, x + Math.cos(th) * (3 + p * 12), y - 2 - Math.abs(Math.sin(th)) * p * 8, 2 + p * 5, 2 + p * 3, 'rgba(196,169,127,' + (a * .4) + ')', 'rgba(196,169,127,0)'); }
+                    for (let j = 0; j < (crowdedArt ? 3 : 6); j++) { const th = j * 2.4; glow(g, x + Math.cos(th) * (3 + p * 12), y - 2 - Math.abs(Math.sin(th)) * p * 8, 2 + p * 5, 2 + p * 3, 'rgba(196,169,127,' + (a * .4) + ')', 'rgba(196,169,127,0)'); }
+                } else if (f.kind === 'slam') {
+                    // A fast, flat pressure ring and outward dust replace the ordinary landing dust.
+                    // Use only a handful of paths, even in crowded late-game scenes.
+                    const spread = 7 + 26 * (1 - Math.pow(a,3));
+                    g.strokeStyle='rgba(246,235,208,'+(a*a*.83)+')';g.lineWidth=1.1+a*1.2;
+                    g.beginPath();g.ellipse(x,y-1,spread,1.3+spread*.13,0,0,Math.PI*2);g.stroke();
+                    for(let j=0,count=crowdedArt?3:5;j<count;j++){
+                        const dir=j%2?1:-1, d=(.56+.4*grain(j+73))*spread;
+                        ellipse(x+dir*d,y-2-(2+grain(j+19)*4)*p,2+p*4,1.1+p*1.8,'rgba(205,182,146,'+(a*.45)+')');
+                    }
                 } else if (f.kind === 'rubble') {
                     // Broken masonry follows ballistic arcs and a low cloud of stone dust.
                     const seed = f.seed || 0;
@@ -2294,25 +2538,40 @@
                 rect(mid - w / 2, 36, w, 26, '#29251fe8'); g.strokeStyle = '#a8906a'; g.lineWidth = .7; g.strokeRect(mid - w / 2, 36, w, 26); g.fillStyle = '#f0d6a9'; g.fillText(text, mid, 53); g.restore();
             }
             function draw() {
+                // Hysteresis prevents toggling on every spawn/kill. Only the presentation
+                // adapts: worker movement, targeting, spawn rates and damage are unchanged.
+                const crowd = workers.length + fx.filter(f => f.kind === 'death' || f.kind === 'depart').length;
+                const nextQuality = crowdedArt ? crowd >= 34 : crowd >= 55;
+                if (nextQuality !== crowdedArt) { crowdedArt = nextQuality; fit(false); }
                 if (!landscapeArt) { updateHUD(); return; }
                 g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(landscapeArt, 0, 0); drawTower();
                 worldView(g); drawFinish(); drawTraps();
                 for (const f of fx) if (f.kind === 'death' || f.kind === 'depart') drawEffect(f);
-                for (const w of [...workers].sort((a, b) => workerView(a).y - workerView(b).y || a.id - b.id)) drawWorker(w);
+                // workerView().y is exactly w.y; avoid temporary objects in the sort comparator.
+                // A generous margin includes even rotated bosses, smoke, and sprint trails.
+                const visible = workers.filter(w => w.x >= VIEW_LEFT - 115 && w.x <= VIEW_RIGHT + 115 && w.y >= viewTop - 115 && w.y <= H + 115);
+                visible.sort((a, b) => a.y - b.y || a.id - b.id);
+                for (const w of visible) drawWorker(w);
                 for (const m of meteors) drawMeteor(m); drawFragments();
                 for (const f of fx) if (f.kind !== 'death' && f.kind !== 'depart') drawEffect(f);
-                g.setTransform(viewScale, 0, 0, viewScale, 0, 0); drawNotice();
-                updateHUD();
+                g.setTransform(viewScale, 0, 0, viewScale, 0, 0); const raining=floods.find(f=>f.rain); if(raining)drawRain(raining); drawBloodFlights(); drawNotice();
+                updateCooldownBars();
+                const now = performance.now();
+                if (now - lastHUD >= 50 || over) updateHUD();
             }
 
+            let lastHUD = -Infinity;
             function updateHUD() {
+                lastHUD = performance.now();
+                updateCooldownBars();
                 syncBalance();
                 const earned = $('#scorevalue'), elapsed = $('#clockvalue'), t = clock(time);
-                const boss=workers.find(w=>types[w.type].boss&&!w.done);$('#bossbar').hidden=!boss;
-                if(boss){$('#bossfill').style.width=(boss.hp/boss.maxHp*100)+'%';$('#bosslabel').textContent=types[boss.type].title.toUpperCase()+' · '+Math.ceil(boss.hp)+' / '+boss.maxHp;}
+                const boss=workers.find(w=>types[w.type].boss&&!w.done), bossbar=$('#bossbar');
+                if (bossbar.hidden !== !boss) bossbar.hidden = !boss;
+                if(boss){const fill=$('#bossfill'), label=$('#bosslabel'), width=(boss.hp/boss.maxHp*100).toFixed(2)+'%', text=types[boss.type].title.toUpperCase()+' · '+Math.ceil(boss.hp)+' / '+boss.maxHp; if(fill.style.width!==width)fill.style.width=width; if(label.textContent!==text)label.textContent=text;}
  if (earned.textContent !== String(score)) earned.textContent = score; if (elapsed.textContent !== t) elapsed.textContent = t;
                 buttons.forEach((b, i) => {
-                    const open = unlocked(i), ready = isReady(i), fill = open ? 1 - cd[i] / powers[i].cd : 0;
+                    const open = unlocked(i), ready = isReady(i);
                     b.classList.toggle('on', i === selected); b.classList.toggle('locked', !open); b.disabled = over; b.setAttribute('aria-pressed', String(i === selected));
                     const p = powers[i], hasEmp = empUnlocked(i), combo = castCounts[i] % p.every, empowered = hasEmp && combo === p.every - 1; b.classList.toggle('empowered', empowered);
                     const nameEl = b.querySelector('.name'), activeName = empowered ? p.empName : p.name; if (nameEl.textContent !== activeName) nameEl.textContent = activeName;
@@ -2324,12 +2583,12 @@
                         dotsWrap.setAttribute('aria-label', empowered ? `Next cast: ${p.empName}` : `${combo} of ${p.every - 1} charges towards ${p.empName}`);
                     }
                     const damageLabel = b.querySelector('.damage'), dl = open ? (empowered ? p.boostLabel : p.label) : 'Unlock in tree'; if (damageLabel.textContent !== dl) damageLabel.textContent = dl;
-                    b.style.setProperty('--fill', (Math.max(0, Math.min(1, fill)) * 100).toFixed(2) + '%');
                     const label = !open ? 'Locked' : ready ? 'Ready' : notice && notice.i === i && !notice.locked ? 'On CD · ' + cd[i].toFixed(1) + 's' : cd[i].toFixed(1) + 's';
                     const status = b.querySelector('.status'); if (status.textContent !== label) status.textContent = label;
                 });
             }
             function loop(now) { const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; if (screen === 'game' && !paused) {
+                advanceBloodFlights(dt);
                 if(!over)update(dt);else if(outcome==='victory'&&victoryFx>0){victoryFx=Math.max(0,victoryFx-dt);fx=fx.filter(f=>(f.t-=dt)>0);}
                 draw(); if (over && victoryFx<=0) endRun(outcome||'defeat');
             } requestAnimationFrame(loop); }
