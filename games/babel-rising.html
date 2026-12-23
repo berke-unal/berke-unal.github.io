@@ -374,7 +374,7 @@
             }
 
             .node.future {
-                opacity: .65
+                opacity: 1
             }
 
             .node.chosen {
@@ -738,6 +738,7 @@
 
             .node.base-node .cost {
                 font-size: 10px;
+                min-height: 1.15em;
                 white-space: nowrap
             }
 
@@ -942,7 +943,7 @@
         #treegrid, #treegrid2 { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; flex: 1; min-height: 0; }
         #treegrid2 .branch { justify-content: space-evenly; }
         #treegrid2 .node { max-height: 76px; }
-        #treegrid2 .chapter-locked { opacity: .38; }
+        #treegrid2 .chapter-locked { opacity: .9; }
         .branch-title { font-size: 9px; color: #b7a688; font-weight: 600; position: relative; z-index: 1; background: #302a22; padding: 4px 0; }
         #tree-nav { display: flex; gap: 5px; flex-shrink: 0; }
         #tree-nav button { flex: 1; min-height: 25px; font-size: 10px; letter-spacing: .4px; }
@@ -1015,6 +1016,162 @@
         /* Hide native scrollbars throughout the UI without disabling scrolling. */
         * { scrollbar-width: none; -ms-overflow-style: none; }
         *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+        /* Elemental branch backgrounds — shared by both chapters, independent of upgrade state. */
+        .branch[data-element] {
+            isolation: isolate;
+            border-radius: 4px;
+            background-color: var(--branch-bg);
+            background-image: linear-gradient(180deg,#17140f12,#17140f42), var(--branch-pattern);
+            background-repeat: no-repeat, repeat-y;
+            background-position: center, center top;
+            background-size: 100% 100%, 100% auto;
+            box-shadow: inset 0 0 0 1px var(--branch-edge);
+        }
+        .branch[data-element]::before { background: var(--branch-edge); }
+        /* Divine inscriptions: invisible full-size buttons, carved lettering and restrained ornament. */
+        .branch[data-element]::before { opacity: .26; }
+        .branch[data-element] .upgrade-node {
+            border-color: transparent;
+            border-radius: 0;
+            outline: none;
+            box-shadow: none;
+            background: transparent;
+            text-shadow: 0 1px 2px #17130f, 0 0 5px #17130fbb;
+            filter: none;
+        }
+        .branch[data-element] .upgrade-node.future {
+            background: radial-gradient(ellipse at center,#16130fb3, #16130f55 45%, transparent 76%);
+            color: #c3b8a7;
+        }
+        .branch[data-element] .upgrade-node.owned {
+            background: radial-gradient(ellipse at center,#1b171339,transparent 75%);
+            color: var(--branch-label);
+        }
+        .branch[data-element] .upgrade-node.available {
+            background: radial-gradient(ellipse at center,#1c18135e,transparent 78%);
+            color: #e6d9c2;
+        }
+        .branch[data-element] .upgrade-node.affordable {
+            background: radial-gradient(ellipse at center,#c4a5741f,transparent 77%);
+            color: #f3ddb1;
+        }
+        .branch[data-element] .upgrade-node .tier {
+            position: relative;
+            color: #b8ad99;
+        }
+        .branch[data-element] .upgrade-node.owned .tier { color: var(--branch-label); opacity: .85; }
+        .branch[data-element] .upgrade-node.affordable .tier { color: #e5c58b; }
+        .branch[data-element] .upgrade-node.affordable .tier::before,
+        .branch[data-element] .upgrade-node.affordable .tier::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 4px;
+            height: 4px;
+            border: 1px solid #d8b879;
+            transform: translateY(-50%) rotate(45deg);
+        }
+        .branch[data-element] .upgrade-node.affordable .tier::before { right: calc(100% + 7px); }
+        .branch[data-element] .upgrade-node.affordable .tier::after { left: calc(100% + 6px); }
+        .branch[data-element] .upgrade-node .cost:not(.node-marker) { color: #dfc9b2; }
+        .branch[data-element] .upgrade-node.chosen,
+        .branch[data-element] .upgrade-node:focus-visible {
+            background: radial-gradient(ellipse at center,rgba(var(--branch-light-rgb),.25),rgba(var(--branch-light-rgb),.10) 48%,transparent 77%);
+            color: #f4e3c2;
+        }
+        .branch[data-element] .upgrade-node.chosen::after,
+        .branch[data-element] .upgrade-node:focus-visible::after {
+            content: "";
+            position: absolute;
+            bottom: 1px;
+            left: 20%;
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg,transparent,#d9bc89 50%,transparent);
+            pointer-events: none;
+        }
+        .branch[data-element] .branch-title { background: #211c1680; color: var(--branch-label); }
+        .branch[data-element] .base-node .node-name { color: var(--branch-label); }
+        .branch[data-element] .base-node .icon { box-shadow: 0 0 0 3px var(--branch-bg); }
+        .branch[data-element] .base-node.owned .icon {
+            color: var(--branch-label);
+            border-color: rgba(var(--branch-light-rgb), .72);
+            background: radial-gradient(circle at 50% 35%, color-mix(in srgb,var(--branch-bg) 70%,rgb(var(--branch-light-rgb))), #29231e 83%);
+            box-shadow: 0 0 0 3px var(--branch-bg), 0 0 10px rgba(var(--branch-light-rgb), .15), inset 0 0 6px rgba(var(--branch-light-rgb), .08);
+        }
+        .branch[data-element] .base-node.affordable .icon { border-color:#e9c88d; box-shadow: 0 0 7px #c8a16638; }
+        .branch[data-element="lightning"] {
+            --branch-bg: #39352a; --branch-edge: #a89a6055; --branch-label: #d8c9a1;
+            --branch-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%20144%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c8b775%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.24%22%3E%3Cpath%20d%3D%22M39%20-5%2019%2028%2034%2028%208%2070%2050%2034%2035%2034%2058%201%20M57%2076%2037%20109%2048%20109%2031%20141%20M4%2016%2012%207%20M48%2034%2061%2024%20M15%2060%205%2054%20M38%20109%2025%2096%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        }
+        .branch[data-element="fire"] {
+            --branch-bg: #402b24; --branch-edge: #bd795255; --branch-label: #e2b399;
+            --branch-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%20144%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d5875d%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.24%22%3E%3Cpath%20d%3D%22M2%20135Q-8%20101%2014%2077%20Q9%20103%2025%2095%20Q42%2075%2033%2048%20Q63%2080%2053%20112%20Q64%20105%2066%2096%20M11%2050Q1%2029%2023%209%20Q15%2030%2028%2035%20Q41%2025%2037%204%20M20%20136Q12%20119%2031%20107%20Q27%20126%2043%20132%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        }
+        .branch[data-element="wind"] {
+            --branch-bg: #343b31; --branch-edge: #a3b08d55; --branch-label: #c7cdb5;
+            --branch-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%20144%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b5bf9f%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20opacity%3D%22.25%22%20stroke-width%3D%221.15%22%3E%3Cpath%20d%3D%22M9%20144C-6%20122%2014%20108%2034%2099C56%2089%2065%2072%2048%2065C33%2059%2025%2072%2033%2079C39%2084%2049%2077%2044%2073%22%2F%3E%3Cpath%20d%3D%22M-5%2086C10%2072%204%2056%2020%2044C35%2033%2058%2039%2057%2021C56%207%2039%208%2035%2017C32%2023%2038%2029%2044%2024%22%2F%3E%3Cpath%20d%3D%22M15%200C25%2011%2020%2024%209%2030M53%20144C45%20133%2051%20119%2065%20113%22%2F%3E%3C%2Fg%3E%3Cg%20opacity%3D%22.17%22%20stroke-width%3D%22.75%22%3E%3Cpath%20d%3D%22M7%20134Q2%20121%2011%20113M22%20114Q37%20107%2043%20101M4%2095L10%2091M16%2074Q19%2067%2018%2061M28%2049Q37%2046%2043%2048M54%2049Q63%2042%2064%2035M29%209Q24%205%2026%200M41%20135Q36%20124%2041%20118M58%2096L62%2090%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23b5bf9f%22%20stroke%3D%22none%22%20opacity%3D%22.18%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22102%22%20r%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2289%22%20r%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2258%22%20r%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2239%22%20r%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%22128%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%225%22%20r%3D%22.6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        }
+        .branch[data-element="water"] {
+            --branch-bg: #293940; --branch-edge: #7fa8bb55; --branch-label: #b7d0da;
+            --branch-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%20144%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2391b7ca%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.24%22%3E%3Cpath%20d%3D%22M-8%2012Q7%200%2022%2012T52%2012T82%2012%20M-8%2034Q7%2022%2022%2034T52%2034T82%2034%20M-8%2056Q7%2044%2022%2056T52%2056T82%2056%20M-8%2078Q7%2066%2022%2078T52%2078T82%2078%20M-8%20100Q7%2088%2022%20100T52%20100T82%20100%20M-8%20122Q7%20110%2022%20122T52%20122T82%20122%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        }
+        .branch[data-element="tower"] {
+            --branch-bg: #47372d; --branch-edge: #c4a08066; --branch-label: #e1c3a1;
+            --branch-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%20144%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b6a08a%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.24%22%3E%3Cpath%20d%3D%22M0%200H64%20M0%2022H64%20M0%2044H64%20M0%2066H64%20M0%2088H64%20M0%20110H64%20M0%20132H64%20M21%200V22%20M43%2022V44%20M21%2044V66%20M43%2066V88%20M21%2088V110%20M43%20110V132%20M21%20132V144%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        }
+        /* Preserve the same third row for price, lock and owned states. */
+        .node.upgrade-node .cost { display: flex; align-items: center; justify-content: center; height: 1.15em; flex-shrink: 0; }
+        .node.upgrade-node .node-marker svg { display: block; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+        .node.upgrade-node .node-lock { color: #a49781; }
+        .node.upgrade-node .node-owned { color: #d9bf86; }
+
+        /* Elemental energy rises behind each purchased tier, leaving the path ahead dim. */
+        .branch[data-element] .branch-light {
+            position: absolute;
+            inset: auto 0 0;
+            height: 0;
+            z-index: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 90%, rgba(var(--branch-light-rgb), .16), transparent 85%),
+                linear-gradient(90deg, rgba(var(--branch-light-rgb), .12), rgba(var(--branch-light-rgb), .24) 50%, rgba(var(--branch-light-rgb), .12));
+            box-shadow: inset 0 0 8px rgba(var(--branch-light-rgb), .09);
+            -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 10px), transparent);
+            mask-image: linear-gradient(to top, #000 calc(100% - 10px), transparent);
+        }
+        /* Illuminate the original engraved pattern only inside the purchased light.
+           Keep the overlay the full pillar height so its lines align as the light rises. */
+        .branch[data-element] .branch-light::before {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: var(--pillar-height, 100%);
+            background-image: var(--branch-pattern);
+            background-repeat: repeat-y;
+            background-position: center top;
+            background-size: 100% auto;
+            opacity: .85;
+            filter: brightness(1.5) drop-shadow(0 0 2px rgba(var(--branch-light-rgb), .65));
+            pointer-events: none;
+        }
+        /* A completed pillar is illuminated all the way to its top. */
+        .branch[data-element] .branch-light.complete {
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+        .branch[data-element="lightning"] { --branch-light-rgb: 209, 184, 123; }
+        .branch[data-element="fire"] { --branch-light-rgb: 193, 119, 79; }
+        .branch[data-element="wind"] { --branch-light-rgb: 166, 175, 139; }
+        .branch[data-element="water"] { --branch-light-rgb: 120, 158, 175; }
+        .branch[data-element="tower"] { --branch-light-rgb: 207, 155, 111; }
+        .branch[data-element] .upgrade-node {
+            align-self: center;
+            width: 92%;
+        }
     </style>
 </head>
 <body>
@@ -1102,7 +1259,7 @@
             const branches = [
                 {
                     key: 'lightning', name: 'Thunderbolt', icon: powerIcons[0], cost: [0, 21, 37, 67, 120],
-                    nodes: ['Thunderbolt', 'Cooldown', 'Shock', 'Chain', 'Thunderstorm'],
+                    nodes: ['Thunderbolt', 'Quickening', 'Shock', 'Conduction', 'Thunderstorm'],
                     desc: [
                         'Strikes 1 enemy for 20 damage. Cooldown: 1.1s.',
                         'Reduces Thunderbolt\'s cooldown from 1.1s to 0.8s.',
@@ -1113,7 +1270,7 @@
                 },
                 {
                     key: 'fire', name: 'Fireball', icon: powerIcons[1], cost: [21, 31, 56, 99, 180],
-                    nodes: ['Fireball', 'Pierce', 'Intensify', 'Cooldown', 'Meteor'],
+                    nodes: ['Fireball', 'Pierce', 'Blazing', 'Quickening', 'Meteor'],
                     desc: [
                         `Hits up to 5 enemies for 10 impact damage and applies ${burnText(FIRE_BURN.fireball)}. Cooldown: 7s.`,
                         'Increases the target limit from 5 to 7 enemies.',
@@ -1124,7 +1281,7 @@
                 },
                 {
                     key: 'wind', name: 'Squall', icon: powerIcons[2], cost: [47, 55, 100, 175, 315],
-                    nodes: ['Squall', 'Knockdown', 'Cooldown', 'Duration', 'Hurricane'],
+                    nodes: ['Squall', 'Knockdown', 'Quickening', 'Sustained Winds', 'Hurricane'],
                     desc: [
                         'Knocks up to 7 enemies down 1 floor over 0.8s. Fall damage: 10 per floor. Cooldown: 14s.',
                         'Increases knockdown distance from 1 to 2 floors.',
@@ -1135,12 +1292,12 @@
                 },
                 {
                     key: 'water', name: 'Flood', icon: powerIcons[3], cost: [74, 83, 150, 265, 475],
-                    nodes: ['Flood', 'Cooldown', 'Slow', 'Pierce', 'Tsunami'],
+                    nodes: ['Flood', 'Quickening', 'Wetness', 'Pierce', 'Tsunami'],
                     desc: [
                         'Floods the first 2 floors for 1.5s. After 0.5s, applies Drowning for 1s to up to 15 enemies. Cooldown: 35s.',
                         'Reduces Flood\'s cooldown from 35s to 25s.',
-                        'Applies Wet for 3s, slowing enemies by 40%.',
-                        'Increases the damage target limit from 15 to 20 enemies.',
+                        'Applies Wet to all submerged enemies for 3s, slowing them by 40%.',
+                        'Flood drowns up to 20 enemies instead of 15.',
                         'Every 4th cast, floods 3 floors for 1.5s. After 0.5s, applies Drowning for 1s to up to 30 enemies. Applies Wet for 3s.'
                     ]
                 },
@@ -1168,12 +1325,12 @@
                     'Reduces Fireball cooldown from 5s to 4s.',
                     'Meteor scatters 5 fragments instead of 4. Fragments apply Blazing instead of Burning.',
                     `Meteor triggers every 5th cast instead of 6th. Its main impact applies ${burnText(FIRE_BURN.fallingSkies)} instead of ${FIRE_BURN.meteor.duration}s.`]},
-                wind: {cost:[650,1050,1450,2000], nodes:['Fanning the Flames','Scattering Embers','Greater Hurricane','Tempest'], desc:[
+                wind: {cost:[650,1050,1450,2000], nodes:['Fanning the Flames','Scattering Embers','Greater Hurricane','Quickened Winds'], desc:[
                     'Wind refreshes Burning and Blazing. Reduces Squall\'s cooldown from 10s to 9s.',
                     'Wind causes enemies with Burning or Blazing to spread their flames to 1 nearby enemy.',
                     'Widens Squall and Hurricane by 25%. Squall affects up to 14 enemies over 1.6s, Hurricane up to 20 over 2s.',
                     'Hurricane triggers every 4th cast instead of 5th. Reduces Squall cooldown from 9s to 8s.']},
-                water: {cost:[700,1100,1500,2100], nodes:['Conductive Waters','Prolonged Submersion','Overwhelming Waters','Tidal Wrath'], desc:[
+                water: {cost:[700,1100,1500,2100], nodes:['Conductive Waters','Prolonged Submersion','Overwhelming Waters','Raincalling'], desc:[
                     'Wet enemies pass on up to 2 extra lightning jumps. Flood and Tsunami apply Wet for 4s instead of 3s.',
                     'Tsunami lasts 1s longer, extending Drowning from 1s to 2s.',
                     'Flood drowns up to 25 enemies instead of 20, and Tsunami up to 40 instead of 30.',
@@ -1288,31 +1445,64 @@
                 sc.scrollTo({top:page===2?0:$('#lower-page').offsetTop-$('#upper-page').offsetTop,behavior:smooth?'smooth':'instant'});
             }
             $('#tree-scroll').addEventListener('scroll',()=>{treePage=$('#tree-scroll').scrollTop>$('#upper-page').offsetHeight/2?1:2;},{passive:true});
-            function renderTree() {
+            function updateBranchLights(previous = null) {
+                const measurements = Array.from(document.querySelectorAll('.branch[data-element]'), col => {
+                    const light = col.querySelector('.branch-light');
+                    const highest = col.querySelector('.node.owned');
+                    const complete = !!highest && highest === col.querySelector('.node');
+                    // Raise the soft edge above the inscription without reaching far into the next tier.
+                    const above = highest?.previousElementSibling;
+                    const gap = above?.classList.contains('node') ? highest.offsetTop - above.offsetTop - above.offsetHeight : 0;
+                    const lift = Math.min(22, 14 + Math.max(0, gap) * .35);
+                    const height = complete ? col.clientHeight : highest ? Math.max(0, col.clientHeight - Math.max(0, highest.offsetTop - lift)) : 0;
+                    return { light, height, complete, pillarHeight: col.clientHeight, prior: previous?.get(col.parentElement.id + ':' + col.dataset.element) };
+                });
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                for (const {light,height,complete,pillarHeight,prior} of measurements) {
+                    if (!light) continue;
+                    light.classList.toggle('complete', complete);
+                    light.style.setProperty('--pillar-height', pillarHeight + 'px');
+                    light.style.height = height + 'px';
+                    if (prior !== undefined && height > prior + 1 && !reduceMotion && light.animate) {
+                        light.animate([{height: prior + 'px'}, {height: height + 'px'}], {duration: 550, easing: 'cubic-bezier(.2,.7,.25,1)'});
+                    }
+                }
+            }
+            function renderTree(animateLights = false) {
                 syncBalance(); const sc=$('#tree-scroll'), oldScroll=sc.scrollTop;
+                const previousLights = animateLights ? new Map(Array.from(document.querySelectorAll('.branch[data-element]'), col => [col.parentElement.id + ':' + col.dataset.element, col.querySelector('.branch-light')?.getBoundingClientRect().height || 0])) : null;
                 $('#upper-title').textContent=progress.chapter2?'CHAPTER II · DIVINE ASCENT':'CHAPTER II · DEFEAT THE ARCHITECT TO UNLOCK';
                 for(const upper of [false,true]) {
                     const root=$(upper?'#treegrid2':'#treegrid'); root.replaceChildren();
                     for (const b of branches) {
-                        const col = document.createElement('div'); col.className = 'branch';
+                        const col = document.createElement('div'); col.className = 'branch'; col.dataset.element = b.key;
+                        const light = document.createElement('div'); light.className = 'branch-light'; light.setAttribute('aria-hidden', 'true'); col.append(light);
                         for (let lev = upper?8:4; lev >= (upper?5:0); lev--) {
                             const own = progress.levels[b.key], locked=lev>4&&!progress.chapter2, node = document.createElement('button'); node.type = 'button'; node.className = 'node ' + (lev === 0 ? 'base-node' : 'upgrade-node') + ' ' + (lev <= own ? 'owned' : lev === own + 1&&!locked ? 'available' : 'future'); if(locked)node.classList.add('chapter-locked'); if (!locked&&lev === own + 1 && progress.blood >= b.cost[lev]) node.classList.add('affordable'); if (choice.key === b.key && choice.level === lev) node.classList.add('chosen');
                             node.innerHTML = lev === 0 ? `<span class="icon">${b.icon}</span><span class="node-name">${b.name}</span>` : `<span class="tier">${tiers[lev]}</span><span class="node-name">${b.nodes[lev]}</span>`;
-                            const cost = document.createElement('span'); cost.className = 'cost'; if (lev <= own) cost.textContent = lev === 0 ? 'Unlocked' : 'Owned'; else if(locked)cost.textContent='Locked'; else cost.innerHTML = money(b.cost[lev]); node.append(cost); node.setAttribute('aria-label', `${b.name} ${lev === 0 ? 'base' : tiers[lev]}: ${b.desc[lev]} ${locked?'Chapter II locked':lev <= own ? 'Owned' : b.cost[lev] + ' Blood'}`);
+                            const cost = document.createElement('span'); cost.className = 'cost';
+                            const future = node.classList.contains('future');
+                            if (lev <= own) {
+                                if (lev > 0) { cost.classList.add('node-marker','node-owned'); cost.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg>'; }
+                            } else if (future) { cost.classList.add('node-marker','node-lock'); cost.innerHTML = lockIcon; }
+                            else cost.innerHTML = money(b.cost[lev]);
+                            node.append(cost);
+                            node.setAttribute('aria-label', `${b.name} ${lev === 0 ? 'base' : tiers[lev]}: ${b.desc[lev]} ${locked?'Chapter II locked':lev <= own ? 'Owned' : future ? 'Locked, previous upgrade required' : b.cost[lev] + ' Blood'}`);
                             node.onclick = () => { choice = { key: b.key, level: lev }; renderTree(); }; col.append(node);
                         }
                         if(upper){const label=document.createElement('div');label.className='branch-title';label.textContent=b.name;col.append(label);} root.append(col);
                     }
                 }
                 sc.scrollTop=oldScroll;
+                updateBranchLights(previousLights);
                 const b = branches.find(v => v.key === choice.key), lev = choice.level, own = progress.levels[b.key], cost = b.cost[lev], locked=lev>4&&!progress.chapter2;
-                $('#detailtitle').textContent = b.name + ' · ' + (lev === 0 ? (own >= 0 ? 'Base' : 'Unlock') : tiers[lev] + ' ' + b.nodes[lev]); renderStatusLinks($('#detailtext'), b.desc[lev], 'tree'); $('#detailtext').scrollTop = 0; $('#detailcost').innerHTML = locked?'Locked':lev <= own ? 'Owned' : money(cost);
+                $('#detailtitle').textContent = b.name + ' · ' + (lev === 0 ? (own >= 0 ? 'Base' : 'Unlock') : tiers[lev] + ' ' + b.nodes[lev]); renderStatusLinks($('#detailtext'), b.desc[lev], 'tree'); $('#detailtext').scrollTop = 0; $('#detailcost').innerHTML = locked || lev > own + 1 ? 'Locked' : lev <= own ? 'Owned' : money(cost);
                 const buy = $('#buy'); buy.disabled = locked||lev !== own + 1 || progress.blood < cost; buy.innerHTML = locked?'Defeat The Architect first':lev <= own ? 'Already owned' : lev !== own + 1 ? 'Previous upgrade required' : progress.blood < cost ? `Need ${money(cost - progress.blood)} more` : (lev === 0 ? 'Unlock' : 'Purchase') + ' · ' + money(cost);
                 $('#chapter1').classList.toggle('active',progress.selectedChapter===1); $('#chapter2').classList.toggle('active',progress.selectedChapter===2); $('#chapter2').disabled=!progress.chapter2;
                 $('#chapter1').querySelector('span').textContent=progress.chapter2?'Mesopotamia · Endless':'Mesopotamia'; $('#chapter2').querySelector('span').textContent=progress.chapter2?'Mesoamerica':'Locked'; $('#play').setAttribute('aria-label','Play Chapter '+(progress.selectedChapter===2?'II':'I'));
             }
             $('#chapter1').onclick=()=>{progress.selectedChapter=1;persist();renderTree();}; $('#chapter2').onclick=()=>{if(progress.chapter2){progress.selectedChapter=2;persist();renderTree();}};
-            $('#buy').onclick = () => { const b = branches.find(v => v.key === choice.key), lev = choice.level, cost = b.cost[lev]; if (screen !== 'tree' || lev>4&&!progress.chapter2 || lev !== progress.levels[b.key] + 1 || progress.blood < cost) return; progress.blood -= cost; progress.levels[b.key] = lev; persist(); renderTree(); };
+            $('#buy').onclick = () => { const b = branches.find(v => v.key === choice.key), lev = choice.level, cost = b.cost[lev]; if (screen !== 'tree' || lev>4&&!progress.chapter2 || lev !== progress.levels[b.key] + 1 || progress.blood < cost) return; progress.blood -= cost; progress.levels[b.key] = lev; persist(); renderTree(true); };
             function showTree() { screen = 'tree'; paused = false; settingsContext = null; lastResult = null; const next = affordableUpgrade(); if (next) choice = next; $('#topbar').hidden = false; $('#overlay').hidden = true; $('#game').hidden = true; $('#tree').hidden = false; renderTree(); setTreePage(choice.level>4?2:1); }
             function startRun(chapter=progress.selectedChapter) { activeChapter=chapter===2&&progress.chapter2?2:1; progress.selectedChapter=activeChapter;persist();configure(); screen = 'game'; paused = false; settingsContext = null; lastResult = null; $('#topbar').hidden = true; $('#tree').hidden = true; $('#game').hidden = false; $('#overlay').hidden = true; landscapeArt=null; reset(); fit(); draw(); }
             $('#play').onclick = () => startRun();
@@ -2693,6 +2883,8 @@
             } requestAnimationFrame(loop); }
             if ('ResizeObserver' in window) new ResizeObserver(fit).observe($('.stage'));
             window.addEventListener('resize', fit);
+            if ('ResizeObserver' in window) { const treeLightObserver = new ResizeObserver(() => { if (screen === 'tree') updateBranchLights(); }); treeLightObserver.observe($('#treegrid')); treeLightObserver.observe($('#treegrid2')); }
+            window.addEventListener('resize', () => { if (screen === 'tree') updateBranchLights(); });
             configure(); reset(); syncBalance(); showTree(); requestAnimationFrame(loop);
         })();
     </script>
